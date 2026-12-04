@@ -214,7 +214,7 @@ def page(d):
 </section>
 <section class="coach" aria-labelledby="coach-h">
 <h2 id="coach-h">Learn padel with a national champion</h2>
-<p>Dima coaches padel and tennis in London. To ask about sessions, times and prices, message him directly: this site does not list prices until Dima sets them.</p>
+<p>Dima coaches padel and tennis at Rocks Lane in London. To ask about sessions, times and prices, message him directly: this site does not list prices until Dima sets them.</p>
 </section>
 <section class="band" aria-labelledby="band-h">
 <div><h2 id="band-h">Ready to play?</h2><p>Send Dima a message on Instagram to book a session.</p></div>
@@ -253,7 +253,7 @@ footer{padding-top:0;font-size:.9rem;color:var(--muted)}footer a{display:inline-
 <header>{FC_HTML}</header>
 <main id="main">
 <h1>Choose a design</h1>
-<p>Three bold directions for Dima's site, each built around a large photo of Dima at the top. The photo spaces show a drawn court until Dima's own photos arrive. The words are the same in all three; only the look changes. The <a href="/">live home page</a> is a fourth option.</p>
+<p>Three bold directions for Dima's site, each built around a large photo of Dima at the top. The photo spaces show a drawn court until Dima's own photos arrive. The words are the same in all three; only the look changes. The <a href="/">live home page</a> is a fourth option. Dima chooses the one the site will use.</p>
 <ul class="grid">
 {items}
 </ul>
