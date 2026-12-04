@@ -126,6 +126,16 @@ main.sub pre{white-space:pre-wrap;background:rgba(127,127,127,.12);padding:.8rem
 """
 
 
+def min_font(css):
+    """design.b round 4: no text under 16 px. Raises every font size below 1rem (or 16px, or .8em and the like
+    inside clamp-free rules) in our own CSS to 1rem. The seeded family credit (FC_CSS) is left as it is."""
+    def small(n, u):
+        n = float(n)
+        return (u == "rem" and n < 1) or (u == "px" and n < 16)
+    css = re.sub(r"font-size:(\d*\.?\d+)(rem|px)", lambda m: "font-size:1rem" if small(*m.groups()) else m.group(0), css)
+    return re.sub(r"(font:(?:(?:\d{3}|italic|normal|bold)\s+)*)(\d*\.?\d+)(rem|px)", lambda m: m.group(1) + ("1rem" if small(m.group(2), m.group(3)) else m.group(2) + m.group(3)), css)
+
+
 def head(path, t, d, index=False):
     url, im = BASE + path, BASE + "/assets/share/card-1200x630.jpg"
     return f"""<!doctype html>
@@ -174,7 +184,7 @@ Photos and video of Dima: from his Instagram, <a href="{IG}">@dimapadellondon</a
 
 def page(n, name, tag, css, body, extra_js=""):
     return (head(f"/designs/{n}/", f"Design {n}, {name}: Dima, padel coach", f"A design preview for Dima's padel coaching site. {tag}")
-            + "<style>\n" + FONTS + BASECSS + TLCSS + FC_CSS + css + "</style>\n</head>\n<body>\n"
+            + "<style>\n" + FONTS + min_font(BASECSS + TLCSS) + FC_CSS + min_font(css) + "</style>\n</head>\n<body>\n"
             + '<a class="skip" href="#main">Skip to content</a>\n' + body + "\n" + footer() + extra_js + "\n</body>\n</html>\n")
 
 
@@ -216,7 +226,9 @@ body{font-family:"Barlow Condensed",system-ui,sans-serif;font-size:20px}
 .bug nav{margin-left:auto;padding:0 1rem}.bug nav a{color:#fff}
 .screen{background:linear-gradient(180deg,var(--blue),#062b68);color:#fff;padding:2.5rem 0 0}
 .screen .wrap{display:grid;gap:2rem}
-@media (max-width:59.99rem){.screen{padding-top:0}.screen .wrap{gap:1.2rem;padding:0}.screen .txt{padding:0 1.25rem 2rem}.screen .tv{order:-1;border-width:0 0 6px}.screen .tv img{aspect-ratio:4/5}}
+@media (max-width:59.99rem){.screen{padding-top:0}.screen .wrap{gap:1.2rem;padding:0}.screen .txt{padding:0 1.25rem 2rem}.screen .tv{order:-1;border-width:0 0 6px}.screen .tv img{aspect-ratio:auto;width:100%;height:max(26rem,calc(100svh - 230px));object-fit:cover;object-position:50% 30%}
+  .bug{position:absolute;left:0;right:0;z-index:2;background:rgba(11,22,38,.86)}}
+/* design.b round 4: on phones the LIVE bar sits over the photo, which fills most of the first screen */
 @media (min-width:60rem){.screen .wrap{grid-template-columns:.9fr 1.1fr;align-items:end}.screen .txt{padding-bottom:2.5rem}}
 .screen h1{font-weight:800;text-transform:uppercase;font-size:clamp(6rem,22vw,13rem);line-height:.82;margin:0}
 .screen .lead{font-size:1.5rem;color:#dbe6f7;margin:1rem 0 1.5rem}
@@ -334,7 +346,7 @@ footer.site{color:var(--muted);border-top:1px solid #20261f}
 {YOURS if home else ""}
 </main>"""
     if home:
-        return (head("/", "Dima, padel coach", HOME_DESC, index=True) + "<style>\n" + FONTS + BASECSS + TLCSS + FC_CSS + css + "</style>\n</head>\n<body>\n"
+        return (head("/", "Dima, padel coach", HOME_DESC, index=True) + "<style>\n" + FONTS + min_font(BASECSS + TLCSS) + FC_CSS + min_font(css) + "</style>\n</head>\n<body>\n"
                 + '<a class="skip" href="#main">Skip to content</a>\n' + body + "\n" + HOME_FOOTER + "\n</body>\n</html>\n")
     return page(1, "Night Session", "The floodlit court at night: a full-screen photograph, the name across it, a wall of photos. Dark on purpose.", css, body)
 
@@ -350,7 +362,7 @@ body{font-family:"Archivo",system-ui,sans-serif}
 .pbar .name{font-weight:800;color:var(--fg);text-decoration:none;font-stretch:125%;text-transform:uppercase;letter-spacing:.2em;font-size:.8rem}
 .pbar .navlinks a{color:var(--fg)}
 .pgrid{display:grid;gap:2.5rem}
-@media (max-width:59.99rem){.poster{display:flex;flex-direction:column}.poster .pgrid{order:1;padding-top:1rem}.poster .pbar{order:2;margin:1.5rem 0 0}.pgrid .frame{order:-1;margin:0 .4rem .8rem;padding:.6rem;transform:rotate(.8deg)}.pgrid{gap:1.6rem}}
+@media (max-width:59.99rem){.poster{display:flex;flex-direction:column}.poster .pgrid{order:1;padding-top:1rem}.poster .pbar{order:2;margin:1.5rem 0 0}.pgrid .frame{order:-1;margin:0 -.6rem .6rem;padding:.5rem;transform:rotate(.8deg)}.pgrid .frame img{aspect-ratio:auto;height:max(24rem,calc(100svh - 330px))}.pgrid{gap:1.6rem}}
 @media (min-width:60rem){.pgrid{grid-template-columns:1.1fr .9fr;align-items:center}}
 .poster h1{font-weight:900;font-stretch:62%;text-transform:uppercase;font-size:clamp(8rem,36vw,21rem);line-height:.8;margin:0;color:var(--red);letter-spacing:-.01em}
 .kick{font-weight:700;font-stretch:125%;text-transform:uppercase;letter-spacing:.35em;font-size:.85rem;border-top:3px solid currentColor;border-bottom:3px solid currentColor;padding:.4rem 0;display:inline-block;margin:0}
@@ -496,7 +508,7 @@ body{font-family:"Space Grotesk",system-ui,sans-serif}
 .mbar .name{font-family:"IBM Plex Mono",monospace;color:var(--fg);text-decoration:none;font-size:15px}
 .mbar .navlinks a{color:var(--fg)}
 .mgrid{position:relative;z-index:2;display:grid;gap:2rem;align-items:center;padding-top:3rem;padding-bottom:4rem}
-@media (max-width:59.99rem){.mgrid .orb{order:-1;width:100%;border-radius:24px}.mgrid .orb img{border-radius:24px;object-position:50% 20%}.mgrid .orb::before{display:none}.motion h1{font-size:clamp(5rem,22vw,15rem)}.mgrid{padding-top:1.5rem;gap:1.2rem}}
+@media (max-width:59.99rem){.mgrid .orb{order:-1;width:calc(100% + 2.5rem);margin:0 -1.25rem;aspect-ratio:auto;height:max(24rem,calc(100svh - 360px));border-radius:0}.mgrid .orb img{border-radius:0;object-position:46% 50%;box-shadow:none;border-bottom:3px solid var(--ball)}.mgrid .orb::before{display:none}.motion h1{font-size:clamp(5rem,22vw,15rem)}.mgrid{padding-top:1.5rem;gap:1.2rem}}
 @media (min-width:60rem){.mgrid{grid-template-columns:1.2fr .8fr}}
 .tag{font-family:"IBM Plex Mono",monospace;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin:0}
 .motion h1{font-weight:700;font-size:clamp(6rem,24vw,15rem);line-height:.8;letter-spacing:-.05em;margin:.4rem 0;color:#fff;text-shadow:0 4px 30px rgba(5,9,18,.8)}
@@ -539,7 +551,7 @@ footer.site{color:var(--muted);border-top:1px solid #1d2b44}
 <div class="mbar wrap"><a class="name" href="/">dima / padel coach</a>{NAV}</div>
 <div class="mgrid wrap">
 <div><p class="tag">Padel coach, London</p><h1>Dima<span>.</span></h1><p class="lead">{LEAD}</p>{CTA}<p><button class="gl-pause" type="button" data-court-pause aria-pressed="false">Pause animation</button></p></div>
-<div class="orb"><img src="/assets/img/dima.webp" width="800" height="800" alt="Dima on an indoor padel court, smiling"></div>
+<div class="orb"><img src="/assets/img/dima-night-2.webp" width="1000" height="856" alt="Dima reaching for a volley, racket raised, in motion blur"></div>
 </div></div>
 </header>
 <main id="main" class="wrap">
@@ -584,7 +596,7 @@ def sub(n, name, kind, live=False):
     nav = '<nav class="navlinks" aria-label="This site"><a href="/designs/">Designs</a><a href="/plays/">Plays</a><a href="/start/">Start here</a><a href="/agents/">Use with your AI</a></nav>'
     body = (hd + f'\n<div class="subbar wrap"><a class="name" href="/">Dima, padel coach</a>{nav}</div>\n</header>\n'
             + f'<main id="main" class="wrap sub">\n{inner}</main>')
-    out = (head(path, t if live else f"{t} (design {n}, {name})", d, index=live) + "<style>\n" + FONTS + BASECSS + TLCSS + FC_CSS + CSSD[n]
+    out = (head(path, t if live else f"{t} (design {n}, {name})", d, index=live) + "<style>\n" + FONTS + min_font(BASECSS + TLCSS) + FC_CSS + min_font(CSSD[n])
            + "</style>\n</head>\n<body>\n" + '<a class="skip" href="#main">Skip to content</a>\n' + body + "\n"
            + (HOME_FOOTER if live else footer()) + "\n</body>\n</html>\n")
     return out if live else localise(out, n)

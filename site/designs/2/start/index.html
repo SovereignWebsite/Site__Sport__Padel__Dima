@@ -40,13 +40,13 @@ a{color:var(--link)}
 .top{--family-fg:var(--note-fg);--family-fg-strong:var(--note-fg);--family-bg:var(--note-bg)}
 .dbar{position:sticky;top:0;z-index:70;background:var(--note-bg);color:var(--note-fg);--family-fg:var(--note-fg);--family-fg-strong:var(--note-fg);--family-bg:var(--note-bg);--family-top:50%}
 .dbar .family-credit{transform:translateY(-50%)}
-.dnote{margin:0;font:15px/1.4 system-ui,sans-serif;display:flex;align-items:center;min-height:48px;padding:0 9.5rem 0 max(.5rem,env(safe-area-inset-left))}
+.dnote{margin:0;font:1rem/1.4 system-ui,sans-serif;display:flex;align-items:center;min-height:48px;padding:0 9.5rem 0 max(.5rem,env(safe-area-inset-left))}
 .dnote a{color:inherit;font-weight:700}
 .navlinks{display:flex;flex-wrap:wrap;gap:0 1.1rem}.navlinks a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .cta{display:inline-flex;flex-wrap:wrap;max-width:100%;align-items:center;gap:.6rem;min-height:48px;text-decoration:none;font-weight:800;padding:.8rem 1.4rem}
 .lab-frame{padding:clamp(6px,2vw,20px)}
 .morelinks{display:flex;flex-wrap:wrap;gap:0 1.4rem}.morelinks a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
-footer.site{padding:1.5rem 1.25rem 3rem;font-size:15px;font-family:system-ui,sans-serif}
+footer.site{padding:1.5rem 1.25rem 3rem;font-size:1rem;font-family:system-ui,sans-serif}
 footer.site nav{display:flex;flex-wrap:wrap;gap:0 1.25rem;margin-bottom:.6rem}
 footer.site nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 footer.site a{overflow-wrap:anywhere}
@@ -61,7 +61,7 @@ main.sub h1{font-size:clamp(2.2rem,7vw,3.6rem);line-height:1.05;margin:.4rem 0 1
 main.sub h2{font-size:clamp(1.6rem,4.5vw,2.4rem)}
 main.sub p,main.sub li{color:var(--muted)}main.sub a{overflow-wrap:anywhere}
 main.sub .play{margin:1rem 0 2.5rem}
-.mark{font:700 .8rem/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--link)}
+.mark{font:700 1rem/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--link)}
 main.sub pre{white-space:pre-wrap;background:rgba(127,127,127,.12);padding:.8rem 1rem;border-radius:6px}
 .tline{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:0;grid-template-columns:1fr;position:relative}
 @media (min-width:47rem){.tline{grid-template-columns:repeat(3,1fr)}}
@@ -103,7 +103,9 @@ body{font-family:"Barlow Condensed",system-ui,sans-serif;font-size:20px}
 .bug nav{margin-left:auto;padding:0 1rem}.bug nav a{color:#fff}
 .screen{background:linear-gradient(180deg,var(--blue),#062b68);color:#fff;padding:2.5rem 0 0}
 .screen .wrap{display:grid;gap:2rem}
-@media (max-width:59.99rem){.screen{padding-top:0}.screen .wrap{gap:1.2rem;padding:0}.screen .txt{padding:0 1.25rem 2rem}.screen .tv{order:-1;border-width:0 0 6px}.screen .tv img{aspect-ratio:4/5}}
+@media (max-width:59.99rem){.screen{padding-top:0}.screen .wrap{gap:1.2rem;padding:0}.screen .txt{padding:0 1.25rem 2rem}.screen .tv{order:-1;border-width:0 0 6px}.screen .tv img{aspect-ratio:auto;width:100%;height:max(26rem,calc(100svh - 230px));object-fit:cover;object-position:50% 30%}
+  .bug{position:absolute;left:0;right:0;z-index:2;background:rgba(11,22,38,.86)}}
+/* design.b round 4: on phones the LIVE bar sits over the photo, which fills most of the first screen */
 @media (min-width:60rem){.screen .wrap{grid-template-columns:.9fr 1.1fr;align-items:end}.screen .txt{padding-bottom:2.5rem}}
 .screen h1{font-weight:800;text-transform:uppercase;font-size:clamp(6rem,22vw,13rem);line-height:.82;margin:0}
 .screen .lead{font-size:1.5rem;color:#dbe6f7;margin:1rem 0 1.5rem}

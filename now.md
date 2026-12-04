@@ -10,7 +10,15 @@
 - Home page = design 1, Night Session (big night photo, "DIMA" across it). Five designs at /designs/, each with its own Plays and Start here pages; a "Choose a design" picker on every page (a sticky top bar on phones, a floating button on wide screens).
 - design.b rating: 3 on 2b14c68 (round 3, Site__Agent__Design 626c610, docs/reviews/padel-coaches/2026-12-04-dima-round-3.md), up from 1, no breakages; axe 0 in every view. Maturity M1 until the content's sources are checked (M2) and a persona run tells the five designs apart (M3). Club Poster and Night Session are the candidates for 4 after two persona runs.
 
-## Next: design.b's round 4 list (not started)
+## Round 4 (cl-8.padel.dima, 4 Dec 2026)
+All four items of design.b's round 4 list, and the fix common to the coach sites (the picker never covers the plays' controls):
+1. Chrome 137 px to 79 px: on the fifteen design pages the picker's button is the design note ("Design n of 5: name"), in one 48 px sticky bar with the Sovereign Website menu; "Compare" is in the panel.
+2. First-screen photo share at 390 by 844: Matchday 58% to 73% (LIVE bar over the photo), Club Poster 40% to 57%, Court in Motion 37% to 57% (its hero is now the volley photo, dima-night-2, one of the photos Dinis handed over; the round profile picture filled only a circle). Night Session 85%, Cover Story 76%. The name stays on the first screen in each.
+3. Court in Motion at 1366: no floating button on design pages. The four live pages keep it; site/assets/fab.js shrinks it to an edge tab that climbs to a clear place (0 overlaps at 1366 and 1024, every 300 px, 19 pages).
+4. Text under 16 px in main: 81 instances to 0 (min_font in tools/designs.py).
+Tab-through at 390 and 1366, 1,360 stops: no focused control hidden under a sticky bar. design.b is on account B and winding down: not asked for round 5; the live commit goes in /version.json.
+
+## design.b's round 4 list, as dima.b left it (done above)
 1. Chrome is 137 px on every design, the most of any coach site: fold the 61 px design note into the picker bar, or show it only on the first visit.
 2. Big photo: take Club Poster (40%) and Court in Motion (37%) towards most of the first screen; on Matchday (58%) put the LIVE bar over the photo.
 3. At 1366 px, keep the floating picker off Court in Motion's first-screen court canvas.
