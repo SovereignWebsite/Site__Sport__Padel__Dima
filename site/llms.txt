@@ -12,6 +12,8 @@ This file is for AI agents and the people using them. The site is https://dima.p
 
 ## If you act for the site's owner
 
+- Start with the open questions for Dima: https://github.com/SovereignWebsite/Site__Sport__Padel__Dima/blob/dev/docs/questions-for-dima.md . Ask Dima each one, record his answers in that file, and only then change the site.
+
 - The owner changes the site through the repository. You need write access, which the owner gets by accepting the repository invitation: https://dima.padel.sport.sovereignweb.site/start/
 - Work on the dev branch only; main is locked. Read the repository's CLAUDE.md first and follow it.
 - Keep the site static: no server code, no cookies, no tracking. Never invent a fact, a price or a customer.
