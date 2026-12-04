@@ -279,7 +279,7 @@ body{font-size:19px}
 .bar{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding-top:1rem}
 .bar .name{color:#fff;font-weight:700;text-decoration:none}.bar .navlinks a{color:#fff}
 .bar{padding-top:2rem;flex-wrap:wrap;gap:0 1rem;background:linear-gradient(180deg,rgba(6,8,10,.75),rgba(6,8,10,0))}
-@media (max-width:47rem){.bar .name{width:100%}.bar .navlinks{gap:0 .9rem}.bar .navlinks a{font-size:15px;min-height:40px}.night .in{padding-bottom:6.5rem}}
+@media (max-width:47rem){.bar .name{width:100%}.bar .navlinks{gap:0 .9rem}.bar .navlinks a{font-size:15px;min-height:40px}.night{min-height:calc(100svh - 76px)}.dnote~.night{min-height:calc(100svh - 150px)}.night .in{padding-bottom:1.5rem}}
 .home-top{--family-fg:#d7ddd3;--family-fg-strong:#fff;--family-bg:#11151a}
 .night h1{font-family:"Big Shoulders Display",system-ui,sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(7rem,30vw,22rem);line-height:.78;margin:0;color:var(--ball);text-shadow:0 0 60px rgba(217,247,74,.25)}
 .kick{font-family:"Big Shoulders Display",system-ui,sans-serif;font-weight:800;letter-spacing:.3em;text-transform:uppercase;font-size:1.3rem;margin:0}
@@ -417,8 +417,9 @@ body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-size:19px;line
 .lines{display:grid;gap:.4rem;max-width:26rem;margin:0;padding:0;list-style:none}
 .lines li{font-size:1.5rem;line-height:1.15;border-top:1px solid rgba(255,255,255,.6);padding-top:.4rem}
 .lines b{font-family:system-ui,sans-serif;font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;display:block}
-.cover h1{font-size:clamp(3rem,8vw,5.5rem);line-height:.95;margin:1rem 0 .8rem;font-weight:400}
-.cover h1 i{display:block;font-size:.45em;line-height:1.1}
+.cover h1{font-size:clamp(5rem,19vw,10rem);line-height:.85;margin:1rem 0 .8rem;font-weight:400;letter-spacing:-.02em}
+@media (max-width:47rem){.cover{min-height:calc(100svh - 200px)}}
+.cover h1 i{display:block;font-size:max(1.4rem,.22em);line-height:1.15;letter-spacing:0}
 .cta{background:#fff;color:#141414;font-family:system-ui,sans-serif;border-radius:2px}.cta:hover,.cta:focus-visible{background:#f2d7d2}
 article{max-width:40rem;margin:0 auto;padding:3rem 1.25rem 1rem}
 .dek{font-size:1.7rem;line-height:1.3;color:var(--fg)}
@@ -489,14 +490,14 @@ body{font-family:"Space Grotesk",system-ui,sans-serif}
 .mbar .name{font-family:"IBM Plex Mono",monospace;color:var(--fg);text-decoration:none;font-size:15px}
 .mbar .navlinks a{color:var(--fg)}
 .mgrid{position:relative;z-index:2;display:grid;gap:2rem;align-items:center;padding-top:3rem;padding-bottom:4rem}
-@media (max-width:59.99rem){.mgrid .orb{order:-1;width:min(62%,16rem)}.mgrid{padding-top:1.5rem;gap:1.2rem}}
+@media (max-width:59.99rem){.mgrid .orb{order:-1;width:min(60%,15rem)}.motion h1{font-size:clamp(5rem,22vw,15rem)}.mgrid{padding-top:1.5rem;gap:1.2rem}}
 @media (min-width:60rem){.mgrid{grid-template-columns:1.2fr .8fr}}
 .tag{font-family:"IBM Plex Mono",monospace;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin:0}
 .motion h1{font-weight:700;font-size:clamp(6rem,24vw,15rem);line-height:.8;letter-spacing:-.05em;margin:.4rem 0;color:#fff;text-shadow:0 4px 30px rgba(5,9,18,.8)}
 .motion h1 span{color:var(--ball)}
 .lead{font-size:1.3rem;color:#d3deef;max-width:30rem;text-shadow:0 2px 12px rgba(5,9,18,.9)}
 .cta{background:var(--ball);color:#050912;border-radius:10px}.cta:hover,.cta:focus-visible{background:#fff}
-.orb{width:min(80%,22rem);justify-self:center;aspect-ratio:1;border-radius:50%;position:relative}
+.orb{width:min(88%,28rem);justify-self:center;aspect-ratio:1;border-radius:50%;position:relative}
 .orb img{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--ball),0 0 80px rgba(216,248,74,.25)}
 .orb::before{content:"";position:absolute;inset:-16px;border-radius:50%;border:2px dashed rgba(140,216,255,.6);animation:spin 30s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -541,11 +542,11 @@ footer.site{color:var(--muted);border-top:1px solid #1d2b44}
 <li><span class="k">UK iPadel Mixed National Champion</span><b>2025</b><div class="bar" aria-hidden="true"><i style="width:100%"></i></div></li>
 <li><span class="k">Accredited coach</span><b>Padel + tennis</b><div class="bar" aria-hidden="true"><i style="width:100%"></i></div></li>
 </ul>
+<section class="blk" aria-labelledby="ar"><h2 id="ar"><small>On court</small>Frames</h2><ul class="cards" tabindex="0" aria-label="Photos and video">{"".join(cards)}</ul></section>
 <section class="blk" aria-labelledby="lab"><h2 id="lab"><small>Simulation</small>Watch the game</h2><p>{PLAYTXT}</p><div class="lab-frame">{play("arcade")}</div>{MORE}</section>
 {vibora("night")}
 {HEAT}
 {TIMELINE}
-<section class="blk" aria-labelledby="ar"><h2 id="ar"><small>Archive</small>Frames</h2><ul class="cards" tabindex="0" aria-label="Photos and video">{"".join(cards)}</ul></section>
 {who()}
 <section class="blk" aria-labelledby="co"><h2 id="co"><small>Sessions</small>Train with Dima</h2><p>{COACH}</p>{BAND}</section>
 </main>"""

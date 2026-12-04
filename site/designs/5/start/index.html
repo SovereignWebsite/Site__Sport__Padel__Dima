@@ -97,14 +97,14 @@ body{font-family:"Space Grotesk",system-ui,sans-serif}
 .mbar .name{font-family:"IBM Plex Mono",monospace;color:var(--fg);text-decoration:none;font-size:15px}
 .mbar .navlinks a{color:var(--fg)}
 .mgrid{position:relative;z-index:2;display:grid;gap:2rem;align-items:center;padding-top:3rem;padding-bottom:4rem}
-@media (max-width:59.99rem){.mgrid .orb{order:-1;width:min(62%,16rem)}.mgrid{padding-top:1.5rem;gap:1.2rem}}
+@media (max-width:59.99rem){.mgrid .orb{order:-1;width:min(60%,15rem)}.motion h1{font-size:clamp(5rem,22vw,15rem)}.mgrid{padding-top:1.5rem;gap:1.2rem}}
 @media (min-width:60rem){.mgrid{grid-template-columns:1.2fr .8fr}}
 .tag{font-family:"IBM Plex Mono",monospace;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin:0}
 .motion h1{font-weight:700;font-size:clamp(6rem,24vw,15rem);line-height:.8;letter-spacing:-.05em;margin:.4rem 0;color:#fff;text-shadow:0 4px 30px rgba(5,9,18,.8)}
 .motion h1 span{color:var(--ball)}
 .lead{font-size:1.3rem;color:#d3deef;max-width:30rem;text-shadow:0 2px 12px rgba(5,9,18,.9)}
 .cta{background:var(--ball);color:#050912;border-radius:10px}.cta:hover,.cta:focus-visible{background:#fff}
-.orb{width:min(80%,22rem);justify-self:center;aspect-ratio:1;border-radius:50%;position:relative}
+.orb{width:min(88%,28rem);justify-self:center;aspect-ratio:1;border-radius:50%;position:relative}
 .orb img{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--ball),0 0 80px rgba(216,248,74,.25)}
 .orb::before{content:"";position:absolute;inset:-16px;border-radius:50%;border:2px dashed rgba(140,216,255,.6);animation:spin 30s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
