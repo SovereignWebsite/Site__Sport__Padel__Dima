@@ -1,14 +1,14 @@
 {
  "schema": "agent.jml/1",
  "event": "joiner",
- "agent": "cl-8.padel.dima@dinis",
+ "agent": "cl-8.padel.dima-2@dinis",
  "account": "cl-8",
  "cell": "padel",
- "session": "https://claude.ai/code/session_015gaHda4GWque7gxxxpoPY6",
- "at": "2026-12-04T05:45Z",
+ "session": "https://claude.ai/code/session_015gaHdebAFpuvbp8m1V6Jkh",
+ "at": "2026-12-04T11:58Z",
  "standard": "https://github.com/SovereignWebsite/Site__Agent__ABP/blob/dev/site/factory/dinis-cruz/account-d/jml/README.md",
- "change": "takeover from dima.b@SovereignWebsite.dinis (account B)",
- "predecessor": "dima.b@SovereignWebsite.dinis",
+ "change": "takeover from cl-8.padel.dima@dinis gen 1 (recycled at 222k)",
+ "predecessor": "cl-8.padel.dima@dinis gen 1, https://claude.ai/code/session_015gaHda4GWque7gxxxpoPY6 (hand-over 3b8f262)",
  "checks": [
   {
    "group": "identity",
@@ -17,11 +17,11 @@
    "status": "done",
    "proof": "public",
    "evidence": {
-    "commit": "758618b",
-    "cmd": "git log -1 --format=%(trailers:key=Agent) 758618b",
-    "out": "Agent: cl-8.padel.dima@dinis"
+    "commit": "6a3eca5",
+    "cmd": "git log -1 --format=%(trailers:key=Agent) 6a3eca5",
+    "out": "Agent: cl-8.padel.dima-2@dinis"
    },
-   "note": "session title: 🟣 ▶️ 🎾 cl-8.padel.dima@dinis (gen 1)"
+   "note": "session title: 🟣 ▶️ 🎾 cl-8.padel.dima@dinis (gen 2)"
   },
   {
    "group": "identity",
@@ -31,9 +31,9 @@
    "proof": "public",
    "evidence": {
     "url": "https://github.com/SovereignWebsite/Site__Sport__Padel__Dima/blob/dev/agent.json",
-    "quote": "https://claude.ai/code/session_015gaHda4GWque7gxxxpoPY6"
+    "quote": "https://claude.ai/code/session_015gaHdebAFpuvbp8m1V6Jkh"
    },
-   "note": "takeover; predecessor dima.b@SovereignWebsite.dinis, https://claude.ai/code/session_01Kw9UwEGb8kdiAk8yrCo2Be (last commit a3fc650)"
+   "note": "takeover; predecessor cl-8.padel.dima@dinis gen 1, https://claude.ai/code/session_015gaHda4GWque7gxxxpoPY6 (hand-over 3b8f262)"
   },
   {
    "group": "identity",
@@ -42,11 +42,11 @@
    "status": "done",
    "proof": "public",
    "evidence": {
-    "url": "https://github.com/SovereignWebsite/Site__Sport__Padel__Dima/blob/758618b/site/keys/cl-8.padel.dima.json",
-    "path": "site/keys/cl-8.padel.dima.json",
-    "out": "signing sha256:0fdb9f97b3d67a1d"
+    "url": "https://github.com/SovereignWebsite/Site__Sport__Padel__Dima/blob/6a3eca5/site/keys/cl-8.padel.dima-2.json",
+    "path": "site/keys/cl-8.padel.dima-2.json",
+    "out": "fingerprint sha256:0037f08526d27ca7, signing sha256:ecc8fc3a20e3bc2e"
    },
-   "note": "published alone in its own first commit; site/keys/dima.b.json left untouched"
+   "note": "published alone in its own first commit; gen 1's and dima.b's keys left untouched"
   },
   {
    "group": "identity",
@@ -55,9 +55,9 @@
    "status": "done",
    "proof": "public",
    "evidence": {
-    "commit": "758618b",
-    "cmd": "git -c gpg.ssh.allowedSignersFile=<key's ssh> verify-commit 758618b",
-    "out": "Good \"git\" signature for cl-8.padel.dima@dinis with ECDSA key SHA256:l7meOv9tZ7yUfntYMsk3YZqJYs+jNtlFjgeiVyIlvBs"
+    "commit": "6a3eca5",
+    "cmd": "git -c gpg.ssh.allowedSignersFile=<key's ssh> verify-commit 6a3eca5",
+    "out": "Good \"git\" signature for cl-8.padel.dima-2@dinis with ECDSA key SHA256:OoETmUYBFvYjoil632FIZC1UoRlzOueuQdJL4GpMNkg"
    },
    "note": ""
   },
@@ -92,13 +92,11 @@
    "status": "done",
    "proof": "public",
    "evidence": {
-    "quote": "And the account for the paddle is CL8.",
-    "source": "Dinis in b.maestro's session ~04:35 UTC 4 Dec 2026, a relay (Site__Agent__Maestro account-b/outbox/2026-12-04__to-cl-8-maestro__wind-down-and-move.md); confirmed by signed record Site__Agent__Decisions site/factory/dinis-cruz/cl-8/records/2026-12-04__b-padel-move-final.json (067c5f5)",
-    "url": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/dev/site/factory/dinis-cruz/cl-8/records/2026-12-04__b-padel-move-final.json",
-    "cmd": "ssh-keygen -Y verify -n sovereignwebsite-decision -I cl-8.decisions@dinis (key at Site__Agent__Decisions 30c85b6)",
-    "out": "Good \"sovereignwebsite-decision\" signature for cl-8.decisions@dinis"
+    "quote": "Yes move agents here",
+    "source": "Dinis in a cl-8 session at 11:07:38Z 4 Dec 2026, relayed by cl-8.padel.conductor gen 3; signed record Site__Agent__Decisions 2026-12-04__b-padel-move-confirmed.json (357bb33), not yet verified by gen 2",
+    "url": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/dev/site/factory/dinis-cruz/cl-8/records/2026-12-04__b-padel-move-confirmed.json"
    },
-   "note": "a relay of Dinis's words; the record is signed by cl-8.decisions gen 3 (sha256:0c272ff9dabb3e64), verified 2026-12-04 ~05:40Z"
+   "note": "gen 2 started by cl-8.padel.conductor gen 5 under record 2026-12-04__padel-agents-parent-final.json (ca9638e); a relay, not checked here"
   },
   {
    "group": "mandate",
@@ -108,7 +106,7 @@
    "proof": "public",
    "evidence": {
     "url": "https://github.com/SovereignWebsite/Site__Sport__Padel__Dima/blob/dev/agent.json",
-    "quote": "cl-8.padel.conductor@dinis (session_015gaHdeXpKwvfzkyhoDLj3q)"
+    "quote": "cl-8.padel.conductor@dinis gen 5, session_015gaHddX1h3d1SezUCzvd98"
    },
    "note": "cell: padel"
   },
@@ -139,13 +137,13 @@
       "note": "v0.2.0"
      },
      {
-      "repo": "SovereignWebsite/Site__Sport__Padel__Dima@758618b",
+      "repo": "SovereignWebsite/Site__Sport__Padel__Dima@6a3eca5",
       "path": "site/policy/abp.json",
       "sha256": "3e3c1b5c720bd6da"
      }
     ]
    },
-   "note": ""
+   "note": "ABP item carried from gen 1's joiner, not re-read by gen 2"
   },
   {
    "group": "policy",
@@ -157,7 +155,7 @@
     "tool": "policies.json search",
     "result": "no role named for cl-8.padel.dima or padel in abp/policies.json at 4330b9f"
    },
-   "note": "none: unidentified"
+   "note": "none: unidentified (gen 1's search, not repeated)"
   },
   {
    "group": "policy",
@@ -168,7 +166,7 @@
    "evidence": {
     "items": [
      {
-      "repo": "SovereignWebsite/Site__Sport__Padel__Dima@758618b",
+      "repo": "SovereignWebsite/Site__Sport__Padel__Dima@6a3eca5",
       "path": "CLAUDE.md",
       "sha256": "25462303a130e832"
      }
@@ -195,8 +193,8 @@
    "status": "done",
    "proof": "public",
    "evidence": {
-    "commit": "758618b",
-    "out": "Site__Sport__Padel__Dima: push (attached at creation, dev); read by clone --depth 1: Site__Agent__Decisions, Site__Agent__ABP, Site__Agent__Maestro, Site__Sport__Padel__Richard"
+    "commit": "6a3eca5",
+    "out": "Site__Sport__Padel__Dima: push (attached at creation, dev); no other repository read yet"
    },
    "note": "no refusals"
   },
@@ -232,7 +230,7 @@
    "proof": "session",
    "evidence": {
     "tool": "brief",
-    "result": "none held; sealed items wait for Dinis's confirmation in a cl-8 session (record condition 3)"
+    "result": "none held; B holders may reseal to my published key by fingerprint (sha256:0037f08526d27ca7, signing sha256:ecc8fc3a20e3bc2e); nothing sealed into git, a message or a file"
    },
    "note": ""
   },
