@@ -38,7 +38,9 @@ img,video{max-width:100%;height:auto;display:block}
 a{color:var(--link)}
 .wrap{max-width:74rem;margin:0 auto;padding:0 1.25rem}
 .top{--family-fg:var(--note-fg);--family-fg-strong:var(--note-fg);--family-bg:var(--note-bg)}
-.dnote{margin:0;background:var(--note-bg);color:var(--note-fg);font:15px/1.4 system-ui,sans-serif;text-align:left;padding:.6rem 10.5rem .6rem 1.25rem}
+.dbar{position:sticky;top:0;z-index:70;background:var(--note-bg);color:var(--note-fg);--family-fg:var(--note-fg);--family-fg-strong:var(--note-fg);--family-bg:var(--note-bg);--family-top:50%}
+.dbar .family-credit{transform:translateY(-50%)}
+.dnote{margin:0;font:15px/1.4 system-ui,sans-serif;display:flex;align-items:center;min-height:48px;padding:0 9.5rem 0 max(.5rem,env(safe-area-inset-left))}
 .dnote a{color:inherit;font-weight:700}
 .navlinks{display:flex;flex-wrap:wrap;gap:0 1.1rem}.navlinks a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .cta{display:inline-flex;flex-wrap:wrap;max-width:100%;align-items:center;gap:.6rem;min-height:48px;text-decoration:none;font-weight:800;padding:.8rem 1.4rem}
@@ -144,6 +146,10 @@ footer.site{color:var(--muted);border-top:3px solid var(--fg)}
 .fab .fab-n{display:block;font-size:14px}
 .fab .fab-all{display:flex;flex-wrap:wrap;gap:0 1rem;margin-top:10px}.fab .fab-all a{display:inline-flex;align-items:center;min-height:44px}
 @media print{.fab{display:none}}
+.fab.fab-away{right:0;bottom:var(--fab-b,12px)}
+.fab.fab-away summary{width:1.25rem;padding:0;gap:0;justify-content:center;min-height:52px;border-radius:10px 0 0 10px;border-right:0}
+.fab.fab-away summary::before{width:10px;height:10px}
+.fab.fab-away .fl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 body{padding-bottom:84px}
 @media (max-width:47.99rem){
 .fab{position:sticky;top:0;left:0;right:auto;bottom:auto;width:100%}
@@ -158,23 +164,24 @@ a:focus-visible,summary:focus-visible,button:focus-visible,video:focus-visible,[
 .sws-top a{display:inline-flex;align-items:center;min-height:24px;min-width:24px}
 header.top{position:relative}:root{--family-top:.55rem}
 .licence{margin-top:.6rem}
+/* the picker in a design's sticky bar (design.b round 4): no floating button there */
+.fab.fab-bar{position:static;width:auto;font-size:15px}
+.fab.fab-bar summary{width:auto;min-height:40px;padding:.3rem .8rem;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;box-shadow:none;justify-content:flex-start;text-align:left;font-weight:400}
+.fab.fab-bar summary::before{display:none}
+.fab.fab-bar summary::after{content:"";flex:none;width:.45rem;height:.45rem;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px);margin-left:.2rem}
+.fab.fab-bar summary:hover,.fab.fab-bar summary:focus-visible,.fab.fab-bar[open] summary{background:rgba(127,127,127,.18)}
+.fab.fab-bar .fab-panel{top:100%;bottom:auto;left:8px;right:auto;width:min(34rem,calc(100vw - 16px))}
+body:has(.fab-bar){padding-bottom:0}
+html:has(.fab-bar){scroll-padding-top:6rem}
+.skip:focus{z-index:90!important}
+@media (max-width:47.99rem){html:has(.fab){scroll-padding-top:6rem}}
+@media (max-width:47.99rem){.fab.fab-bar .fab-panel{left:8px;right:8px;width:auto}.fab.fab-bar .fw{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 /* fab:end */
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<!-- fab:start -->
-<details class="fab">
-<summary>Choose a design</summary>
-<div class="fab-panel">
-<p>Five looks for this site. Open one, then mix and match: Dima chooses what the site keeps.</p>
-<ul><li><a href="/designs/1/"><img src="/designs/1/thumb.webp" width="600" height="700" alt="" loading="lazy"><span class="fab-n">1. Night Session</span></a></li><li><a href="/designs/2/"><img src="/designs/2/thumb.webp" width="600" height="700" alt="" loading="lazy"><span class="fab-n">2. Matchday</span></a></li><li><a href="/designs/3/" aria-current="page"><img src="/designs/3/thumb.webp" width="600" height="700" alt="" loading="lazy"><span class="fab-n">3. Club Poster</span></a></li><li><a href="/designs/4/"><img src="/designs/4/thumb.webp" width="600" height="700" alt="" loading="lazy"><span class="fab-n">4. Cover Story</span></a></li><li><a href="/designs/5/"><img src="/designs/5/thumb.webp" width="600" height="700" alt="" loading="lazy"><span class="fab-n">5. Court in Motion</span></a></li></ul>
-<p class="fab-all"><a href="/designs/">All five, side by side</a><a href="/">The live site</a></p>
-<script src="/assets/menus.js" defer></script>
-</div>
-</details>
-<!-- fab:end -->
-<header class="top">
+<div class="dbar">
 <details class="family-credit">
   <summary>Sovereign Website</summary>
   <ul>
@@ -192,7 +199,17 @@ header.top{position:relative}:root{--family-top:.55rem}
     <li><a href="https://newsroom.sgit.ai/">Newsroom</a></li>
   </ul>
 </details>
-<p class="dnote">Design 3 of 5: <strong>Club Poster</strong> <a href="/designs/">Compare</a></p>
+<div class="dnote" data-n="3" data-name="Club Poster"><!-- fab:slot --><!-- fab:start --><details class="fab fab-bar">
+<summary><span><span class="fw">Design </span>3 of 5: <strong>Club Poster</strong><span class="vh">. Choose a design</span></span></summary>
+<div class="fab-panel">
+<p>Five looks for this site. Open one, then mix and match: Dima chooses what the site keeps.</p>
+<ul><li><a href="/designs/1/"><img src="/designs/1/thumb.webp" width="600" height="700" alt="" loading="lazy"><span class="fab-n">1. Night Session</span></a></li><li><a href="/designs/2/"><img src="/designs/2/thumb.webp" width="600" height="700" alt="" loading="lazy"><span class="fab-n">2. Matchday</span></a></li><li><a href="/designs/3/" aria-current="page"><img src="/designs/3/thumb.webp" width="600" height="700" alt="" loading="lazy"><span class="fab-n">3. Club Poster</span></a></li><li><a href="/designs/4/"><img src="/designs/4/thumb.webp" width="600" height="700" alt="" loading="lazy"><span class="fab-n">4. Cover Story</span></a></li><li><a href="/designs/5/"><img src="/designs/5/thumb.webp" width="600" height="700" alt="" loading="lazy"><span class="fab-n">5. Court in Motion</span></a></li></ul>
+<p class="fab-all"><a href="/designs/">Compare all five, side by side</a><a href="/">The live site</a></p>
+<script src="/assets/menus.js" defer></script>
+</div>
+</details><!-- fab:end --></div>
+</div>
+<header class="top">
 <div class="poster wrap">
 <div class="pbar"><a class="name" href="/designs/3/">Dima, padel coach</a><nav class="navlinks" aria-label="This site"><a href="/designs/3/plays/">Plays</a><a href="/designs/">Designs</a></nav></div>
 <div class="pgrid">

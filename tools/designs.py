@@ -98,7 +98,9 @@ img,video{max-width:100%;height:auto;display:block}
 a{color:var(--link)}
 .wrap{max-width:74rem;margin:0 auto;padding:0 1.25rem}
 .top{--family-fg:var(--note-fg);--family-fg-strong:var(--note-fg);--family-bg:var(--note-bg)}
-.dnote{margin:0;background:var(--note-bg);color:var(--note-fg);font:15px/1.4 system-ui,sans-serif;text-align:left;padding:.6rem 10.5rem .6rem 1.25rem}
+.dbar{position:sticky;top:0;z-index:70;background:var(--note-bg);color:var(--note-fg);--family-fg:var(--note-fg);--family-fg-strong:var(--note-fg);--family-bg:var(--note-bg);--family-top:50%}
+.dbar .family-credit{transform:translateY(-50%)}
+.dnote{margin:0;font:15px/1.4 system-ui,sans-serif;display:flex;align-items:center;min-height:48px;padding:0 9.5rem 0 max(.5rem,env(safe-area-inset-left))}
 .dnote a{color:inherit;font-weight:700}
 .navlinks{display:flex;flex-wrap:wrap;gap:0 1.1rem}.navlinks a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .cta{display:inline-flex;flex-wrap:wrap;max-width:100%;align-items:center;gap:.6rem;min-height:48px;text-decoration:none;font-weight:800;padding:.8rem 1.4rem}
@@ -153,9 +155,13 @@ def head(path, t, d, index=False):
 
 
 def top(n, name):
-    return f"""<header class="top">
+    # design.b round 4: the design note and the picker are one sticky bar (it was a 44 px picker bar and a 61 px note).
+    # tools/fab.py puts the picker in the slot; its button reads "Design n of 5: name" and its panel holds "Compare".
+    return f"""<div class="dbar">
 {FC_HTML}
-<p class="dnote">Design {n} of 5: <strong>{name}</strong> <a href="/designs/">Compare</a></p>"""
+<div class="dnote" data-n="{n}" data-name="{name}"><!-- fab:slot --></div>
+</div>
+<header class="top">"""
 
 
 def footer():
@@ -279,7 +285,7 @@ body{font-size:19px}
 .bar{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding-top:1rem}
 .bar .name{color:#fff;font-weight:700;text-decoration:none}.bar .navlinks a{color:#fff}
 .bar{padding-top:2rem;flex-wrap:wrap;gap:0 1rem;background:linear-gradient(180deg,rgba(6,8,10,.75),rgba(6,8,10,0))}
-@media (max-width:47rem){.bar .name{width:100%}.bar .navlinks{gap:0 .9rem}.bar .navlinks a{font-size:15px;min-height:40px}.night{min-height:calc(100svh - 76px)}.dnote~.night{min-height:calc(100svh - 150px)}.night .in{padding-bottom:1.5rem}}
+@media (max-width:47rem){.bar .name{width:100%}.bar .navlinks{gap:0 .9rem}.bar .navlinks a{font-size:15px;min-height:40px}.night{min-height:calc(100svh - 76px)}body:has(.dbar) .night{min-height:calc(100svh - 127px)}.night .in{padding-bottom:1.5rem}}
 .home-top{--family-fg:#d7ddd3;--family-fg-strong:#fff;--family-bg:#11151a}
 .night h1{font-family:"Big Shoulders Display",system-ui,sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(7rem,30vw,22rem);line-height:.78;margin:0;color:var(--ball);text-shadow:0 0 60px rgba(217,247,74,.25)}
 .kick{font-family:"Big Shoulders Display",system-ui,sans-serif;font-weight:800;letter-spacing:.3em;text-transform:uppercase;font-size:1.3rem;margin:0}

@@ -4,7 +4,7 @@
 # A floating button (bottom right) on wide screens, a sticky bar at the top on phones (design.b round 2: never over a
 # control), opens a panel of the five designs. details/summary; /assets/menus.js adds Esc and tap-outside to close.
 # Idempotent: it replaces what sits between its markers. Run after tools/designs.py:  python3 tools/fab.py
-# By dima.b@SovereignWebsite.dinis.
+# By dima.b@SovereignWebsite.dinis. site/assets/fab.js (cl-8.padel.dima@dinis) moves the wide-screen button off any control.
 import re
 
 PAGES = ["site/index.html", "site/plays/index.html", "site/start/index.html", "site/designs/index.html"] + \
@@ -28,6 +28,10 @@ CSS = """/* fab:start */
 .fab .fab-n{display:block;font-size:14px}
 .fab .fab-all{display:flex;flex-wrap:wrap;gap:0 1rem;margin-top:10px}.fab .fab-all a{display:inline-flex;align-items:center;min-height:44px}
 @media print{.fab{display:none}}
+.fab.fab-away{right:0;bottom:var(--fab-b,12px)}
+.fab.fab-away summary{width:1.25rem;padding:0;gap:0;justify-content:center;min-height:52px;border-radius:10px 0 0 10px;border-right:0}
+.fab.fab-away summary::before{width:10px;height:10px}
+.fab.fab-away .fl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 body{padding-bottom:84px}
 @media (max-width:47.99rem){
 .fab{position:sticky;top:0;left:0;right:auto;bottom:auto;width:100%}
@@ -42,6 +46,18 @@ a:focus-visible,summary:focus-visible,button:focus-visible,video:focus-visible,[
 .sws-top a{display:inline-flex;align-items:center;min-height:24px;min-width:24px}
 header.top{position:relative}:root{--family-top:.55rem}
 .licence{margin-top:.6rem}
+/* the picker in a design's sticky bar (design.b round 4): no floating button there */
+.fab.fab-bar{position:static;width:auto;font-size:15px}
+.fab.fab-bar summary{width:auto;min-height:40px;padding:.3rem .8rem;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;box-shadow:none;justify-content:flex-start;text-align:left;font-weight:400}
+.fab.fab-bar summary::before{display:none}
+.fab.fab-bar summary::after{content:"";flex:none;width:.45rem;height:.45rem;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px);margin-left:.2rem}
+.fab.fab-bar summary:hover,.fab.fab-bar summary:focus-visible,.fab.fab-bar[open] summary{background:rgba(127,127,127,.18)}
+.fab.fab-bar .fab-panel{top:100%;bottom:auto;left:8px;right:auto;width:min(34rem,calc(100vw - 16px))}
+body:has(.fab-bar){padding-bottom:0}
+html:has(.fab-bar){scroll-padding-top:6rem}
+.skip:focus{z-index:90!important}
+@media (max-width:47.99rem){html:has(.fab){scroll-padding-top:6rem}}
+@media (max-width:47.99rem){.fab.fab-bar .fab-panel{left:8px;right:8px;width:auto}.fab.fab-bar .fw{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 /* fab:end */
 """
 
@@ -55,13 +71,23 @@ def html_for(page):
         cur = ' aria-current="page"' if here == f"/designs/{i}/{kind}" else ""
         items.append(f'<li><a href="/designs/{i}/{kind}"{cur}><img src="/designs/{i}/thumb.webp" width="600" height="700" alt="" loading="lazy"><span class="fab-n">{i}. {name}</span></a></li>')
     live = ' aria-current="page"' if here == "/" else ""
-    return f"""<!-- fab:start -->
-<details class="fab">
-<summary>Choose a design</summary>
+    m = re.search(r'<div class="dnote" data-n="(\d)" data-name="([^"]+)">', open(page).read())
+    if m:  # a design page: the picker is its sticky bar's button
+        return f"""<!-- fab:start --><details class="fab fab-bar">
+<summary><span><span class="fw">Design </span>{m.group(1)} of 5: <strong>{m.group(2)}</strong><span class="vh">. Choose a design</span></span></summary>
 <div class="fab-panel">
 <p>Five looks for this site. Open one, then mix and match: Dima chooses what the site keeps.</p>
 <ul>{''.join(items)}</ul>
-<p class="fab-all"><a href="/designs/">All five, side by side</a><a href="/{kind}"{live}>The live site</a></p>\n<script src="/assets/menus.js" defer></script>
+<p class="fab-all"><a href="/designs/">Compare all five, side by side</a><a href="/{kind}"{live}>The live site</a></p>\n<script src="/assets/menus.js" defer></script>
+</div>
+</details><!-- fab:end -->"""
+    return f"""<!-- fab:start -->
+<details class="fab">
+<summary><span class="fl">Choose a design</span></summary>
+<div class="fab-panel">
+<p>Five looks for this site. Open one, then mix and match: Dima chooses what the site keeps.</p>
+<ul>{''.join(items)}</ul>
+<p class="fab-all"><a href="/designs/">All five, side by side</a><a href="/{kind}"{live}>The live site</a></p>\n<script src="/assets/menus.js" defer></script><script src="/assets/fab.js" defer></script>
 </div>
 </details>
 <!-- fab:end -->
@@ -74,8 +100,9 @@ for p in PAGES:
     s = open(p).read()
     s = re.sub(r"/\* fab:start \*/.*?/\* fab:end \*/\n", "", s, flags=re.S)
     s = s.replace("</style>", CSS + "</style>", 1)
-    s = re.sub(r"<!-- fab:start -->.*?<!-- fab:end -->\n", "", s, flags=re.S)
-    s = s.replace('<a class="skip" href="#main">Skip to content</a>\n', '<a class="skip" href="#main">Skip to content</a>\n' + html_for(p), 1)
+    s = re.sub(r"<!-- fab:start -->.*?<!-- fab:end -->\n?", "", s, flags=re.S)
+    if "<!-- fab:slot -->" in s: s = s.replace("<!-- fab:slot -->", "<!-- fab:slot -->" + html_for(p), 1)
+    else: s = s.replace('<a class="skip" href="#main">Skip to content</a>\n', '<a class="skip" href="#main">Skip to content</a>\n' + html_for(p), 1)
     s = re.sub(r"<!-- licence:start -->.*?<!-- licence:end -->\n", "", s, flags=re.S)
     s = s.replace("</footer>", LIC + "\n</footer>", 1)
     open(p, "w").write(s)
