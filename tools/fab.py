@@ -8,7 +8,7 @@ import re
 
 PAGES = ["site/index.html", "site/plays/index.html", "site/start/index.html", "site/designs/index.html"] + \
         [f"site/designs/{n}/index.html" for n in range(1, 6)]
-NAMES = ["Matchday", "Night Session", "Club Poster", "Cover Story", "Court in Motion"]
+NAMES = ["Night Session", "Matchday", "Club Poster", "Cover Story", "Court in Motion"]
 
 CSS = """/* fab:start */
 .fab{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:70;font:600 15px/1.3 system-ui,-apple-system,Segoe UI,sans-serif}

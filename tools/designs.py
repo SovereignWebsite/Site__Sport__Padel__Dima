@@ -9,9 +9,10 @@ import os, html
 
 ROOT = "site"
 BASE = "https://dima.padel.sport.sovereignweb.site"
-home = open(f"{ROOT}/index.html").read()
-FC_CSS = home[home.index("/* The Sovereign Website credit"):home.index(".hero{")]
-FC_HTML = home[home.index('<details class="family-credit">'):home.index("</details>") + len("</details>")]
+src = open(f"{ROOT}/start/index.html").read()  # the seeded family credit, as the start page carries it
+FC_CSS = src[src.index("/* The Sovereign Website credit"):src.index(".top{display:flex")]
+FC_HTML = src[src.index('<details class="family-credit">'):src.index("</details>") + len("</details>")]
+HOME_DESC = "Dima is an accredited padel and tennis coach in London, coaching since 2013. UK iPadel Mixed National Champion 2025."
 IG = "https://www.instagram.com/dimapadellondon/"
 STUDIO = "https://padel.sport.sovereignweb.site/studio/"
 
@@ -112,7 +113,7 @@ footer.site a{overflow-wrap:anywhere}
 """
 
 
-def head(path, t, d):
+def head(path, t, d, index=False):
     url, im = BASE + path, BASE + "/assets/share/card-1200x630.jpg"
     return f"""<!doctype html>
 <html lang="en-GB">
@@ -121,8 +122,7 @@ def head(path, t, d):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{t}</title>
 <meta name="description" content="{d}">
-<meta name="robots" content="noindex">
-<meta property="og:type" content="website">
+{"" if index else '<meta name="robots" content="noindex">\n'}<meta property="og:type" content="website">
 <meta property="og:site_name" content="Dima, padel coach">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="{url}">
@@ -161,13 +161,25 @@ def page(n, name, tag, css, body, extra_js=""):
             + '<a class="skip" href="#main">Skip to content</a>\n' + body + "\n" + footer() + extra_js + "\n</body>\n</html>\n")
 
 
+YOURS = f'''<section class="yours" aria-labelledby="yours-h">
+<h2 id="yours-h">This site is yours, Dima</h2>
+<p>Everything on this site lives in a GitHub repository that you control: <a href="https://github.com/SovereignWebsite/Site__Sport__Padel__Dima">SovereignWebsite/Site__Sport__Padel__Dima</a>. Send Dinis your GitHub name and ask "here's my GitHub, can I edit it?", and it is yours to change.</p>
+<p>You can edit it yourself on GitHub, or with your own Claude: connect it to the repository and say what you want, in plain words. It makes the change and the site updates in a minute or two.</p>
+<ul><li>Your words, facts and results</li><li>Your photos and videos</li><li>Which of the <a href="/designs/">five designs</a> the site uses, or a mix of them</li><li>The plays you teach, drawn in the <a href="{STUDIO}">Padel Studio</a></li><li>How people book you</li></ul>
+<p><a href="/start/#questions">Start here</a>: the steps, and a few questions for you.</p>
+</section>'''
+HOME_FOOTER = f"""<footer class="site wrap">
+<nav aria-label="About this site"><a href="/designs/">Designs</a><a href="/plays/">Plays</a><a href="/start/">Start here</a><a href="/agents/">Use with your AI</a><a href="/admin/">How this site was made</a><a href="/policy/">How this site is governed</a></nav>
+Photos and video of Dima: from his Instagram, <a href="{IG}">@dimapadellondon</a>. The animated plays come from the <a href="{STUDIO}">Padel Studio</a> library and show general coaching ideas. A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a>. Source: <a href="https://github.com/SovereignWebsite/Site__Sport__Padel__Dima">github.com/SovereignWebsite/Site__Sport__Padel__Dima</a>.
+</footer>
+<script src="https://padel.sport.sovereignweb.site/studio/embed.js" defer></script>"""
 BAND = f'<div class="band"><h2>Ready to play?</h2><a class="cta" href="{IG}">@dimapadellondon <span aria-hidden="true">&rarr;</span></a></div>'
 MORE = '<p class="morelinks"><a href="/plays/">The lob to take the net</a><a href="/plays/">Defending off the back glass</a></p>'
 CTA = f'<a class="cta" href="{IG}">Message Dima on Instagram <span aria-hidden="true">&rarr;</span></a>'
 NAV = '<nav class="navlinks" aria-label="This site"><a href="/plays/">Plays</a><a href="/designs/">Designs</a></nav>'
 
 
-# 1. MATCHDAY: a live TV broadcast. Score bug, lower third, scoreboard stats, a highlights reel that scrolls sideways.
+# 2. MATCHDAY: a live TV broadcast. Score bug, lower third, scoreboard stats, a highlights reel that scrolls sideways.
 def d1():
     css = """
 :root{--bg:#eef2f8;--fg:#0b1626;--muted:#45556b;--link:#0a4fa3;--note-bg:#ffe94d;--note-fg:#0b1626;--blue:#0a3d91;--ball:#ffe94d;--red:#d01526}
@@ -211,7 +223,7 @@ footer.site{color:var(--muted)}
 """
     reel = [f'<li><figure>{VIDEO}<figcaption class="cap"><i>Replay</i> Viboras, Rocks Lane Chiswick</figcaption></figure></li>']
     reel += [f'<li><figure>{img(k)}<figcaption class="cap"><i>{i+1:02d}</i> {P[k][4]}</figcaption></figure></li>' for i, k in enumerate(ORDER)]
-    body = top(1, "Matchday") + f"""
+    body = top(2, "Matchday") + f"""
 <div class="bug"><span class="live">Live</span><span class="who">Dima</span><span class="where">Padel coach, London</span>{NAV.replace('class="navlinks"', 'class="navlinks"', 1)}</div>
 <div class="screen"><div class="wrap">
 <div class="txt"><h1>Dima</h1><p class="lead">{LEAD}</p>{CTA}</div>
@@ -236,11 +248,11 @@ footer.site{color:var(--muted)}
 <h2 id="co">Book a session</h2><p>{COACH}</p>{BAND}
 </div></section>
 </main>"""
-    return page(1, "Matchday", "A live TV broadcast: score bug, lower third, scoreboard and a highlights reel.", css, body)
+    return page(2, "Matchday", "A live TV broadcast: score bug, lower third, scoreboard and a highlights reel.", css, body)
 
 
-# 2. NIGHT SESSION: the floodlit court at night. A full-screen photograph, the name across it, a masonry wall.
-def d2():
+# 1. NIGHT SESSION (also the live home page; Dinis, 4 Dec 2026: "the first one should always be the one that has a big photo of the player"): the floodlit court at night. A full-screen photograph, the name across it, a masonry wall.
+def d2(home=False):
     css = """
 :root{--bg:#06080a;--fg:#f3f5ef;--muted:#aab2a8;--link:#d9f74a;--note-bg:#d9f74a;--note-fg:#06080a;--ball:#d9f74a}
 body{font-size:19px}
@@ -250,6 +262,9 @@ body{font-size:19px}
 .night .in{position:relative;z-index:1;padding-bottom:3rem;padding-top:5rem}
 .bar{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding-top:1rem}
 .bar .name{color:#fff;font-weight:700;text-decoration:none}.bar .navlinks a{color:#fff}
+.bar{padding-top:2rem;flex-wrap:wrap;gap:0 1rem;background:linear-gradient(180deg,rgba(6,8,10,.75),rgba(6,8,10,0))}
+@media (max-width:47rem){.bar .name{width:100%}.bar .navlinks{gap:0 .9rem}.bar .navlinks a{font-size:15px;min-height:40px}.night .in{padding-bottom:6.5rem}}
+.home-top{--family-fg:#d7ddd3;--family-fg-strong:#fff;--family-bg:#11151a}
 .night h1{font-family:"Big Shoulders Display",system-ui,sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(7rem,30vw,22rem);line-height:.78;margin:0;color:var(--ball);text-shadow:0 0 60px rgba(217,247,74,.25)}
 .kick{font-family:"Big Shoulders Display",system-ui,sans-serif;font-weight:800;letter-spacing:.3em;text-transform:uppercase;font-size:1.3rem;margin:0}
 .lead{font-size:1.3rem;color:#e3e8df;max-width:30rem}
@@ -270,12 +285,16 @@ section.blk{padding:2.5rem 0}.blk p{color:var(--muted)}
 .band{border:2px solid var(--ball);border-radius:24px;padding:2rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
 .band h2{margin:0}
 footer.site{color:var(--muted);border-top:1px solid #20261f}
+.yours{border:1px solid #2a3028;border-radius:24px;padding:1.6rem;margin:1rem 0 2.5rem;background:#0b0f0c}.yours h2{font-size:clamp(2rem,5vw,3rem)}
+.yours p,.yours ul{color:var(--muted)}.yours ul{padding-left:1.2rem}.yours a{overflow-wrap:anywhere}
 """
     wall = [f'<li><figure>{VIDEO}<figcaption>{VIDEO_CAP}</figcaption></figure></li>']
     wall += [f'<li><figure>{img(k)}<figcaption>{P[k][4]}</figcaption></figure></li>' for k in ["n2", "m1", "l3", "n3", "t1", "l2", "m2", "t3", "l1", "t2"]]
-    body = top(2, "Night Session") + f"""
+    hd = f'<header class="top home-top">\n{FC_HTML}' if home else top(1, "Night Session")
+    nav = ('<nav class="navlinks" aria-label="This site"><a href="/designs/">Designs</a><a href="/plays/">Plays</a><a href="/start/">Start here</a><a href="/agents/">Use with your AI</a></nav>' if home else NAV)
+    body = hd + f"""
 <div class="night">{img("n1", lazy=False)}
-<div class="bar wrap"><a class="name" href="/">Dima, padel coach</a>{NAV}</div>
+<div class="bar wrap"><a class="name" href="/">Dima, padel coach</a>{nav}</div>
 <div class="in wrap"><p class="kick">Padel coach, London</p><h1>Dima</h1><p class="lead">{LEAD}</p>{CTA}</div>
 </div>
 </header>
@@ -289,8 +308,12 @@ footer.site{color:var(--muted);border-top:1px solid #20261f}
 <section class="blk" aria-labelledby="lab"><h2 id="lab">Watch the game</h2><p>{PLAYTXT}</p><div class="lab-frame">{play("chalk")}</div>{MORE}</section>
 {vibora("night")}
 <section class="blk" aria-labelledby="co"><h2 id="co">Train with Dima</h2><p>{COACH}</p>{BAND}</section>
+{YOURS if home else ""}
 </main>"""
-    return page(2, "Night Session", "The floodlit court at night: a full-screen photograph, the name across it, a wall of photos. Dark on purpose.", css, body)
+    if home:
+        return (head("/", "Dima, padel coach", HOME_DESC, index=True) + "<style>\n" + FONTS + BASECSS + TLCSS + FC_CSS + css + "</style>\n</head>\n<body>\n"
+                + '<a class="skip" href="#main">Skip to content</a>\n' + body + "\n" + HOME_FOOTER + "\n</body>\n</html>\n")
+    return page(1, "Night Session", "The floodlit court at night: a full-screen photograph, the name across it, a wall of photos. Dark on purpose.", css, body)
 
 
 # 3. CLUB POSTER: a bold printed poster. Narrow headlines, wide labels, numbered prints pinned in a grid.
@@ -509,8 +532,8 @@ footer.site{color:var(--muted);border-top:1px solid #1d2b44}
                 extra_js='\n<script src="/designs/court.js" defer></script>')
 
 
-DESIGNS = [(1, "Matchday", "A live TV broadcast: score bug, lower third, scoreboard and a sideways highlights reel.", d1),
-           (2, "Night Session", "The floodlit court at night: a full-screen photograph with the name across it, and a wall of photos.", d2),
+DESIGNS = [(1, "Night Session", "The floodlit court at night: a full-screen photograph with the name across it, and a wall of photos.", d2),
+           (2, "Matchday", "A live TV broadcast: score bug, lower third, scoreboard and a sideways highlights reel.", d1),
            (3, "Club Poster", "A bold club poster: very narrow headlines, very wide labels, numbered prints pinned in a grid.", d3),
            (4, "Cover Story", "A sports magazine: a cover with masthead and cover lines, then an article with photo spreads.", d4),
            (5, "Court in Motion", "A WebGL padel court with balls flying in arcs behind the name, data readouts and tilting cards.", d5)]
@@ -537,7 +560,7 @@ footer{padding-top:0;font-size:.9rem;color:var(--muted)}footer a{display:inline-
 <header>{FC_HTML}</header>
 <main id="main">
 <h1>Choose a design</h1>
-<p>Five completely different looks for Dima's site, each built around his photos and his vibora video. The words are the same in all of them; the layout, the type and the mood change. The <a href="/">live home page</a> is a sixth option. Dima chooses the one the site will use.</p>
+<p>Five completely different looks for Dima's site, each built around his photos and his vibora video. The words are the same in all of them; the layout, the type and the mood change. Design 1, Night Session, is what the live site opens with. Dima chooses the one the site keeps, or a mix.</p>
 <ul class="grid">
 {items}
 </ul>
@@ -552,6 +575,7 @@ for n, name, tag, fn in DESIGNS:
     os.makedirs(f"{ROOT}/designs/{n}", exist_ok=True)
     open(f"{ROOT}/designs/{n}/index.html", "w").write(fn())
 open(f"{ROOT}/designs/index.html", "w").write(chooser())
+open(f"{ROOT}/index.html", "w").write(d2(home=True))  # the live home page is design 1
 print("built", len(DESIGNS), "designs and the chooser")
 
 # The floating five-design picker and the licence line, on these pages and the live ones.
