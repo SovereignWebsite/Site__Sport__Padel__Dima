@@ -1,0 +1,60 @@
+<div class="mark">Start here</div>
+<h1>Your site, and how to take it over</h1>
+<p>This page is for the owner of Dima, padel coach. The site is static files in one GitHub repository, <a href="https://github.com/SovereignWebsite/Site__Sport__Padel__Dima">SovereignWebsite/Site__Sport__Padel__Dima</a>. It is served at <a href="https://dima.padel.sport.sovereignweb.site/">https://dima.padel.sport.sovereignweb.site</a> from the <code>site/</code> folder on the <code>dev</code> branch.</p>
+<h2>1. Connect GitHub</h2>
+<ol>
+<li>Make a GitHub account at <a href="https://github.com/signup">github.com/signup</a>, if you do not have one.</li>
+<li>Send your GitHub login to the person who made this site. You get two invitations: one to the repository, with write (push) access, and one to join the SovereignWebsite organisation as a member. Membership gives you no access to anything else; it lets your own Claude work with your repository.</li>
+<li>Accept the repository invitation: signed in to GitHub, open <a href="https://github.com/SovereignWebsite/Site__Sport__Padel__Dima">the repository</a> and press <strong>View invitation</strong> on the banner, or use the link in the email.</li>
+<li>Accept the organisation invitation at <a href="https://github.com/orgs/SovereignWebsite/invitation">github.com/orgs/SovereignWebsite/invitation</a> ("Join SovereignWebsite"). Use this address: the link in the email may not offer the button.</li>
+<li>If you use Claude, open its GitHub settings and press <strong>Check again</strong> next to SovereignWebsite. Until you are a member it shows "Needs reconnecting".</li>
+<li>If your own AI assistant will make changes, ask it first to make its own signing key and publish the public half in <code>site/keys/</code>, as <a href="/llms.txt">llms.txt</a> says. Its commits are then checked against that key. Your own edits on GitHub need no key.</li>
+</ol>
+<h2 id="questions">Questions for you, Dima</h2>
+<p>A few questions so your site says exactly what you want. Answer as many as you like: tell Dinis, open an issue, or ask your own AI assistant to go through them with you and record your answers in <a href="https://github.com/SovereignWebsite/Site__Sport__Padel__Dima/blob/dev/docs/questions-for-dima.md">docs/questions-for-dima.md</a>. Nothing goes on the site until you have said so.</p>
+<h3>Your awards and results</h3>
+<ol start="1">
+<li><strong>The medal photo</strong> (you in a scarf, holding a medal, at Rocks Lane Chiswick): what was the medal for? Event, date and result.</li>
+<li><strong>The award in its case</strong> (you in a Rocks Lane jacket): what was it for?</li>
+<li><strong>UK iPadel Mixed National Champions 2025</strong>: would you like your partner named on the site? If yes, how should we name them, and have they agreed?</li>
+<li>Any other results you want listed, with the year.</li>
+</ol>
+<h3>Credits</h3>
+<ol start="5">
+<li><strong>Photographer</strong>: in your post of 20 October 2025 ("Some pics from the last LTA tournament") you thank a photographer. Would you like them credited on the site by name or handle, and are they happy with that?</li>
+<li><strong>The vibora video</strong> (Rocks Lane Chiswick): someone feeds the balls, far across the court. Are you and they happy for it to stay as it is?</li>
+<li>Is there any photo on the site you would like taken down or swapped?</li>
+</ol>
+<h3>About you</h3>
+<ol start="8">
+<li><strong>Your name</strong>: the site says "Dima". Would you also like your full name shown?</li>
+<li><strong>Your bio</strong> on Instagram is cut off after "UK Ipadel Mixed National Champions 2025...". What does the rest say?</li>
+<li><strong>The flags</strong> in your bio (Uzbekistan, UK, UAE, Seychelles, Singapore, Australia): what do they stand for? Places you have coached, played or lived?</li>
+<li><strong>Your story highlights</strong> mention the Global Tennis Academy, the Seychelles, Singapore and Australia. Is there anything from those you would like on the site?</li>
+</ol>
+<h3>Your coaching</h3>
+<ol start="12">
+<li><strong>Where</strong>: the site says you coach at Rocks Lane in London. Which Rocks Lane venues (Chiswick, others)?</li>
+<li><strong>What you offer</strong>: private lessons, group sessions, clinics, juniors, tennis as well as padel? For which levels?</li>
+<li><strong>Prices</strong>: the site lists none. Would you like prices shown, and which?</li>
+<li><strong>Booking</strong>: the site sends people to message you on Instagram. Is that how you would like to be contacted, or is there a booking page you would prefer?</li>
+<li><strong>Your coaching in a sentence</strong>: how would you describe the way you coach?</li>
+</ol>
+<h3>Your site</h3>
+<ol start="17">
+<li><strong>Design</strong>: which of the designs at <a href="/designs/">the designs page</a> do you like best? The live home page counts as one of them.</li>
+<li>Anything you would like added: plays you teach (we can animate them), videos, a schedule, testimonials (only with each player's agreement)?</li>
+</ol>
+<h2>2. Make your first change</h2>
+<ol>
+<li>Open <a href="https://github.com/SovereignWebsite/Site__Sport__Padel__Dima/tree/dev/site">the site folder on dev</a> and pick the page to change (the home page is <code>site/index.html</code>).</li>
+<li>Press the pencil, edit, then <strong>Commit changes</strong> to the <code>dev</code> branch.</li>
+<li>The <a href="https://github.com/SovereignWebsite/Site__Sport__Padel__Dima/actions">Pages workflow</a> publishes it, and the site updates in a minute or two. The <code>main</code> branch is locked; everything goes through <code>dev</code>.</li>
+</ol>
+<p>Or let your own AI agent make the change: see <a href="/agents/">Use with your AI</a>.</p>
+<h2>3. Ask for one more pass</h2>
+<p>Open an issue at <a href="https://github.com/SovereignWebsite/Site__Sport__Padel__Dima/issues/new">https://github.com/SovereignWebsite/Site__Sport__Padel__Dima/issues/new</a> saying what you would like changed, or ask the person who made the site. The site's agents work from the repository, so the issue is the record.</p>
+<h2>4. It is yours</h2>
+<p>The files, the history and the address are in a repository you control. You can move it anywhere, at any time: it is plain HTML with no server code, no cookies and no tracking.</p>
+<p>To edit it with Claude: connect your GitHub to Claude, open a session on this repository, and say what you want changed (your words, photos, design, plays or how people book you). Claude reads this page and the repository's rules, makes the change on the dev branch, and the site updates in a minute or two.</p>
+<p>Our own words, designs and code here are shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Your photos and videos stay yours.</p>

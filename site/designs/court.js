@@ -67,8 +67,13 @@
     gl.uniform4fv(uC, rgba); gl.uniform1f(uPt, point ? 1 : 0); gl.drawArrays(mode, 0, arr.length / 3);
   }
 
-  let on = true, last = 0;
-  new IntersectionObserver(es => { on = es[0].isIntersecting; if (on && !still) requestAnimationFrame(frame); }).observe(cv);
+  let on = true, paused = false;
+  const btn = document.querySelector('[data-court-pause]');
+  if (btn) {
+    if (still) btn.hidden = true;
+    btn.addEventListener('click', () => { paused = !paused; btn.setAttribute('aria-pressed', String(paused)); btn.textContent = paused ? 'Play animation' : 'Pause animation'; if (!paused) requestAnimationFrame(frame); });
+  }
+  new IntersectionObserver(es => { on = es[0].isIntersecting; if (on && !still && !paused) requestAnimationFrame(frame); }).observe(cv);
   function frame(ms) {
     const t = ms / 1000;
     const w = cv.clientWidth, h = cv.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
@@ -95,7 +100,7 @@
     }
     if (tr.length) draw(tr, tsz, gl.POINTS, [.85, .97, .29, .35], true);
     if (pts.length) draw(pts, sz, gl.POINTS, [.85, .97, .29, 1], true);
-    if (!still && on) requestAnimationFrame(frame);
+    if (!still && on && !paused) requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
 })();

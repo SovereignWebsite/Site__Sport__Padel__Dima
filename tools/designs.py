@@ -5,13 +5,14 @@
 # Every design carries the same facts (from the live page, nothing new), the same photos and video, and the same play.
 # Run from the repository root: python3 tools/designs.py   (then tools/design-shots.py for the chooser thumbnails)
 # By dima.b@SovereignWebsite.dinis.
-import os, html
+import os, html, re
 
 ROOT = "site"
 BASE = "https://dima.padel.sport.sovereignweb.site"
-src = open(f"{ROOT}/start/index.html").read()  # the seeded family credit, as the start page carries it
-FC_CSS = src[src.index("/* The Sovereign Website credit"):src.index(".top{display:flex")]
-FC_HTML = src[src.index('<details class="family-credit">'):src.index("</details>") + len("</details>")]
+FC_CSS = open("tools/src/family-credit.css").read()    # the seeded family credit, saved once from the seeded start page
+FC_HTML = open("tools/src/family-credit.html").read()
+CSSD = {}  # each design's own CSS, by design number, for its subpages
+THEME = {1: "chalk", 2: "broadcast", 3: "print", 4: "print", 5: "arcade"}  # the Studio embed theme in each design
 HOME_DESC = "Dima is an accredited padel and tennis coach in London, coaching since 2013. UK iPadel Mixed National Champion 2025."
 IG = "https://www.instagram.com/dimapadellondon/"
 STUDIO = "https://padel.sport.sovereignweb.site/studio/"
@@ -97,7 +98,7 @@ img,video{max-width:100%;height:auto;display:block}
 a{color:var(--link)}
 .wrap{max-width:74rem;margin:0 auto;padding:0 1.25rem}
 .top{--family-fg:var(--note-fg);--family-fg-strong:var(--note-fg);--family-bg:var(--note-bg)}
-.dnote{margin:0;background:var(--note-bg);color:var(--note-fg);font:15px/1.4 system-ui,sans-serif;text-align:center;padding:.6rem 3.5rem .6rem 1rem}
+.dnote{margin:0;background:var(--note-bg);color:var(--note-fg);font:15px/1.4 system-ui,sans-serif;text-align:left;padding:.6rem 10.5rem .6rem 1.25rem}
 .dnote a{color:inherit;font-weight:700}
 .navlinks{display:flex;flex-wrap:wrap;gap:0 1.1rem}.navlinks a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .cta{display:inline-flex;flex-wrap:wrap;max-width:100%;align-items:center;gap:.6rem;min-height:48px;text-decoration:none;font-weight:800;padding:.8rem 1.4rem}
@@ -109,7 +110,17 @@ footer.site nav a{display:inline-flex;align-items:center;min-height:44px;font-we
 footer.site a{overflow-wrap:anywhere}
 .sig-frame{margin-top:1rem}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.subbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 1rem;padding-top:2.4rem;padding-bottom:.6rem;border-bottom:2px solid var(--fg)}
+.subbar .name{font-weight:800;color:var(--fg);text-decoration:none}.subbar .navlinks a{color:var(--fg)}
+.subtop{--family-fg:var(--fg);--family-fg-strong:var(--fg);--family-bg:var(--bg)}
+main.sub{padding-top:2rem;padding-bottom:3rem;max-width:52rem}
+main.sub h1{font-size:clamp(2.2rem,7vw,3.6rem);line-height:1.05;margin:.4rem 0 1rem}
+main.sub h2{font-size:clamp(1.6rem,4.5vw,2.4rem)}
+main.sub p,main.sub li{color:var(--muted)}main.sub a{overflow-wrap:anywhere}
+main.sub .play{margin:1rem 0 2.5rem}
+.mark{font:700 .8rem/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--link)}
+main.sub pre{white-space:pre-wrap;background:rgba(127,127,127,.12);padding:.8rem 1rem;border-radius:6px}
 """
 
 
@@ -161,6 +172,11 @@ def page(n, name, tag, css, body, extra_js=""):
             + '<a class="skip" href="#main">Skip to content</a>\n' + body + "\n" + footer() + extra_js + "\n</body>\n</html>\n")
 
 
+def who(cls=""):
+    return (f'<section class="blk who {cls}" aria-labelledby="who"><h2 id="who">Who is it for?</h2>'
+            '<p>New to padel, coming over from tennis, playing tournaments, or asking for your child: send Dima a message, say where you are with the game, and ask which sessions would suit you.</p></section>')
+
+
 YOURS = f'''<section class="yours" aria-labelledby="yours-h">
 <h2 id="yours-h">This site is yours, Dima</h2>
 <p>Everything on this site lives in a GitHub repository that you control: <a href="https://github.com/SovereignWebsite/Site__Sport__Padel__Dima">SovereignWebsite/Site__Sport__Padel__Dima</a>. Send Dinis your GitHub name and ask "here's my GitHub, can I edit it?", and it is yours to change.</p>
@@ -181,7 +197,7 @@ NAV = '<nav class="navlinks" aria-label="This site"><a href="/plays/">Plays</a><
 
 # 2. MATCHDAY: a live TV broadcast. Score bug, lower third, scoreboard stats, a highlights reel that scrolls sideways.
 def d1():
-    css = """
+    css = CSSD[2] = """
 :root{--bg:#eef2f8;--fg:#0b1626;--muted:#45556b;--link:#0a4fa3;--note-bg:#ffe94d;--note-fg:#0b1626;--blue:#0a3d91;--ball:#ffe94d;--red:#d01526}
 @media (prefers-color-scheme:dark){:root{--bg:#07101d;--fg:#eef3fa;--muted:#a9b8cc;--link:#8dc0ff}}
 body{font-family:"Barlow Condensed",system-ui,sans-serif;font-size:20px}
@@ -236,24 +252,24 @@ footer.site{color:var(--muted)}
 <li><b>2025</b><span>UK iPadel Mixed National Champion</span></li>
 <li><b>2</b><span>Sports: accredited padel and tennis coach</span></li>
 </ul>
+<section class="blk" aria-labelledby="co"><div class="wrap">
+<h2 id="co">Pre-match: book a session</h2><p>On court at Rocks Lane, London, for padel and tennis. For times and prices, message Dima: no prices are listed here until he sets them.</p>{BAND}{who()}
+</div></section>
 <section class="blk" aria-labelledby="hl"><div class="wrap">
 <h2 id="hl">Highlights</h2><p>Swipe through the reel. Press play on the replay for Dima's viboras.</p></div>
 <ul class="reel wrap" tabindex="0" aria-label="Highlights reel">{"".join(reel)}</ul></section>
 <section class="blk" aria-labelledby="lab"><div class="wrap">
-<h2 id="lab">The replay room</h2><p>{PLAYTXT}</p>
+<h2 id="lab">The replay room</h2><p>Slow it down and watch the shape of a point: the serve, then both players moving up to the net together.</p>
 <div class="lab-frame">{play("broadcast")}</div>{MORE}
 </div></section>
 <div class="wrap">{vibora("broadcast")}</div>
-<section class="blk" aria-labelledby="co"><div class="wrap">
-<h2 id="co">Book a session</h2><p>{COACH}</p>{BAND}
-</div></section>
 </main>"""
     return page(2, "Matchday", "A live TV broadcast: score bug, lower third, scoreboard and a highlights reel.", css, body)
 
 
 # 1. NIGHT SESSION (also the live home page; Dinis, 4 Dec 2026: "the first one should always be the one that has a big photo of the player"): the floodlit court at night. A full-screen photograph, the name across it, a masonry wall.
 def d2(home=False):
-    css = """
+    css = CSSD[1] = """
 :root{--bg:#06080a;--fg:#f3f5ef;--muted:#aab2a8;--link:#d9f74a;--note-bg:#d9f74a;--note-fg:#06080a;--ball:#d9f74a}
 body{font-size:19px}
 .night{position:relative;min-height:min(100svh,58rem);display:grid;align-items:end;overflow:hidden;color:#fff}
@@ -305,9 +321,10 @@ footer.site{color:var(--muted);border-top:1px solid #20261f}
 <li>Accredited in <b>padel</b> and <b>tennis</b></li>
 </ul>
 <section class="blk" aria-labelledby="wl"><h2 id="wl">Under the lights</h2><ul class="wall" tabindex="0" aria-label="Photos and video">{"".join(wall)}</ul></section>
-<section class="blk" aria-labelledby="lab"><h2 id="lab">Watch the game</h2><p>{PLAYTXT}</p><div class="lab-frame">{play("chalk")}</div>{MORE}</section>
+{who()}
+<section class="blk" aria-labelledby="lab"><h2 id="lab">After dark, the basics</h2><p>Every point starts with a shape. Press play: serve, then both players move in together to take the net.</p><div class="lab-frame">{play("chalk")}</div>{MORE}</section>
 {vibora("night")}
-<section class="blk" aria-labelledby="co"><h2 id="co">Train with Dima</h2><p>{COACH}</p>{BAND}</section>
+<section class="blk" aria-labelledby="co"><h2 id="co">Train with Dima</h2><p>Sessions with Dima are at Rocks Lane in London, padel or tennis. Times and prices: ask him directly, as this site lists none until he sets them.</p>{BAND}</section>
 {YOURS if home else ""}
 </main>"""
     if home:
@@ -318,7 +335,7 @@ footer.site{color:var(--muted);border-top:1px solid #20261f}
 
 # 3. CLUB POSTER: a bold printed poster. Narrow headlines, wide labels, numbered prints pinned in a grid.
 def d3():
-    css = """
+    css = CSSD[3] = """
 :root{--bg:#f4ecdc;--fg:#1a1410;--muted:#5a4d40;--link:#b3261e;--note-bg:#1a1410;--note-fg:#f4ecdc;--red:#c8302a;--blue:#1d4e89;--paper:#fffaf0}
 @media (prefers-color-scheme:dark){:root{--bg:#17120d;--fg:#f4ecdc;--muted:#c9bba7;--link:#ff8a7a;--paper:#241c14}}
 body{font-family:"Archivo",system-ui,sans-serif}
@@ -374,20 +391,21 @@ footer.site{color:var(--muted);border-top:3px solid var(--fg)}
 <li><b>2025</b><span>UK iPadel Mixed National Champion</span></li>
 <li><b>2 sports</b><span>Accredited padel and tennis coach</span></li>
 </ul>
+<section class="blk" aria-labelledby="co"><h2 id="co">Notice: lessons with a national champion</h2><p>Padel and tennis coaching at Rocks Lane, London. Ask Dima for times and prices: they go up here only once he sets them.</p>{BAND}{who()}</section>
 <section class="blk" aria-labelledby="pr"><h2 id="pr">The prints</h2><ul class="prints" tabindex="0" aria-label="Photos and video">{"".join(items)}</ul></section>
-<section class="blk" aria-labelledby="lab"><h2 id="lab">Watch the game</h2><p>{PLAYTXT}</p><div class="lab-frame">{play("print")}</div>{MORE}</section>
 {vibora("print")}
-<section class="blk" aria-labelledby="co"><h2 id="co">Learn with a national champion</h2><p>{COACH}</p>{BAND}</section>
+<section class="blk" aria-labelledby="lab"><h2 id="lab">The first lesson</h2><p>A diagram worth pinning up: serve, then both players move in to take the net.</p><div class="lab-frame">{play("print")}</div>{MORE}</section>
 </main>"""
     return page(3, "Club Poster", "A bold club poster: very narrow headlines, very wide labels, numbered prints pinned in a grid.", css, body)
 
 
 # 4. COVER STORY: a sports magazine. A cover with masthead and cover lines, then an article with spreads.
 def d4():
-    css = """
+    css = CSSD[4] = """
 :root{--bg:#fbf8f3;--fg:#141414;--muted:#55524c;--link:#9b2c1f;--note-bg:#141414;--note-fg:#fbf8f3;--accent:#9b2c1f}
 @media (prefers-color-scheme:dark){:root{--bg:#131211;--fg:#f2eee7;--muted:#bdb6aa;--link:#f29a8b;--accent:#f29a8b}}
-body{font-family:"Instrument Serif",Georgia,serif;font-size:21px;line-height:1.55}
+body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-size:19px;line-height:1.6}
+.cover,h2,blockquote,.dek,.mast .t{font-family:"Instrument Serif",Georgia,serif}
 .cover{position:relative;max-width:74rem;margin:1.5rem auto 0;color:#fff;overflow:hidden;min-height:min(92svh,56rem);display:grid;background:#222}
 .cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
 .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,0) 35%,rgba(0,0,0,0) 50%,rgba(0,0,0,.8))}
@@ -403,20 +421,20 @@ body{font-family:"Instrument Serif",Georgia,serif;font-size:21px;line-height:1.5
 .cover h1 i{display:block;font-size:.45em;line-height:1.1}
 .cta{background:#fff;color:#141414;font-family:system-ui,sans-serif;border-radius:2px}.cta:hover,.cta:focus-visible{background:#f2d7d2}
 article{max-width:40rem;margin:0 auto;padding:3rem 1.25rem 1rem}
-.dek{font-style:italic;font-size:1.6rem;line-height:1.3;color:var(--muted)}
+.dek{font-size:1.7rem;line-height:1.3;color:var(--fg)}
 article p.first::first-letter{float:left;font-size:5.2rem;line-height:.8;padding:.3rem .5rem 0 0;color:var(--accent)}
 blockquote{margin:2.5rem 0;padding:1.5rem 0;border-top:2px solid var(--fg);border-bottom:2px solid var(--fg);font-size:clamp(2rem,5vw,3rem);line-height:1.1;font-style:italic;text-align:center}
 blockquote span{display:block;font-family:"IBM Plex Mono",monospace;font-style:normal;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-top:.8rem;color:var(--muted)}
 h2{font-weight:400;font-style:italic;font-size:clamp(2.4rem,6vw,3.6rem);line-height:1;margin:0 0 1rem}
 .spread{max-width:74rem;margin:3rem auto;padding:0 1.25rem;display:grid;gap:1rem;grid-template-columns:repeat(6,1fr)}
 .spread figure{margin:0;display:flex;flex-direction:column}.spread img{width:100%;flex:1;object-fit:cover;min-height:0}
-.spread figcaption{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.06em;color:var(--muted);padding-top:.3rem}
+.spread figcaption{font-family:"IBM Plex Mono",monospace;font-size:14px;letter-spacing:.06em;color:var(--muted);padding-top:.3rem}
 .s-a{grid-column:span 4;grid-row:span 2}.spread figure.s-a img{flex:none}.s-b,.s-c,.s-d,.s-e,.s-f{grid-column:span 2}
 .s-a img{aspect-ratio:4/3;object-position:50% 30%}.s-b img,.s-c img,.s-d img,.s-e img,.s-f img{aspect-ratio:1}
 @media (max-width:47rem){.spread{grid-template-columns:1fr 1fr}.spread figure{grid-column:span 1;grid-row:auto}.spread .s-a{grid-column:span 2}.s-a img{aspect-ratio:4/5}}
 .side{max-width:74rem;margin:0 auto;padding:2rem 1.25rem;display:grid;gap:2rem}
 @media (min-width:56rem){.side{grid-template-columns:1fr 2fr}}
-.side figure{margin:0}.side figcaption{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);padding-top:.3rem}
+.side figure{margin:0}.side figcaption{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--muted);padding-top:.3rem}
 .side p{color:var(--muted)}
 .lab-frame{border:2px solid var(--fg)}
 .article-wide{max-width:74rem;margin:0 auto;padding:0 1.25rem}.article-wide .tline b{font-weight:400;font-style:italic}
@@ -454,6 +472,7 @@ footer.site{color:var(--muted)}
 </div>
 <div class="article-wide">{vibora("")}{TIMELINE}</div>
 <section class="spread" aria-label="More photographs">{spread2}</section>
+<div class="article-wide">{who()}</div>
 <div class="sign"><h2>Ready to play?</h2><p>Send Dima a message to book a session.</p><a class="cta" href="{IG}">@dimapadellondon <span aria-hidden="true">&rarr;</span></a></div>
 </main>"""
     return page(4, "Cover Story", "A sports magazine: a cover with masthead and cover lines, then an article with photo spreads.", css, body)
@@ -461,7 +480,7 @@ footer.site{color:var(--muted)}
 
 # 5. COURT IN MOTION: a WebGL court with balls flying in arcs behind the name; data readouts; tilting cards.
 def d5():
-    css = """
+    css = CSSD[5] = """
 :root{--bg:#050912;--fg:#e9f1ff;--muted:#9fb0c8;--link:#d8f84a;--note-bg:#d8f84a;--note-fg:#050912;--ball:#d8f84a;--cyan:#8cd8ff}
 body{font-family:"Space Grotesk",system-ui,sans-serif}
 .motion{position:relative;min-height:min(100svh,52rem);overflow:hidden;background:radial-gradient(80% 70% at 50% 100%,#0e2547,#050912 70%)}
@@ -483,7 +502,7 @@ body{font-family:"Space Grotesk",system-ui,sans-serif}
 @keyframes spin{to{transform:rotate(360deg)}}
 .read{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;margin:0;padding:2.5rem 0;list-style:none}
 .read li{border:1px solid #1d2b44;border-radius:12px;padding:1.2rem;background:linear-gradient(180deg,#0b1424,#070c16)}
-.read .k{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.read .k{font-family:"IBM Plex Mono",monospace;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .read b{display:block;font-size:3rem;line-height:1.05;color:var(--ball);font-weight:700}
 .read .bar{height:6px;border-radius:3px;background:#1d2b44;margin-top:.8rem;overflow:hidden}
 .read .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--ball));animation:fill 1.6s ease-out both}
@@ -497,7 +516,8 @@ section.blk{padding:2.5rem 0}.blk p{color:var(--muted)}
 .cards li figure:hover,.cards li figure:focus-within{transform:none;box-shadow:0 20px 50px rgba(140,216,255,.18)}
 .cards img,.cards video{width:100%;aspect-ratio:4/5;object-fit:cover}
 @media (max-width:47rem){.cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.8rem}.cards>li{flex:0 0 74vw;scroll-snap-align:start}}
-.cards figcaption{font-family:"IBM Plex Mono",monospace;font-size:13px;padding:.5rem .7rem;color:var(--muted)}
+.gl-pause{min-height:44px;padding:.4rem 1rem;border-radius:10px;border:1px solid #3a4b66;background:rgba(5,9,18,.6);color:var(--fg);font:500 15px/1 "IBM Plex Mono",monospace;cursor:pointer}
+.cards figcaption{font-family:"IBM Plex Mono",monospace;font-size:15px;padding:.5rem .7rem;color:var(--muted)}
 .lab-frame{border:1px solid #1d2b44;border-radius:16px;background:#070c16}
 .tl{--tl:var(--ball)}.tline{color:var(--cyan)}.tline b{color:var(--ball)}.tline span{color:var(--muted)}
 .band{border-radius:16px;padding:2rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#0e2547,#132f1f)}
@@ -511,7 +531,7 @@ footer.site{color:var(--muted);border-top:1px solid #1d2b44}
 <canvas data-court-gl aria-hidden="true"></canvas>
 <div class="mbar wrap"><a class="name" href="/">dima / padel coach</a>{NAV}</div>
 <div class="mgrid wrap">
-<div><p class="tag">Padel coach, London</p><h1>Dima<span>.</span></h1><p class="lead">{LEAD}</p>{CTA}</div>
+<div><p class="tag">Padel coach, London</p><h1>Dima<span>.</span></h1><p class="lead">{LEAD}</p>{CTA}<p><button class="gl-pause" type="button" data-court-pause aria-pressed="false">Pause animation</button></p></div>
 <div class="orb"><img src="/assets/img/dima.webp" width="800" height="800" alt="Dima on an indoor padel court, smiling"></div>
 </div></div>
 </header>
@@ -526,10 +546,41 @@ footer.site{color:var(--muted);border-top:1px solid #1d2b44}
 {HEAT}
 {TIMELINE}
 <section class="blk" aria-labelledby="ar"><h2 id="ar"><small>Archive</small>Frames</h2><ul class="cards" tabindex="0" aria-label="Photos and video">{"".join(cards)}</ul></section>
+{who()}
 <section class="blk" aria-labelledby="co"><h2 id="co"><small>Sessions</small>Train with Dima</h2><p>{COACH}</p>{BAND}</section>
 </main>"""
     return page(5, "Court in Motion", "A WebGL padel court with balls flying in arcs behind the name, data readouts and tilting photo cards.", css, body,
                 extra_js='\n<script src="/designs/court.js" defer></script>')
+
+
+# Subpages in every design, so a chosen design follows the visitor (Dinis, 4 Dec 2026: "make sure that you don't lose
+# the design ... as I navigated"). Design n's pages link to /designs/n/, /designs/n/plays/ and /designs/n/start/;
+# design 1 is also the live site, so /, /plays/ and /start/ are design 1 too.
+SUBMETA = {"plays": ("Padel plays, Dima, padel coach", "Three padel plays, animated: serving and moving in, the lob to take the net, and defending off the back glass."),
+           "start": ("Start here: Dima, padel coach", "Where to start, for the owner of this site: connecting GitHub, the first change, and asking for more.")}
+
+
+def localise(html_text, n):
+    """Keep design n's internal links inside design n."""
+    html_text = html_text.replace('class="name" href="/"', f'class="name" href="/designs/{n}/"')
+    html_text = re.sub(r'href="/plays/', f'href="/designs/{n}/plays/', html_text)
+    html_text = re.sub(r'href="/start/', f'href="/designs/{n}/start/', html_text)
+    return html_text
+
+
+def sub(n, name, kind, live=False):
+    inner = open(f"tools/src/{kind}-main.html").read()
+    inner = re.sub(r'data-theme="[^"]*"', f'data-theme="{THEME[n]}"', inner)
+    t, d = SUBMETA[kind]
+    path = f"/{kind}/" if live else f"/designs/{n}/{kind}/"
+    hd = f'<header class="top subtop">\n{FC_HTML}' if live else top(n, name)
+    nav = '<nav class="navlinks" aria-label="This site"><a href="/designs/">Designs</a><a href="/plays/">Plays</a><a href="/start/">Start here</a><a href="/agents/">Use with your AI</a></nav>'
+    body = (hd + f'\n<div class="subbar wrap"><a class="name" href="/">Dima, padel coach</a>{nav}</div>\n</header>\n'
+            + f'<main id="main" class="wrap sub">\n{inner}</main>')
+    out = (head(path, t if live else f"{t} (design {n}, {name})", d, index=live) + "<style>\n" + FONTS + BASECSS + TLCSS + FC_CSS + CSSD[n]
+           + "</style>\n</head>\n<body>\n" + '<a class="skip" href="#main">Skip to content</a>\n' + body + "\n"
+           + (HOME_FOOTER if live else footer()) + "\n</body>\n</html>\n")
+    return out if live else localise(out, n)
 
 
 DESIGNS = [(1, "Night Session", "The floodlit court at night: a full-screen photograph with the name across it, and a wall of photos.", d2),
@@ -573,7 +624,12 @@ footer{padding-top:0;font-size:.9rem;color:var(--muted)}footer a{display:inline-
 
 for n, name, tag, fn in DESIGNS:
     os.makedirs(f"{ROOT}/designs/{n}", exist_ok=True)
-    open(f"{ROOT}/designs/{n}/index.html", "w").write(fn())
+    open(f"{ROOT}/designs/{n}/index.html", "w").write(localise(fn(), n))
+    for kind in ("plays", "start"):
+        os.makedirs(f"{ROOT}/designs/{n}/{kind}", exist_ok=True)
+        open(f"{ROOT}/designs/{n}/{kind}/index.html", "w").write(sub(n, name, kind))
+for kind in ("plays", "start"):
+    open(f"{ROOT}/{kind}/index.html", "w").write(sub(1, "Night Session", kind, live=True))
 open(f"{ROOT}/designs/index.html", "w").write(chooser())
 open(f"{ROOT}/index.html", "w").write(d2(home=True))  # the live home page is design 1
 print("built", len(DESIGNS), "designs and the chooser")

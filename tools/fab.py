@@ -7,7 +7,7 @@
 import re
 
 PAGES = ["site/index.html", "site/plays/index.html", "site/start/index.html", "site/designs/index.html"] + \
-        [f"site/designs/{n}/index.html" for n in range(1, 6)]
+        [f"site/designs/{n}/{k}index.html" for n in range(1, 6) for k in ("", "plays/", "start/")]
 NAMES = ["Night Session", "Matchday", "Club Poster", "Cover Story", "Court in Motion"]
 
 CSS = """/* fab:start */
@@ -27,6 +27,10 @@ CSS = """/* fab:start */
 .fab .fab-n{display:block;font-size:14px}
 .fab .fab-all{display:flex;flex-wrap:wrap;gap:0 1rem;margin-top:10px}.fab .fab-all a{display:inline-flex;align-items:center;min-height:44px}
 @media print{.fab{display:none}}
+body{padding-bottom:84px}
+a:focus-visible,summary:focus-visible,button:focus-visible,video:focus-visible,[tabindex]:focus-visible{outline:3px solid #101820;box-shadow:0 0 0 6px #d4f53c;outline-offset:2px}
+.sws-top a{display:inline-flex;align-items:center;min-height:24px;min-width:24px}
+:root{--family-top:2rem}
 .licence{margin-top:.6rem}
 /* fab:end */
 """
@@ -34,18 +38,20 @@ CSS = """/* fab:start */
 
 def html_for(page):
     here = page.replace("site", "", 1).replace("index.html", "")
+    m = re.match(r"/designs/\d/(.*)", here)
+    kind = m.group(1) if m else ("" if here in ("/", "/designs/") else here.strip("/") + "/")
     items = []
     for i, name in enumerate(NAMES, 1):
-        cur = ' aria-current="page"' if here == f"/designs/{i}/" else ""
-        items.append(f'<li><a href="/designs/{i}/"{cur}><img src="/designs/{i}/thumb.webp" width="600" height="700" alt="" loading="lazy"><span class="fab-n">{i}. {name}</span></a></li>')
+        cur = ' aria-current="page"' if here == f"/designs/{i}/{kind}" else ""
+        items.append(f'<li><a href="/designs/{i}/{kind}"{cur}><img src="/designs/{i}/thumb.webp" width="600" height="700" alt="" loading="lazy"><span class="fab-n">{i}. {name}</span></a></li>')
     live = ' aria-current="page"' if here == "/" else ""
     return f"""<!-- fab:start -->
 <details class="fab">
-<summary>5 designs</summary>
+<summary>Choose a design</summary>
 <div class="fab-panel">
 <p>Five looks for this site. Open one, then mix and match: Dima chooses what the site keeps.</p>
 <ul>{''.join(items)}</ul>
-<p class="fab-all"><a href="/designs/">Compare all five</a><a href="/"{live}>The live site</a></p>
+<p class="fab-all"><a href="/designs/">Compare all five</a><a href="/{kind}"{live}>The live site</a></p>\n<script src="/assets/menus.js" defer></script>
 </div>
 </details>
 <!-- fab:end -->

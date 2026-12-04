@@ -38,7 +38,7 @@ img,video{max-width:100%;height:auto;display:block}
 a{color:var(--link)}
 .wrap{max-width:74rem;margin:0 auto;padding:0 1.25rem}
 .top{--family-fg:var(--note-fg);--family-fg-strong:var(--note-fg);--family-bg:var(--note-bg)}
-.dnote{margin:0;background:var(--note-bg);color:var(--note-fg);font:15px/1.4 system-ui,sans-serif;text-align:center;padding:.6rem 3.5rem .6rem 1rem}
+.dnote{margin:0;background:var(--note-bg);color:var(--note-fg);font:15px/1.4 system-ui,sans-serif;text-align:left;padding:.6rem 10.5rem .6rem 1.25rem}
 .dnote a{color:inherit;font-weight:700}
 .navlinks{display:flex;flex-wrap:wrap;gap:0 1.1rem}.navlinks a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .cta{display:inline-flex;flex-wrap:wrap;max-width:100%;align-items:center;gap:.6rem;min-height:48px;text-decoration:none;font-weight:800;padding:.8rem 1.4rem}
@@ -50,7 +50,17 @@ footer.site nav a{display:inline-flex;align-items:center;min-height:44px;font-we
 footer.site a{overflow-wrap:anywhere}
 .sig-frame{margin-top:1rem}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.subbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 1rem;padding-top:2.4rem;padding-bottom:.6rem;border-bottom:2px solid var(--fg)}
+.subbar .name{font-weight:800;color:var(--fg);text-decoration:none}.subbar .navlinks a{color:var(--fg)}
+.subtop{--family-fg:var(--fg);--family-fg-strong:var(--fg);--family-bg:var(--bg)}
+main.sub{padding-top:2rem;padding-bottom:3rem;max-width:52rem}
+main.sub h1{font-size:clamp(2.2rem,7vw,3.6rem);line-height:1.05;margin:.4rem 0 1rem}
+main.sub h2{font-size:clamp(1.6rem,4.5vw,2.4rem)}
+main.sub p,main.sub li{color:var(--muted)}main.sub a{overflow-wrap:anywhere}
+main.sub .play{margin:1rem 0 2.5rem}
+.mark{font:700 .8rem/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--link)}
+main.sub pre{white-space:pre-wrap;background:rgba(127,127,127,.12);padding:.8rem 1rem;border-radius:6px}
 .tline{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:0;grid-template-columns:1fr;position:relative}
 @media (min-width:47rem){.tline{grid-template-columns:repeat(3,1fr)}}
 .tline li{position:relative;padding:1.2rem 1rem 1rem 2.2rem;border-left:3px solid currentColor}
@@ -81,7 +91,8 @@ footer.site a{overflow-wrap:anywhere}
 
 :root{--bg:#fbf8f3;--fg:#141414;--muted:#55524c;--link:#9b2c1f;--note-bg:#141414;--note-fg:#fbf8f3;--accent:#9b2c1f}
 @media (prefers-color-scheme:dark){:root{--bg:#131211;--fg:#f2eee7;--muted:#bdb6aa;--link:#f29a8b;--accent:#f29a8b}}
-body{font-family:"Instrument Serif",Georgia,serif;font-size:21px;line-height:1.55}
+body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-size:19px;line-height:1.6}
+.cover,h2,blockquote,.dek,.mast .t{font-family:"Instrument Serif",Georgia,serif}
 .cover{position:relative;max-width:74rem;margin:1.5rem auto 0;color:#fff;overflow:hidden;min-height:min(92svh,56rem);display:grid;background:#222}
 .cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
 .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,0) 35%,rgba(0,0,0,0) 50%,rgba(0,0,0,.8))}
@@ -97,20 +108,20 @@ body{font-family:"Instrument Serif",Georgia,serif;font-size:21px;line-height:1.5
 .cover h1 i{display:block;font-size:.45em;line-height:1.1}
 .cta{background:#fff;color:#141414;font-family:system-ui,sans-serif;border-radius:2px}.cta:hover,.cta:focus-visible{background:#f2d7d2}
 article{max-width:40rem;margin:0 auto;padding:3rem 1.25rem 1rem}
-.dek{font-style:italic;font-size:1.6rem;line-height:1.3;color:var(--muted)}
+.dek{font-size:1.7rem;line-height:1.3;color:var(--fg)}
 article p.first::first-letter{float:left;font-size:5.2rem;line-height:.8;padding:.3rem .5rem 0 0;color:var(--accent)}
 blockquote{margin:2.5rem 0;padding:1.5rem 0;border-top:2px solid var(--fg);border-bottom:2px solid var(--fg);font-size:clamp(2rem,5vw,3rem);line-height:1.1;font-style:italic;text-align:center}
 blockquote span{display:block;font-family:"IBM Plex Mono",monospace;font-style:normal;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-top:.8rem;color:var(--muted)}
 h2{font-weight:400;font-style:italic;font-size:clamp(2.4rem,6vw,3.6rem);line-height:1;margin:0 0 1rem}
 .spread{max-width:74rem;margin:3rem auto;padding:0 1.25rem;display:grid;gap:1rem;grid-template-columns:repeat(6,1fr)}
 .spread figure{margin:0;display:flex;flex-direction:column}.spread img{width:100%;flex:1;object-fit:cover;min-height:0}
-.spread figcaption{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.06em;color:var(--muted);padding-top:.3rem}
+.spread figcaption{font-family:"IBM Plex Mono",monospace;font-size:14px;letter-spacing:.06em;color:var(--muted);padding-top:.3rem}
 .s-a{grid-column:span 4;grid-row:span 2}.spread figure.s-a img{flex:none}.s-b,.s-c,.s-d,.s-e,.s-f{grid-column:span 2}
 .s-a img{aspect-ratio:4/3;object-position:50% 30%}.s-b img,.s-c img,.s-d img,.s-e img,.s-f img{aspect-ratio:1}
 @media (max-width:47rem){.spread{grid-template-columns:1fr 1fr}.spread figure{grid-column:span 1;grid-row:auto}.spread .s-a{grid-column:span 2}.s-a img{aspect-ratio:4/5}}
 .side{max-width:74rem;margin:0 auto;padding:2rem 1.25rem;display:grid;gap:2rem}
 @media (min-width:56rem){.side{grid-template-columns:1fr 2fr}}
-.side figure{margin:0}.side figcaption{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);padding-top:.3rem}
+.side figure{margin:0}.side figcaption{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--muted);padding-top:.3rem}
 .side p{color:var(--muted)}
 .lab-frame{border:2px solid var(--fg)}
 .article-wide{max-width:74rem;margin:0 auto;padding:0 1.25rem}.article-wide .tline b{font-weight:400;font-style:italic}
@@ -134,6 +145,10 @@ footer.site{color:var(--muted)}
 .fab .fab-n{display:block;font-size:14px}
 .fab .fab-all{display:flex;flex-wrap:wrap;gap:0 1rem;margin-top:10px}.fab .fab-all a{display:inline-flex;align-items:center;min-height:44px}
 @media print{.fab{display:none}}
+body{padding-bottom:84px}
+a:focus-visible,summary:focus-visible,button:focus-visible,video:focus-visible,[tabindex]:focus-visible{outline:3px solid #101820;box-shadow:0 0 0 6px #d4f53c;outline-offset:2px}
+.sws-top a{display:inline-flex;align-items:center;min-height:24px;min-width:24px}
+:root{--family-top:2rem}
 .licence{margin-top:.6rem}
 /* fab:end */
 </style>
@@ -144,7 +159,7 @@ footer.site{color:var(--muted)}
 <details class="family-credit">
   <summary>Sovereign Website</summary>
   <ul>
-    <li><a href="/start/">Start here</a></li>
+    <li><a href="/designs/4/start/">Start here</a></li>
     <li><a href="/agents/">Use with your AI</a></li>
     <li class="family-gap"><a href="/admin/">How this site was made</a></li>
     <li><a href="https://sovereignwebsite.ai/">Sovereign Website</a></li>
@@ -161,7 +176,7 @@ footer.site{color:var(--muted)}
 <p class="dnote">Design 4 of 5: <strong>Cover Story</strong> <a href="/designs/">Compare</a></p>
 <div class="cover"><img src="/assets/img/dima-lta-2.webp" width="814" height="1140" alt="Dima turning for a backhand at an LTA tournament at Rocks Lane">
 <div class="cin">
-<div class="mast"><p class="t" aria-hidden="true">Padel</p><div><p class="issue">The coach issue, London</p><nav class="navlinks" aria-label="This site"><a href="/plays/">Plays</a><a href="/designs/">Designs</a></nav></div></div>
+<div class="mast"><p class="t" aria-hidden="true">Padel</p><div><p class="issue">The coach issue, London</p><nav class="navlinks" aria-label="This site"><a href="/designs/4/plays/">Plays</a><a href="/designs/">Designs</a></nav></div></div>
 <div></div>
 <div>
 <ul class="lines" aria-label="Cover lines">
@@ -182,25 +197,27 @@ footer.site{color:var(--muted)}
 <section class="spread" aria-label="Photo spread"><figure class="s-a"><img src="/assets/img/dima-medal-1.webp" width="500" height="1270" alt="Dima smiling with a medal at Rocks Lane Chiswick" loading="lazy"><figcaption>With a medal, Rocks Lane Chiswick</figcaption></figure><figure class="s-b"><img src="/assets/img/dima-night-2.webp" width="1000" height="856" alt="Dima reaching for a volley, racket raised, in motion blur" loading="lazy"><figcaption>The volley</figcaption></figure><figure class="s-c"><img src="/assets/img/dima-tournament-1.webp" width="1000" height="855" alt="Dima looking up for an overhead at the Stratford LTA Grade 1 tournament" loading="lazy"><figcaption>Stratford LTA Grade 1</figcaption></figure><figure class="s-d"><img src="/assets/img/dima-lta-3.webp" width="1000" height="1115" alt="Dima lunging low for a ball at an LTA tournament at Rocks Lane" loading="lazy"><figcaption>Full stretch</figcaption></figure><figure class="s-e"><img src="/assets/img/dima-medal-2.webp" width="585" height="1310" alt="Dima smiling with an award in its case at Rocks Lane" loading="lazy"><figcaption>With an award, Rocks Lane</figcaption></figure><figure class="s-f"><img src="/assets/img/dima-tournament-3.webp" width="900" height="880" alt="Dima preparing an overhead at the Stratford LTA Grade 1 tournament" loading="lazy"><figcaption>The overhead</figcaption></figure></section>
 <div class="side">
 <figure><video src="/assets/video/dima-viboras.mp4" poster="/assets/video/dima-viboras-poster.webp" width="540" height="766" controls muted loop playsinline preload="none" aria-label="Dima hitting viboras at Rocks Lane Chiswick"></video><figcaption>Viboras, on the right and the left, at Rocks Lane Chiswick.</figcaption></figure>
-<section aria-labelledby="lab"><h2 id="lab">The diagram</h2><p>Padel is a game of positions. Press play to see the basic shape: serve, then both players move in to take the net.</p><div class="lab-frame"><div data-padel-play="serve-and-move-in" data-theme="print" data-view="top" data-size="large"></div><noscript><p>The animation needs JavaScript. See it at the <a href="https://padel.sport.sovereignweb.site/studio/">Padel Studio</a>.</p></noscript></div><p class="morelinks"><a href="/plays/">The lob to take the net</a><a href="/plays/">Defending off the back glass</a></p></section>
+<section aria-labelledby="lab"><h2 id="lab">The diagram</h2><p>Padel is a game of positions. Press play to see the basic shape: serve, then both players move in to take the net.</p><div class="lab-frame"><div data-padel-play="serve-and-move-in" data-theme="print" data-view="top" data-size="large"></div><noscript><p>The animation needs JavaScript. See it at the <a href="https://padel.sport.sovereignweb.site/studio/">Padel Studio</a>.</p></noscript></div><p class="morelinks"><a href="/designs/4/plays/">The lob to take the net</a><a href="/designs/4/plays/">Defending off the back glass</a></p></section>
 </div>
 <div class="article-wide"><section class="blk sig " aria-labelledby="sig"><h2 id="sig">Signature shot: the vibora</h2><p>The vibora is the shot in Dima's video: an overhead with sidespin that pulls the ball into the side glass. Drag the court to turn it. The animation is the Studio's general coaching knowledge, not Dima's own teaching.</p><div class="lab-frame sig-frame"><div data-padel-play="vibora" data-render="3d" data-autoplay="on" data-camera="side"></div><noscript><p>The animation needs JavaScript. See the vibora at the <a href="https://padel.sport.sovereignweb.site/tactics/#vibora">Padel Studio</a>.</p></noscript></div></section><section class="blk tl" aria-labelledby="tl"><h2 id="tl">The road so far</h2><ol class="tline"><li><b>2013</b><span>Starts coaching</span></li><li><b>2025</b><span>UK iPadel Mixed National Champion</span></li><li><b>Today</b><span>Coaching padel and tennis at Rocks Lane, London</span></li></ol></section></div>
 <section class="spread" aria-label="More photographs"><figure class="s-a"><img src="/assets/img/dima-lta-1.webp" width="1000" height="1062" alt="Dima playing an overhead at an LTA tournament at Rocks Lane" loading="lazy"><figcaption>LTA tournament, Rocks Lane</figcaption></figure><figure class="s-b"><img src="/assets/img/dima-night-3.webp" width="1000" height="1079" alt="Dima stretching low for a ball, racket near the floor" loading="lazy"><figcaption>Low and fast</figcaption></figure><figure class="s-c"><img src="/assets/img/dima-tournament-2.webp" width="900" height="944" alt="Dima ready to serve, ball in hand" loading="lazy"><figcaption>Ready to serve</figcaption></figure><figure class="s-d"><img src="/assets/img/dima-night-1.webp" width="1000" height="767" alt="Dima walking on a dark court, racket in hand" loading="lazy"><figcaption>Between points</figcaption></figure></section>
+<div class="article-wide"><section class="blk who " aria-labelledby="who"><h2 id="who">Who is it for?</h2><p>New to padel, coming over from tennis, playing tournaments, or asking for your child: send Dima a message, say where you are with the game, and ask which sessions would suit you.</p></section></div>
 <div class="sign"><h2>Ready to play?</h2><p>Send Dima a message to book a session.</p><a class="cta" href="https://www.instagram.com/dimapadellondon/">@dimapadellondon <span aria-hidden="true">&rarr;</span></a></div>
 </main>
 <footer class="site wrap">
-<nav aria-label="About this site"><a href="/">Live home page</a><a href="/designs/">All designs</a><a href="/plays/">Plays</a><a href="/start/">Start here</a></nav>
+<nav aria-label="About this site"><a href="/">Live home page</a><a href="/designs/">All designs</a><a href="/designs/4/plays/">Plays</a><a href="/designs/4/start/">Start here</a></nav>
 Photos and video of Dima: from his Instagram, <a href="https://www.instagram.com/dimapadellondon/">@dimapadellondon</a>. The animated play comes from the <a href="https://padel.sport.sovereignweb.site/studio/">Padel Studio</a> library and shows general coaching ideas.
 <!-- licence:start --><p class="licence">Our words, designs and code on this site are shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The photos and video of Dima are his own and are not covered by that licence: ask him before you reuse them.</p><!-- licence:end -->
 </footer>
 <script src="https://padel.sport.sovereignweb.site/studio/embed.js" defer></script>
 <!-- fab:start -->
 <details class="fab">
-<summary>5 designs</summary>
+<summary>Choose a design</summary>
 <div class="fab-panel">
 <p>Five looks for this site. Open one, then mix and match: Dima chooses what the site keeps.</p>
 <ul><li><a href="/designs/1/"><img src="/designs/1/thumb.webp" width="600" height="700" alt="" loading="lazy"><span class="fab-n">1. Night Session</span></a></li><li><a href="/designs/2/"><img src="/designs/2/thumb.webp" width="600" height="700" alt="" loading="lazy"><span class="fab-n">2. Matchday</span></a></li><li><a href="/designs/3/"><img src="/designs/3/thumb.webp" width="600" height="700" alt="" loading="lazy"><span class="fab-n">3. Club Poster</span></a></li><li><a href="/designs/4/" aria-current="page"><img src="/designs/4/thumb.webp" width="600" height="700" alt="" loading="lazy"><span class="fab-n">4. Cover Story</span></a></li><li><a href="/designs/5/"><img src="/designs/5/thumb.webp" width="600" height="700" alt="" loading="lazy"><span class="fab-n">5. Court in Motion</span></a></li></ul>
 <p class="fab-all"><a href="/designs/">Compare all five</a><a href="/">The live site</a></p>
+<script src="/assets/menus.js" defer></script>
 </div>
 </details>
 <!-- fab:end -->
