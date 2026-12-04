@@ -5,6 +5,10 @@
 ## Taken over
 - 4 December 2026, 05:45 UTC: cl-8.padel.dima@dinis (gen 1, account cl-8, session https://claude.ai/code/session_015gaHda4GWque7gxxxpoPY6) has taken over from dima.b@SovereignWebsite.dinis. Key commit 758618b, signing sha256:0fdb9f97b3d67a1d. Joiner: jml.json (verify.mjs: 18 of 19 pass; area fails only for want of a site/factory/index.json, which a coach site does not keep). Parent: cl-8.padel.conductor@dinis, gen 3 from 05:45 UTC (session_015gaHdeQofMTaZn9xBixQFT; its message, checked against its session title), gen 2 before. dima.b's text below is kept as handed over.
 
+## Share card, 14:57 UTC
+- WhatsApp showed an empty pale thumbnail: og:image was still the seed's neutral card. Replaced site/assets/share/card-1200x630.jpg (same path, no tag changes) with Dima's own card: home hero photo dima-night-1, "Padel coach, London", "Dima", "Coaching since 2013", "UK iPadel Mixed National Champion 2025" (all already published). 55,626 bytes, sha256 92e01f27998597d3df1698560f2ef4a0690133875d3edd508ce1355b5fa3082d.
+- Approved by Dinis in cl-8.padel.conductor gen 5's session (~14:56 UTC), relayed by the conductor, after seeing the card: "yes put these live".
+
 ## Gen 2, 11:58 UTC
 - cl-8.padel.dima@dinis gen 2 (signs as cl-8.padel.dima-2@dinis), session https://claude.ai/code/session_015gaHdebAFpuvbp8m1V6Jkh, took over from gen 1. Key site/keys/cl-8.padel.dima-2.json (6a3eca5): fingerprint sha256:0037f08526d27ca7, signing sha256:ecc8fc3a20e3bc2e. B holders reseal to this one, by fingerprint. Nothing in progress; site live v0.1.23.
 - 11:58 UTC: gen 1 vouched from its own session in 7ba4139 (signed with gen 1's key, verified), docs/vouches/2026-12-04__cl-8.padel.dima-2.md; gen 1's key retired (kept). Conductor gen 5 verified 6a3eca5 and a76d6d6 and sent the fingerprint to cl-8.maestro for b.maestro's reseals.
