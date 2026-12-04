@@ -2,6 +2,9 @@
 
 4 December 2026, about 04:50 UTC. Account B is winding down (b.maestro, at Dinis's word); the padel cell moves to account cl-8. Read restart.md to take over.
 
+## Taken over
+- 4 December 2026, 05:45 UTC: cl-8.padel.dima@dinis (gen 1, account cl-8, session https://claude.ai/code/session_015gaHda4GWque7gxxxpoPY6) has taken over from dima.b@SovereignWebsite.dinis. Key commit 758618b, signing sha256:0fdb9f97b3d67a1d. Joiner: jml.json (verify.mjs: 18 of 19 pass; area fails only for want of a site/factory/index.json, which a coach site does not keep). Parent: cl-8.padel.conductor@dinis. dima.b's text below is kept as handed over.
+
 ## State
 - Site live at http://dima.padel.sport.sovereignweb.site/ (HTTPS not yet: see below). Last push c1503c7 (round 3 for design.b).
 - Home page = design 1, Night Session (big night photo, "DIMA" across it). Five designs at /designs/, each with its own Plays and Start here pages; a "Choose a design" picker on every page (a sticky top bar on phones, a floating button on wide screens).
