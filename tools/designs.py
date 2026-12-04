@@ -60,6 +60,11 @@ def vibora(theme, cls=""):
             f'<noscript><p>The animation needs JavaScript. See the vibora at the <a href="https://padel.sport.sovereignweb.site/tactics/#vibora">Padel Studio</a>.</p></noscript></div></section>')
 
 
+HEAT = ('<section class="blk" aria-labelledby="hm"><h2 id="hm"><small>Positions</small>Where the players stand</h2>'
+        '<p>The same vibora from above: each pair\'s heat shows where they stood during the play, stronger where they stayed longer. The ball\'s path is dashed over it.</p>'
+        '<div class="lab-frame"><div data-padel-play="vibora" data-render="heat" data-theme="night"></div></div></section>')
+
+
 TIMELINE = ('<section class="blk tl" aria-labelledby="tl"><h2 id="tl">The road so far</h2><ol class="tline">'
             '<li><b>2013</b><span>Starts coaching</span></li>'
             '<li><b>2025</b><span>UK iPadel Mixed National Champion</span></li>'
@@ -487,6 +492,7 @@ footer.site{color:var(--muted);border-top:1px solid #1d2b44}
 </ul>
 <section class="blk" aria-labelledby="lab"><h2 id="lab"><small>Simulation</small>Watch the game</h2><p>{PLAYTXT}</p><div class="lab-frame">{play("arcade")}</div>{MORE}</section>
 {vibora("night")}
+{HEAT}
 {TIMELINE}
 <section class="blk" aria-labelledby="ar"><h2 id="ar"><small>Archive</small>Frames</h2><ul class="cards">{"".join(cards)}</ul></section>
 <section class="blk" aria-labelledby="co"><h2 id="co"><small>Sessions</small>Train with Dima</h2><p>{COACH}</p>{BAND}</section>
