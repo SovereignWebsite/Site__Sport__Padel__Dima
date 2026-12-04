@@ -545,3 +545,7 @@ for n, name, tag, fn in DESIGNS:
     open(f"{ROOT}/designs/{n}/index.html", "w").write(fn())
 open(f"{ROOT}/designs/index.html", "w").write(chooser())
 print("built", len(DESIGNS), "designs and the chooser")
+
+# The floating five-design picker and the licence line, on these pages and the live ones.
+import subprocess
+subprocess.run(["python3", "tools/fab.py"], check=True)
