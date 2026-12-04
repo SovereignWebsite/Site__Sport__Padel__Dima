@@ -22,15 +22,12 @@
 <meta name="twitter:image" content="https://dima.padel.sport.sovereignweb.site/assets/share/card-1200x630.jpg">
 <link rel="canonical" href="https://dima.padel.sport.sovereignweb.site/">
 <style>
-:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#5d5c57;--accent:#2f6b4f;--line:#e4e1d8}
-@media (prefers-color-scheme:dark){:root{--bg:#141513;--fg:#ecebe6;--muted:#a8a69e;--accent:#7fc3a0;--line:#2c2d29}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
-main{max-width:44rem;margin:0 auto;padding:10vh 1rem 4rem}
-.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem}
-.mark{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
-h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;margin:.4rem 0 1rem}
-p{color:var(--muted);margin:0 0 1rem}a{color:var(--accent)}
-footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+:root{--bg:#f6f7f2;--fg:#101820;--muted:#4a5560;--line:#dfe3da;--card:#fff;--accent:#1f5c3d;--ball:#d4f53c;--court:#0e2a47;--court2:#123a63}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1118;--fg:#eef1ea;--muted:#a7b0b8;--line:#25303a;--card:#121b24;--accent:#9fdcb8}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+.skip{position:absolute;left:-999px;z-index:60}.skip:focus{left:1rem;top:1rem;background:#fff;color:#000;padding:.3rem .6rem}
+a{color:var(--accent)}
 /* The Sovereign Website credit on a customer's site: one small, muted control at the far top right that opens a
    pop-up menu of the family links. Not a strip and not a menu bar: the site is about its owner (Dinis, 20 November
    2026: "It needs to fundamentally be about the site and who is it about ... top right pop-up menu").
@@ -51,20 +48,50 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);font-si
 .family-credit .family-gap{border-bottom:1px solid rgba(127,127,127,.25);padding-bottom:.3rem;margin-bottom:.3rem}
 [data-family-credit="off"] .family-credit{display:none}
 @media print{.family-credit{display:none}}
-.top{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem;max-width:44rem;margin:0 auto;padding:2.2rem 1rem 0}
-.top .name{font-weight:600;color:var(--fg);text-decoration:none}
-.own{display:flex;gap:1rem;margin-left:auto;font-size:.95rem}
-.own a,.site-links a{color:var(--accent);font-weight:600}
-.site-links{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin-bottom:.8rem;font-size:.95rem}
-@media (max-width:40rem){.own{margin:0;width:100%}}
-.lead{font-size:1.25rem;color:var(--fg)}.facts{padding-left:1.2rem}.facts li{margin:.3rem 0}h2{font-size:1.25rem;margin:2rem 0 .5rem}ol,ul.plain{color:var(--muted);padding-left:1.2rem}li{margin:.35rem 0}
-pre{background:rgba(127,127,127,.1);padding:.8rem 1rem;border-radius:6px;white-space:pre-wrap;font-size:.9rem;color:var(--fg)}
-code{font-size:.9em}main a,main code{overflow-wrap:anywhere}
-@media (max-width:599px){footer,.family-credit,.family,.site-links{font-size:15px}}
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(120% 90% at 85% 10%,var(--court2),var(--court) 60%);
+  --family-fg:#c9d6e3;--family-fg-strong:#fff;--family-bg:#0e2a47}
+.hero .lines{position:absolute;inset:0;width:100%;height:100%;opacity:.22;pointer-events:none}
+.bar{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem;max-width:68rem;margin:0 auto;padding:2.4rem 1.25rem 0}
+.bar .name{font-weight:700;color:#fff;text-decoration:none;letter-spacing:.02em}
+.own{display:flex;gap:1.1rem;margin-left:auto;font-size:.95rem}.own a{color:#e8f0f7;font-weight:600}
+.hero-in{position:relative;max-width:68rem;margin:0 auto;padding:4rem 1.25rem 4.5rem}
+.kicker{display:inline-block;font:700 .78rem/1 system-ui;letter-spacing:.18em;text-transform:uppercase;color:#101820;background:var(--ball);padding:.45rem .7rem;border-radius:99px}
+.hero h1{font-size:clamp(4.5rem,19vw,11rem);line-height:.86;letter-spacing:-.04em;margin:1.2rem 0 .6rem;font-weight:900}
+.hero h1 .dot{color:var(--ball)}
+.hero .lead{font-size:clamp(1.2rem,3.2vw,1.6rem);color:#e8f0f7;max-width:34rem;margin:0 0 2rem}
+.cta{display:inline-flex;max-width:100%;flex-wrap:wrap;align-items:center;gap:.6rem;background:var(--ball);color:#101820;font-weight:800;text-decoration:none;padding:.9rem 1.4rem;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.cta:hover,.cta:focus-visible{background:#fff}
+.ball{position:absolute;right:max(1.25rem,calc(50% - 32rem));bottom:3.5rem;width:clamp(5rem,14vw,9rem);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#f2ff9a,var(--ball) 45%,#a9c81f);box-shadow:0 20px 40px rgba(0,0,0,.35);animation:bounce 2.4s ease-in-out infinite}
+.ball::before,.ball::after{content:"";position:absolute;inset:8%;border-radius:50%;border:3px solid rgba(255,255,255,.85);clip-path:inset(0 55% 0 0)}
+.ball::after{clip-path:inset(0 0 0 55%)}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.6rem)}}
+@media (prefers-reduced-motion:reduce){.ball{animation:none}html{scroll-behavior:auto}}
+.stats{position:relative;max-width:68rem;margin:-2.5rem auto 0;padding:0 1.25rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.3rem 1.4rem;box-shadow:0 10px 30px rgba(16,24,32,.08)}
+.stat b{display:block;font-size:2.4rem;line-height:1;font-weight:900;letter-spacing:-.02em;color:var(--fg)}
+.stat span{display:block;margin-top:.5rem;color:var(--muted);font-size:.95rem}
+main{max-width:68rem;margin:0 auto;padding:3.5rem 1.25rem 3rem}
+.split{display:grid;grid-template-columns:1fr;gap:2.5rem;align-items:start}
+@media (min-width:56rem){.split{grid-template-columns:1fr 1.15fr}}
+h2{font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.15;margin:0 0 .8rem;letter-spacing:-.01em}
+.eyebrow{font:700 .78rem/1 system-ui;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 .7rem}
+p{color:var(--muted);margin:0 0 1rem}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem}
+.more{font-weight:700}
+.band{margin-top:3.5rem;background:var(--court);color:#fff;border-radius:20px;padding:2.2rem 1.6rem;display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center;justify-content:space-between}
+.band h2{color:#fff;margin:0}.band p{color:#c9d6e3;margin:.3rem 0 0}
+footer a{overflow-wrap:anywhere}
+footer{max-width:68rem;margin:0 auto;padding:1.5rem 1.25rem 3rem;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+.site-links{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin-bottom:.8rem;font-size:.95rem}.site-links a{font-weight:600}
+@media (max-width:40rem){.own{margin:0;width:100%}.hero-in{padding-top:2.5rem}.ball{bottom:auto;top:7.5rem;opacity:.9}}
+@media (max-width:599px){footer,.family-credit,.site-links{font-size:15px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<header class="hero">
+<svg class="lines" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g fill="none" stroke="#fff" stroke-width="3"><rect x="60" y="40" width="880" height="520"/><line x1="500" y1="40" x2="500" y2="560" stroke-width="5"/><line x1="230" y1="40" x2="230" y2="560"/><line x1="770" y1="40" x2="770" y2="560"/><line x1="230" y1="300" x2="770" y2="300"/></g></svg>
 <details class="family-credit">
   <summary>Sovereign Website</summary>
   <ul>
@@ -82,37 +109,57 @@ code{font-size:.9em}main a,main code{overflow-wrap:anywhere}
     <li><a href="https://newsroom.sgit.ai/">Newsroom</a></li>
   </ul>
 </details>
-<header class="top">
-  <a class="name" href="/">Dima, padel coach</a>
-  <nav class="own" aria-label="This site">
+<div class="bar">
+<a class="name" href="/">Dima, padel coach</a>
+<nav class="own" aria-label="This site">
 <a href="/plays/">Plays</a>
-    <a href="/start/">Start here</a>
-    <a href="/agents/">Use with your AI</a>
-  </nav>
+<a href="/start/">Start here</a>
+<a href="/agents/">Use with your AI</a>
+</nav>
+</div>
+<div class="hero-in">
+<span class="kicker">Padel coach, London</span>
+<h1>Dima<span class="dot">.</span></h1>
+<p class="lead">Accredited padel and tennis coach in London, on court since 2013.</p>
+<a class="cta" href="https://www.instagram.com/dimapadellondon/">Message Dima on Instagram <span aria-hidden="true">&rarr;</span></a>
+</div>
+<div class="ball" aria-hidden="true"></div>
 </header>
+<section class="stats" aria-label="At a glance">
+<div class="stat"><b>2013</b><span>Coaching since</span></div>
+<div class="stat"><b>2025</b><span>UK iPadel Mixed National Champion</span></div>
+<div class="stat"><b>Padel + tennis</b><span>Accredited coach in both</span></div>
+</section>
 <main id="main">
-<div class="mark">dima.padel.sport.sovereignweb.site</div>
-<h1>Dima, padel coach</h1>
-<p class="lead">Accredited padel and tennis coach in London.</p>
-<ul class="facts">
-<li>Coaching since 2013</li>
-<li>UK iPadel Mixed National Champion, 2025</li>
-</ul>
-<h2>Coaching</h2>
+<div class="split">
+<div>
+<p class="eyebrow">Coaching</p>
+<h2>Learn padel with a national champion</h2>
 <p>Dima coaches padel and tennis in London. To ask about sessions, times and prices, message him directly: this site does not list prices until Dima sets them.</p>
-<h2>Get in touch</h2>
-<p>Message Dima on Instagram: <a href="https://www.instagram.com/dimapadellondon/">@dimapadellondon</a>.</p>
-<h2>Learn the game</h2>
-<p>Watch <a href="/plays/">three padel plays, animated</a>: serving and moving in, the lob to take the net, and defending off the back glass.</p>
-<p>This site was made by one request to the Sovereign Website pipeline. Its files, its history and its address are in a repository its owner controls, and can move anywhere.</p>
+<p class="eyebrow">Watch a play</p>
+<p>Padel is a game of positions. Press play to see the basic shape: serve, then both players move in to take the net.</p>
+<p><a class="more" href="/plays/">See all three plays <span aria-hidden="true">&rarr;</span></a></p>
+</div>
+<div class="panel">
+<div data-padel-play="serve-and-move-in" data-theme="chalk" data-view="top" data-size="large"></div>
+<noscript><p>The animation needs JavaScript. See it at the <a href="https://padel.sport.sovereignweb.site/studio/">Padel Studio</a>.</p></noscript>
+</div>
+</div>
+<div class="band">
+<div><h2>Ready to play?</h2><p>Send Dima a message on Instagram to book a session.</p></div>
+<a class="cta" href="https://www.instagram.com/dimapadellondon/">@dimapadellondon <span aria-hidden="true">&rarr;</span></a>
+</div>
+</main>
 <footer>
 <nav class="site-links" aria-label="About this site">
-  <a href="/start/">Start here</a>
-  <a href="/agents/">Use with your AI</a>
-  <a href="/admin/">How this site was made</a>
-  <a href="/policy/">How this site is governed</a>
+<a href="/plays/">Plays</a>
+<a href="/start/">Start here</a>
+<a href="/agents/">Use with your AI</a>
+<a href="/admin/">How this site was made</a>
+<a href="/policy/">How this site is governed</a>
 </nav>
-A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a>. Source: <a href="https://github.com/SovereignWebsite/Site__Sport__Padel__Dima">github.com/SovereignWebsite/Site__Sport__Padel__Dima</a>.</footer>
-</main>
+The animated plays come from the <a href="https://padel.sport.sovereignweb.site/studio/">Padel Studio</a> library and show general coaching ideas. A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a>. Source: <a href="https://github.com/SovereignWebsite/Site__Sport__Padel__Dima">github.com/SovereignWebsite/Site__Sport__Padel__Dima</a>.
+</footer>
+<script src="https://padel.sport.sovereignweb.site/studio/embed.js" defer></script>
 </body>
 </html>
