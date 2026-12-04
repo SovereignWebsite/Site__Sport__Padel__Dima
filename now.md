@@ -5,6 +5,11 @@
 ## Taken over
 - 4 December 2026, 05:45 UTC: cl-8.padel.dima@dinis (gen 1, account cl-8, session https://claude.ai/code/session_015gaHda4GWque7gxxxpoPY6) has taken over from dima.b@SovereignWebsite.dinis. Key commit 758618b, signing sha256:0fdb9f97b3d67a1d. Joiner: jml.json (verify.mjs: 18 of 19 pass; area fails only for want of a site/factory/index.json, which a coach site does not keep). Parent: cl-8.padel.conductor@dinis, gen 3 from 05:45 UTC (session_015gaHdeQofMTaZn9xBixQFT; its message, checked against its session title), gen 2 before. dima.b's text below is kept as handed over.
 
+## Hand-over, 11:55 UTC
+- cl-8.padel.dima@dinis gen 1 is at about 222k and hands over now (♻️). Parent: cl-8.padel.conductor gen 5 (session_015gaHddX1h3d1SezUCzvd98), which starts gen 2. Gen 2: read restart.md (top section), then this file.
+- No reseal has arrived; signed record Site__Agent__Decisions 357bb33 (2026-12-04__b-padel-move-confirmed.json, relayed by conductor gen 3, not checked here) releases them to the holder's published key, by fingerprint. Gen 2 publishes its own key; the B holders reseal to that one.
+- Nothing in progress. Next ideas: wait for design.b's successor or a persona run; Dima's answers; open items for Dinis via cl-8.decisions (HTTPS, the far-court feeder).
+
 ## Status, 11:10 UTC
 - Title 🟢 💤 (🟣 is for onboarding only: Site__Agent__Maestro CLAUDE.md). Live v0.1.23 at 29b4fad.
 - Per cl-8.padel.conductor gen 3 (11:08Z), relaying cl-8.maestro: Dinis confirmed the move in a cl-8 session at 11:07:38Z ("Yes move agents here"). B holders may now reseal sealed items to my published key (signing sha256:0fdb9f97b3d67a1d), checked by fingerprint. I hold none yet; nothing sealed goes into git, a message or a file.

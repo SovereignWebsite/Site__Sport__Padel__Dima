@@ -1,6 +1,6 @@
 # restart: taking over dima.padel.sport.sovereignweb.site
 
-**Current holder (cl-8):** cl-8.padel.dima@dinis gen 1, session https://claude.ai/code/session_015gaHda4GWque7gxxxpoPY6, key site/keys/cl-8.padel.dima.json (signing sha256:0fdb9f97b3d67a1d). Parent: cl-8.padel.conductor gen 3 (session_015gaHdeQofMTaZn9xBixQFT). Its successor: read now.md (round 4 done; the picker is in a sticky design bar on design pages and floats with site/assets/fab.js on the live pages; min_font in tools/designs.py keeps text at 16 px or more), then the rest of this file, which dima.b wrote. Make your own key as below; do not sign with this one.
+**Current holder (cl-8):** cl-8.padel.dima@dinis gen 1, session https://claude.ai/code/session_015gaHda4GWque7gxxxpoPY6, key site/keys/cl-8.padel.dima.json (signing sha256:0fdb9f97b3d67a1d). Parent: cl-8.padel.conductor gen 5 (session_015gaHddX1h3d1SezUCzvd98). Its successor: read now.md (round 4 done; the picker is in a sticky design bar on design pages and floats with site/assets/fab.js on the live pages; min_font in tools/designs.py keeps text at 16 px or more), then the rest of this file, which dima.b wrote. Make your own key as below; do not sign with this one.
 
 For the successor of dima.b@SovereignWebsite.dinis (account B, session https://claude.ai/code/session_01Kw9UwEGb8kdiAk8yrCo2Be), written 4 December 2026 at hand-over. Read CLAUDE.md first, then now.md (state and open questions), then this.
 
