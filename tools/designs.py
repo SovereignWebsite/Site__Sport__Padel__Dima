@@ -38,7 +38,7 @@ a{color:var(--link)}
 .cta{display:inline-flex;flex-wrap:wrap;max-width:100%;align-items:center;gap:.6rem;min-height:48px;text-decoration:none;font-weight:800;padding:.8rem 1.4rem}
 .photo{position:relative;margin:0;aspect-ratio:4/5;max-height:36rem;width:100%;overflow:hidden;display:grid;place-items:end start}
 .photo svg{position:absolute;inset:0;width:100%;height:100%}
-.photo figcaption{position:relative;margin:1rem;padding:.35rem .7rem;font-size:.85rem;font-weight:700}
+.photo{place-items:center}.photo .portrait{position:relative;width:88%;height:auto;border-radius:50%;box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;margin:0;padding:0;list-style:none}
 .stats b{display:block;line-height:1}
 .lab{padding:3.5rem 0}
@@ -68,8 +68,7 @@ body{font-family:"Barlow Condensed",system-ui,sans-serif;font-size:20px}
 .lead{font-size:1.5rem;color:#dbe6f7}
 .cta{background:var(--ball);color:#0b1626;text-transform:uppercase;letter-spacing:.06em}
 .cta:hover,.cta:focus-visible{background:#fff}
-.photo{background:#0d4fb0;border:6px solid var(--ball)}
-.photo figcaption{background:#0b1626;color:var(--ball);text-transform:uppercase;letter-spacing:.1em}
+.photo{background:#0d4fb0;border:6px solid var(--ball)}.photo .portrait{outline:6px solid var(--ball)}
 .stats{margin-top:-2.2rem;position:relative}
 .stats li{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1rem;background:#0b1626;color:#fff;padding:1rem 1.2rem;border-left:8px solid var(--ball)}
 .stats b{font-size:2.8rem;font-weight:800;color:var(--ball)}
@@ -90,8 +89,7 @@ body{font-size:19px}
 .lead{font-size:1.35rem;color:#d7ddd3}
 .cta{background:var(--ball);color:#07090c;border-radius:999px}
 .cta:hover,.cta:focus-visible{background:#fff}
-.photo{background:radial-gradient(80% 60% at 50% 0%,#2c3a2a,#0d120e 70%);border-radius:28px;box-shadow:0 0 0 1px #2a3028}
-.photo figcaption{background:rgba(7,9,12,.8);color:var(--ball);border-radius:999px}
+.photo{background:radial-gradient(80% 60% at 50% 0%,#2c3a2a,#0d120e 70%);border-radius:28px;box-shadow:0 0 0 1px #2a3028}.photo .portrait{box-shadow:0 0 0 4px var(--ball),0 0 80px rgba(217,247,74,.25)}
 .stats li{border:1px solid #2a3028;border-radius:20px;padding:1.3rem 1.4rem;background:#0e1216}
 .stats b{font-family:"Big Shoulders Display",system-ui,sans-serif;font-size:3.4rem;font-weight:900;color:var(--ball)}
 .stats span{color:var(--muted)}
@@ -111,8 +109,7 @@ body{font-family:"Archivo",system-ui,sans-serif}
 .lead{font-size:1.4rem;font-stretch:90%}
 .cta{background:var(--blue);color:#fff;font-stretch:125%;text-transform:uppercase;letter-spacing:.12em;font-size:.9rem}
 .cta:hover,.cta:focus-visible{background:var(--red)}
-.photo{background:var(--blue);outline:3px solid var(--fg);outline-offset:8px}
-.photo figcaption{background:#f4ecdc;color:#1a1410;font-stretch:125%;text-transform:uppercase;letter-spacing:.2em;font-size:.75rem}
+.photo{background:var(--blue);outline:3px solid var(--fg);outline-offset:8px}.photo .portrait{outline:6px solid #f4ecdc}
 .stats{border-top:3px solid var(--fg);border-bottom:3px solid var(--fg);gap:0}
 .stats li{padding:1.2rem 1rem}
 .stats li+li{border-left:3px solid var(--fg)}
@@ -194,7 +191,7 @@ def page(d):
 <p class="lead">Accredited padel and tennis coach in London, on court since 2013.</p>
 <a class="cta" href="{IG}">Message Dima on Instagram <span aria-hidden="true">&rarr;</span></a>
 </div>
-<figure class="photo">{court_art(d['court'], d['line'])}<figcaption>Dima's photo goes here</figcaption></figure>
+<figure class="photo">{court_art(d['court'], d['line'])}<img class="portrait" src="/assets/img/dima.webp" width="800" height="800" alt="Dima on an indoor padel court, smiling"></figure>
 </div>
 </div>
 </header>
@@ -224,7 +221,7 @@ def page(d):
 </main>
 <footer class="wrap">
 <nav aria-label="About this site"><a href="/">Live home page</a><a href="/designs/">All designs</a><a href="/plays/">Plays</a><a href="/admin/">How this site was made</a></nav>
-The animated play comes from the <a href="https://padel.sport.sovereignweb.site/studio/">Padel Studio</a> library and shows general coaching ideas. Fonts: Barlow Condensed, Big Shoulders Display and Archivo, SIL Open Font License, served from this site.
+Photo of Dima: from his Instagram, <a href="{IG}">@dimapadellondon</a>. The animated play comes from the <a href="https://padel.sport.sovereignweb.site/studio/">Padel Studio</a> library and shows general coaching ideas. Fonts: Barlow Condensed, Big Shoulders Display and Archivo, SIL Open Font License, served from this site.
 </footer>
 <script src="https://padel.sport.sovereignweb.site/studio/embed.js" defer></script>
 </body>
@@ -253,7 +250,7 @@ footer{padding-top:0;font-size:.9rem;color:var(--muted)}footer a{display:inline-
 <header>{FC_HTML}</header>
 <main id="main">
 <h1>Choose a design</h1>
-<p>Three bold directions for Dima's site, each built around a large photo of Dima at the top. The photo spaces show a drawn court until Dima's own photos arrive. The words are the same in all three; only the look changes. The <a href="/">live home page</a> is a fourth option. Dima chooses the one the site will use.</p>
+<p>Three bold directions for Dima's site, each built around a large photo of Dima at the top. The words are the same in all three; only the look changes. The <a href="/">live home page</a> is a fourth option. Dima chooses the one the site will use.</p>
 <ul class="grid">
 {items}
 </ul>

@@ -67,6 +67,10 @@ a{color:var(--accent)}
 .ball::after{clip-path:inset(0 0 0 55%)}
 @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.6rem)}}
 @media (prefers-reduced-motion:reduce){.ball{animation:none}html{scroll-behavior:auto}}
+.hero-in{display:grid;gap:2rem;align-items:center}
+.portrait{width:min(100%,24rem);height:auto;justify-self:center;border-radius:50%;box-shadow:0 0 0 8px var(--ball),0 30px 60px rgba(0,0,0,.45)}
+@media (min-width:56rem){.hero-in{grid-template-columns:1.1fr .9fr}.portrait{width:100%;max-width:30rem}}
+.ball{z-index:2}
 .stats{position:relative;max-width:68rem;margin:-2.5rem auto 0;padding:0 1.25rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.3rem 1.4rem;box-shadow:0 10px 30px rgba(16,24,32,.08)}
 .stat b{display:block;font-size:2.4rem;line-height:1;font-weight:900;letter-spacing:-.02em;color:var(--fg)}
@@ -118,10 +122,13 @@ footer{max-width:68rem;margin:0 auto;padding:1.5rem 1.25rem 3rem;border-top:1px 
 </nav>
 </div>
 <div class="hero-in">
+<div class="hero-text">
 <span class="kicker">Padel coach, London</span>
 <h1>Dima<span class="dot">.</span></h1>
 <p class="lead">Accredited padel and tennis coach in London, on court since 2013.</p>
 <a class="cta" href="https://www.instagram.com/dimapadellondon/">Message Dima on Instagram <span aria-hidden="true">&rarr;</span></a>
+</div>
+<img class="portrait" src="/assets/img/dima.webp" width="800" height="800" alt="Dima on an indoor padel court, smiling">
 </div>
 <div class="ball" aria-hidden="true"></div>
 </header>
@@ -160,7 +167,7 @@ footer{max-width:68rem;margin:0 auto;padding:1.5rem 1.25rem 3rem;border-top:1px 
 <a href="/admin/">How this site was made</a>
 <a href="/policy/">How this site is governed</a>
 </nav>
-The animated plays come from the <a href="https://padel.sport.sovereignweb.site/studio/">Padel Studio</a> library and show general coaching ideas. A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a>. Source: <a href="https://github.com/SovereignWebsite/Site__Sport__Padel__Dima">github.com/SovereignWebsite/Site__Sport__Padel__Dima</a>.
+Photo of Dima: from his Instagram, <a href="https://www.instagram.com/dimapadellondon/">@dimapadellondon</a>. The animated plays come from the <a href="https://padel.sport.sovereignweb.site/studio/">Padel Studio</a> library and show general coaching ideas. A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a>. Source: <a href="https://github.com/SovereignWebsite/Site__Sport__Padel__Dima">github.com/SovereignWebsite/Site__Sport__Padel__Dima</a>.
 </footer>
 <script src="https://padel.sport.sovereignweb.site/studio/embed.js" defer></script>
 </body>

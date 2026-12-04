@@ -47,7 +47,7 @@ a{color:var(--link)}
 .cta{display:inline-flex;flex-wrap:wrap;max-width:100%;align-items:center;gap:.6rem;min-height:48px;text-decoration:none;font-weight:800;padding:.8rem 1.4rem}
 .photo{position:relative;margin:0;aspect-ratio:4/5;max-height:36rem;width:100%;overflow:hidden;display:grid;place-items:end start}
 .photo svg{position:absolute;inset:0;width:100%;height:100%}
-.photo figcaption{position:relative;margin:1rem;padding:.35rem .7rem;font-size:.85rem;font-weight:700}
+.photo{place-items:center}.photo .portrait{position:relative;width:88%;height:auto;border-radius:50%;box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;margin:0;padding:0;list-style:none}
 .stats b{display:block;line-height:1}
 .lab{padding:3.5rem 0}
@@ -94,8 +94,7 @@ body{font-family:"Barlow Condensed",system-ui,sans-serif;font-size:20px}
 .lead{font-size:1.5rem;color:#dbe6f7}
 .cta{background:var(--ball);color:#0b1626;text-transform:uppercase;letter-spacing:.06em}
 .cta:hover,.cta:focus-visible{background:#fff}
-.photo{background:#0d4fb0;border:6px solid var(--ball)}
-.photo figcaption{background:#0b1626;color:var(--ball);text-transform:uppercase;letter-spacing:.1em}
+.photo{background:#0d4fb0;border:6px solid var(--ball)}.photo .portrait{outline:6px solid var(--ball)}
 .stats{margin-top:-2.2rem;position:relative}
 .stats li{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1rem;background:#0b1626;color:#fff;padding:1rem 1.2rem;border-left:8px solid var(--ball)}
 .stats b{font-size:2.8rem;font-weight:800;color:var(--ball)}
@@ -146,7 +145,7 @@ footer{color:var(--muted);font-family:system-ui,sans-serif;font-size:16px;border
 <g fill="none" stroke="#ffffff" stroke-width="4" opacity=".85"><path d="M80 470 L140 60 L260 60 L320 470 Z"/><path d="M110 265 L290 265" stroke-width="7"/><path d="M200 60 L200 470"/><path d="M124 170 L276 170"/><path d="M100 370 L300 370"/></g>
 <g opacity=".35" fill="#ffffff"><rect x="60" y="40" width="10" height="440"/><rect x="330" y="40" width="10" height="440"/></g>
 <circle cx="250" cy="150" r="16" fill="#e8f84a"/><path d="M237 140 q13 10 26 0 M237 160 q13 -10 26 0" stroke="#fff" stroke-width="2.5" fill="none"/>
-</svg><figcaption>Dima's photo goes here</figcaption></figure>
+</svg><img class="portrait" src="/assets/img/dima.webp" width="800" height="800" alt="Dima on an indoor padel court, smiling"></figure>
 </div>
 </div>
 </header>
@@ -176,7 +175,7 @@ footer{color:var(--muted);font-family:system-ui,sans-serif;font-size:16px;border
 </main>
 <footer class="wrap">
 <nav aria-label="About this site"><a href="/">Live home page</a><a href="/designs/">All designs</a><a href="/plays/">Plays</a><a href="/admin/">How this site was made</a></nav>
-The animated play comes from the <a href="https://padel.sport.sovereignweb.site/studio/">Padel Studio</a> library and shows general coaching ideas. Fonts: Barlow Condensed, Big Shoulders Display and Archivo, SIL Open Font License, served from this site.
+Photo of Dima: from his Instagram, <a href="https://www.instagram.com/dimapadellondon/">@dimapadellondon</a>. The animated play comes from the <a href="https://padel.sport.sovereignweb.site/studio/">Padel Studio</a> library and shows general coaching ideas. Fonts: Barlow Condensed, Big Shoulders Display and Archivo, SIL Open Font License, served from this site.
 </footer>
 <script src="https://padel.sport.sovereignweb.site/studio/embed.js" defer></script>
 </body>
