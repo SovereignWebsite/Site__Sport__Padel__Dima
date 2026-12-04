@@ -48,8 +48,16 @@ footer.site{padding:1.5rem 1.25rem 3rem;font-size:15px;font-family:system-ui,san
 footer.site nav{display:flex;flex-wrap:wrap;gap:0 1.25rem;margin-bottom:.6rem}
 footer.site nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 footer.site a{overflow-wrap:anywhere}
+.sig-frame{margin-top:1rem}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.tline{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:0;grid-template-columns:1fr;position:relative}
+@media (min-width:47rem){.tline{grid-template-columns:repeat(3,1fr)}}
+.tline li{position:relative;padding:1.2rem 1rem 1rem 2.2rem;border-left:3px solid currentColor}
+@media (min-width:47rem){.tline li{border-left:0;border-top:3px solid currentColor;padding:1.4rem 1rem 0 0}}
+.tline li::before{content:"";position:absolute;left:-.6rem;top:1.4rem;width:.9rem;height:.9rem;border-radius:50%;background:var(--tl,currentColor)}
+@media (min-width:47rem){.tline li::before{left:0;top:-.6rem}}
+.tline b{display:block;font-size:2.2rem;line-height:1}.tline span{display:block;margin-top:.3rem}
 /* The Sovereign Website credit on a customer's site: one small, muted control at the far top right that opens a
    pop-up menu of the family links. Not a strip and not a menu bar: the site is about its owner (Dinis, 20 November
    2026: "It needs to fundamentally be about the site and who is it about ... top right pop-up menu").
@@ -105,6 +113,7 @@ h2{font-weight:400;font-style:italic;font-size:clamp(2.4rem,6vw,3.6rem);line-hei
 .side figure{margin:0}.side figcaption{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);padding-top:.3rem}
 .side p{color:var(--muted)}
 .lab-frame{border:2px solid var(--fg)}
+.article-wide{max-width:74rem;margin:0 auto;padding:0 1.25rem}.article-wide .tline b{font-weight:400;font-style:italic}
 .sign{max-width:40rem;margin:2rem auto 3rem;padding:0 1.25rem;text-align:center}
 .sign p{color:var(--muted)}.sign .cta{background:var(--fg);color:var(--bg)}
 footer.site{color:var(--muted)}
@@ -156,6 +165,7 @@ footer.site{color:var(--muted)}
 <figure><video src="/assets/video/dima-viboras.mp4" poster="/assets/video/dima-viboras-poster.webp" width="540" height="766" controls muted loop playsinline preload="none" aria-label="Dima hitting viboras at Rocks Lane Chiswick"></video><figcaption>Viboras, on the right and the left, at Rocks Lane Chiswick.</figcaption></figure>
 <section aria-labelledby="lab"><h2 id="lab">The diagram</h2><p>Padel is a game of positions. Press play to see the basic shape: serve, then both players move in to take the net.</p><div class="lab-frame"><div data-padel-play="serve-and-move-in" data-theme="print" data-view="top" data-size="large"></div><noscript><p>The animation needs JavaScript. See it at the <a href="https://padel.sport.sovereignweb.site/studio/">Padel Studio</a>.</p></noscript></div><p class="morelinks"><a href="/plays/">The lob to take the net</a><a href="/plays/">Defending off the back glass</a></p></section>
 </div>
+<div class="article-wide"><section class="blk sig " aria-labelledby="sig"><h2 id="sig">Signature shot: the vibora</h2><p>The vibora is the shot in Dima's video: an overhead with sidespin that pulls the ball into the side glass. Drag the court to turn it. The animation is the Studio's general coaching knowledge, not Dima's own teaching.</p><div class="lab-frame sig-frame"><div data-padel-play="vibora" data-render="3d" data-autoplay="on" data-camera="side"></div><noscript><p>The animation needs JavaScript. See the vibora at the <a href="https://padel.sport.sovereignweb.site/tactics/#vibora">Padel Studio</a>.</p></noscript></div></section><section class="blk tl" aria-labelledby="tl"><h2 id="tl">The road so far</h2><ol class="tline"><li><b>2013</b><span>Starts coaching</span></li><li><b>2025</b><span>UK iPadel Mixed National Champion</span></li><li><b>Today</b><span>Coaching padel and tennis at Rocks Lane, London</span></li></ol></section></div>
 <section class="spread" aria-label="More photographs"><figure class="s-a"><img src="/assets/img/dima-lta-1.webp" width="1000" height="1062" alt="Dima playing an overhead at an LTA tournament at Rocks Lane" loading="lazy"><figcaption>LTA tournament, Rocks Lane</figcaption></figure><figure class="s-b"><img src="/assets/img/dima-night-3.webp" width="1000" height="1079" alt="Dima stretching low for a ball, racket near the floor" loading="lazy"><figcaption>Low and fast</figcaption></figure><figure class="s-c"><img src="/assets/img/dima-tournament-2.webp" width="900" height="944" alt="Dima ready to serve, ball in hand" loading="lazy"><figcaption>Ready to serve</figcaption></figure><figure class="s-d"><img src="/assets/img/dima-night-1.webp" width="1000" height="767" alt="Dima walking on a dark court, racket in hand" loading="lazy"><figcaption>Between points</figcaption></figure></section>
 <div class="sign"><h2>Ready to play?</h2><p>Send Dima a message to book a session.</p><a class="cta" href="https://www.instagram.com/dimapadellondon/">@dimapadellondon <span aria-hidden="true">&rarr;</span></a></div>
 </main>

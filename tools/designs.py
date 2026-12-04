@@ -51,6 +51,29 @@ def play(theme):
             f'<noscript><p>The animation needs JavaScript. See it at the <a href="{STUDIO}">Padel Studio</a>.</p></noscript>')
 
 
+def vibora(theme, cls=""):
+    # The Studio's 3D play (WebGL, falls back to 2D). The vibora is the shot in Dima's own video.
+    t = f' data-theme="{theme}"' if theme else ""
+    return (f'<section class="blk sig {cls}" aria-labelledby="sig"><h2 id="sig">Signature shot: the vibora</h2>'
+            f'<p>The vibora is the shot in Dima\'s video: an overhead with sidespin that pulls the ball into the side glass. Drag the court to turn it. The animation is the Studio\'s general coaching knowledge, not Dima\'s own teaching.</p>'
+            f'<div class="lab-frame sig-frame"><div data-padel-play="vibora" data-render="3d" data-autoplay="on" data-camera="side"{t}></div>'
+            f'<noscript><p>The animation needs JavaScript. See the vibora at the <a href="https://padel.sport.sovereignweb.site/tactics/#vibora">Padel Studio</a>.</p></noscript></div></section>')
+
+
+TIMELINE = ('<section class="blk tl" aria-labelledby="tl"><h2 id="tl">The road so far</h2><ol class="tline">'
+            '<li><b>2013</b><span>Starts coaching</span></li>'
+            '<li><b>2025</b><span>UK iPadel Mixed National Champion</span></li>'
+            '<li><b>Today</b><span>Coaching padel and tennis at Rocks Lane, London</span></li></ol></section>')
+TLCSS = """.tline{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:0;grid-template-columns:1fr;position:relative}
+@media (min-width:47rem){.tline{grid-template-columns:repeat(3,1fr)}}
+.tline li{position:relative;padding:1.2rem 1rem 1rem 2.2rem;border-left:3px solid currentColor}
+@media (min-width:47rem){.tline li{border-left:0;border-top:3px solid currentColor;padding:1.4rem 1rem 0 0}}
+.tline li::before{content:"";position:absolute;left:-.6rem;top:1.4rem;width:.9rem;height:.9rem;border-radius:50%;background:var(--tl,currentColor)}
+@media (min-width:47rem){.tline li::before{left:0;top:-.6rem}}
+.tline b{display:block;font-size:2.2rem;line-height:1}.tline span{display:block;margin-top:.3rem}
+"""
+
+
 FONTS = """@font-face{font-family:"Barlow Condensed";src:url("/assets/fonts/barlow-condensed-700.woff2") format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Barlow Condensed";src:url("/assets/fonts/barlow-condensed-latin-800-normal.woff2") format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:"Big Shoulders Display";src:url("/assets/fonts/big-shoulders-display.woff2") format("woff2");font-weight:600 900;font-display:swap}
@@ -78,6 +101,7 @@ footer.site{padding:1.5rem 1.25rem 3rem;font-size:15px;font-family:system-ui,san
 footer.site nav{display:flex;flex-wrap:wrap;gap:0 1.25rem;margin-bottom:.6rem}
 footer.site nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 footer.site a{overflow-wrap:anywhere}
+.sig-frame{margin-top:1rem}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 """
@@ -128,7 +152,7 @@ Photos and video of Dima: from his Instagram, <a href="{IG}">@dimapadellondon</a
 
 def page(n, name, tag, css, body, extra_js=""):
     return (head(f"/designs/{n}/", f"Design {n}, {name}: Dima, padel coach", f"A design preview for Dima's padel coaching site. {tag}")
-            + "<style>\n" + FONTS + BASECSS + FC_CSS + css + "</style>\n</head>\n<body>\n"
+            + "<style>\n" + FONTS + BASECSS + TLCSS + FC_CSS + css + "</style>\n</head>\n<body>\n"
             + '<a class="skip" href="#main">Skip to content</a>\n' + body + "\n" + footer() + extra_js + "\n</body>\n</html>\n")
 
 
@@ -201,6 +225,7 @@ footer.site{color:var(--muted)}
 <h2 id="lab">The replay room</h2><p>{PLAYTXT}</p>
 <div class="lab-frame">{play("broadcast")}</div>{MORE}
 </div></section>
+<div class="wrap">{vibora("broadcast")}</div>
 <section class="blk" aria-labelledby="co"><div class="wrap">
 <h2 id="co">Book a session</h2><p>{COACH}</p>{BAND}
 </div></section>
@@ -254,6 +279,7 @@ footer.site{color:var(--muted);border-top:1px solid #20261f}
 </ul>
 <section class="blk" aria-labelledby="wl"><h2 id="wl">Under the lights</h2><ul class="wall">{"".join(wall)}</ul></section>
 <section class="blk" aria-labelledby="lab"><h2 id="lab">Watch the game</h2><p>{PLAYTXT}</p><div class="lab-frame">{play("chalk")}</div>{MORE}</section>
+{vibora("night")}
 <section class="blk" aria-labelledby="co"><h2 id="co">Train with Dima</h2><p>{COACH}</p>{BAND}</section>
 </main>"""
     return page(2, "Night Session", "The floodlit court at night: a full-screen photograph, the name across it, a wall of photos. Dark on purpose.", css, body)
@@ -316,6 +342,7 @@ footer.site{color:var(--muted);border-top:3px solid var(--fg)}
 </ul>
 <section class="blk" aria-labelledby="pr"><h2 id="pr">The prints</h2><ul class="prints">{"".join(items)}</ul></section>
 <section class="blk" aria-labelledby="lab"><h2 id="lab">Watch the game</h2><p>{PLAYTXT}</p><div class="lab-frame">{play("print")}</div>{MORE}</section>
+{vibora("print")}
 <section class="blk" aria-labelledby="co"><h2 id="co">Learn with a national champion</h2><p>{COACH}</p>{BAND}</section>
 </main>"""
     return page(3, "Club Poster", "A bold club poster: very narrow headlines, very wide labels, numbered prints pinned in a grid.", css, body)
@@ -358,6 +385,7 @@ h2{font-weight:400;font-style:italic;font-size:clamp(2.4rem,6vw,3.6rem);line-hei
 .side figure{margin:0}.side figcaption{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);padding-top:.3rem}
 .side p{color:var(--muted)}
 .lab-frame{border:2px solid var(--fg)}
+.article-wide{max-width:74rem;margin:0 auto;padding:0 1.25rem}.article-wide .tline b{font-weight:400;font-style:italic}
 .sign{max-width:40rem;margin:2rem auto 3rem;padding:0 1.25rem;text-align:center}
 .sign p{color:var(--muted)}.sign .cta{background:var(--fg);color:var(--bg)}
 footer.site{color:var(--muted)}
@@ -390,6 +418,7 @@ footer.site{color:var(--muted)}
 <figure>{VIDEO}<figcaption>{VIDEO_CAP}</figcaption></figure>
 <section aria-labelledby="lab"><h2 id="lab">The diagram</h2><p>{PLAYTXT}</p><div class="lab-frame">{play("print")}</div>{MORE}</section>
 </div>
+<div class="article-wide">{vibora("")}{TIMELINE}</div>
 <section class="spread" aria-label="More photographs">{spread2}</section>
 <div class="sign"><h2>Ready to play?</h2><p>Send Dima a message to book a session.</p><a class="cta" href="{IG}">@dimapadellondon <span aria-hidden="true">&rarr;</span></a></div>
 </main>"""
@@ -434,6 +463,7 @@ section.blk{padding:2.5rem 0}.blk p{color:var(--muted)}
 .cards img,.cards video{width:100%;aspect-ratio:4/5;object-fit:cover}
 .cards figcaption{font-family:"IBM Plex Mono",monospace;font-size:13px;padding:.5rem .7rem;color:var(--muted)}
 .lab-frame{border:1px solid #1d2b44;border-radius:16px;background:#070c16}
+.tl{--tl:var(--ball)}.tline{color:var(--cyan)}.tline b{color:var(--ball)}.tline span{color:var(--muted)}
 .band{border-radius:16px;padding:2rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#0e2547,#132f1f)}
 .band h2{margin:0}
 footer.site{color:var(--muted);border-top:1px solid #1d2b44}
@@ -456,6 +486,8 @@ footer.site{color:var(--muted);border-top:1px solid #1d2b44}
 <li><span class="k">Accredited coach</span><b>Padel + tennis</b><div class="bar" aria-hidden="true"><i style="width:100%"></i></div></li>
 </ul>
 <section class="blk" aria-labelledby="lab"><h2 id="lab"><small>Simulation</small>Watch the game</h2><p>{PLAYTXT}</p><div class="lab-frame">{play("arcade")}</div>{MORE}</section>
+{vibora("night")}
+{TIMELINE}
 <section class="blk" aria-labelledby="ar"><h2 id="ar"><small>Archive</small>Frames</h2><ul class="cards">{"".join(cards)}</ul></section>
 <section class="blk" aria-labelledby="co"><h2 id="co"><small>Sessions</small>Train with Dima</h2><p>{COACH}</p>{BAND}</section>
 </main>"""
