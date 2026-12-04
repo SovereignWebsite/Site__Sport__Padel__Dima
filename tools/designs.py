@@ -38,15 +38,25 @@ a{color:var(--link)}
 .cta{display:inline-flex;flex-wrap:wrap;max-width:100%;align-items:center;gap:.6rem;min-height:48px;text-decoration:none;font-weight:800;padding:.8rem 1.4rem}
 .photo{position:relative;margin:0;aspect-ratio:4/5;max-height:36rem;width:100%;overflow:hidden;display:grid;place-items:end start}
 .photo svg{position:absolute;inset:0;width:100%;height:100%}
-.photo{place-items:center}.photo .portrait{position:relative;width:88%;height:auto;border-radius:50%;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.photo .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;margin:0;padding:0;list-style:none}
 .stats b{display:block;line-height:1}
 .lab{padding:3.5rem 0}
-.lab h2,.coach h2,.band h2{margin:0 0 .6rem;line-height:1.05}
+.lab h2,.coach h2,.band h2,.gallery h2{margin:0 0 .6rem;line-height:1.05}
 .lab-frame{margin-top:1.5rem;padding:clamp(6px,2vw,20px)}
 .lab-more{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin-top:1rem}
 .lab-more a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 .coach{padding:1rem 0 3rem;max-width:44rem}
+.gallery{padding:3rem 0}
+.gallery h2{margin:0 0 1.2rem}
+.gal-grid{display:grid;gap:1rem}
+@media (min-width:56rem){.gal-grid{grid-template-columns:minmax(0,.8fr) minmax(0,2fr);align-items:start}}
+.gal-video{margin:0}.gal-video video{width:100%;height:auto;display:block;border-radius:14px;background:#000}
+.gal-video figcaption{font-size:.9rem;margin-top:.5rem;opacity:.85}
+.gal-photos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+@media (min-width:40rem){.gal-photos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.gal-photos img{width:100%;height:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:14px}
+
 .band{display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center;justify-content:space-between;padding:2.2rem 1.6rem;margin-bottom:3rem}
 footer{padding:1.5rem 0 3rem;font-size:.9rem}
 footer nav{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin-bottom:.8rem}
@@ -68,18 +78,18 @@ body{font-family:"Barlow Condensed",system-ui,sans-serif;font-size:20px}
 .lead{font-size:1.5rem;color:#dbe6f7}
 .cta{background:var(--ball);color:#0b1626;text-transform:uppercase;letter-spacing:.06em}
 .cta:hover,.cta:focus-visible{background:#fff}
-.photo{background:#0d4fb0;border:6px solid var(--ball)}.photo .portrait{outline:6px solid var(--ball)}
+.photo{background:#0d4fb0;border:6px solid var(--ball)}
 .stats{margin-top:-2.2rem;position:relative}
 .stats li{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1rem;background:#0b1626;color:#fff;padding:1rem 1.2rem;border-left:8px solid var(--ball)}
 .stats b{font-size:2.8rem;font-weight:800;color:var(--ball)}
 .stats span{text-transform:uppercase;letter-spacing:.06em;font-weight:700;line-height:1.2}
-.lab h2,.coach h2,.band h2{font-weight:800;text-transform:uppercase;font-size:clamp(2.4rem,6vw,3.6rem)}
+.lab h2,.coach h2,.band h2,.gallery h2{font-weight:800;text-transform:uppercase;font-size:clamp(2.4rem,6vw,3.6rem)}
 .lab p,.coach p{color:var(--muted);font-family:system-ui,sans-serif;font-size:18px}
 .lab-frame{background:#0b1626;border-top:6px solid #e11d2e;color:#e8eef7;--muted:#c3cfdf;--fg:#e8eef7}.lab-frame a{color:#ffe94d}
 .band{background:var(--ball);color:#0b1626}.band p{margin:.2rem 0 0;font-family:system-ui,sans-serif;font-size:18px}
 .band .cta{background:#0b1626;color:var(--ball)}
 footer{color:var(--muted);font-family:system-ui,sans-serif;font-size:16px;border-top:2px solid currentColor}
-""", court="#0d4fb0", line="#ffffff", play_theme="broadcast"),
+""", court="#0d4fb0", line="#ffffff", play_theme="broadcast", hero=("dima-tournament-1","Dima looking up for an overhead at the Stratford LTA Grade 1 tournament")),
     dict(n=2, name="Night Session", tag="The floodlit evening court: ball yellow on near black. Dark on purpose.", css="""
 :root{--bg:#07090c;--fg:#f3f5ef;--muted:#aab2a8;--link:#d9f74a;--bar-fg:#f3f5ef;--note-bg:#d9f74a;--note-fg:#07090c;--ball:#d9f74a}
 body{font-size:19px}
@@ -89,16 +99,16 @@ body{font-size:19px}
 .lead{font-size:1.35rem;color:#d7ddd3}
 .cta{background:var(--ball);color:#07090c;border-radius:999px}
 .cta:hover,.cta:focus-visible{background:#fff}
-.photo{background:radial-gradient(80% 60% at 50% 0%,#2c3a2a,#0d120e 70%);border-radius:28px;box-shadow:0 0 0 1px #2a3028}.photo .portrait{box-shadow:0 0 0 4px var(--ball),0 0 80px rgba(217,247,74,.25)}
+.photo{background:radial-gradient(80% 60% at 50% 0%,#2c3a2a,#0d120e 70%);border-radius:28px;box-shadow:0 0 0 1px #2a3028}
 .stats li{border:1px solid #2a3028;border-radius:20px;padding:1.3rem 1.4rem;background:#0e1216}
 .stats b{font-family:"Big Shoulders Display",system-ui,sans-serif;font-size:3.4rem;font-weight:900;color:var(--ball)}
 .stats span{color:var(--muted)}
-.lab h2,.coach h2,.band h2{font-family:"Big Shoulders Display",system-ui,sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(2.6rem,7vw,4.2rem)}
+.lab h2,.coach h2,.band h2,.gallery h2{font-family:"Big Shoulders Display",system-ui,sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(2.6rem,7vw,4.2rem)}
 .lab p,.coach p,.band p{color:var(--muted)}
 .lab-frame{background:radial-gradient(70% 60% at 50% 0%,#1d261c,#0b0f0c 80%);border-radius:24px;border:1px solid #2a3028}
 .band{border:2px solid var(--ball);border-radius:24px}.band p{margin:.2rem 0 0}
 footer{color:var(--muted);border-top:1px solid #2a3028}
-""", court="#1f3b2a", line="#e9f3d0", play_theme="chalk"),
+""", court="#1f3b2a", line="#e9f3d0", play_theme="chalk", hero=("dima-night-2","Dima reaching for a volley, racket raised, in motion blur")),
     dict(n=3, name="Club Poster", tag="A bold club poster: very narrow headlines, very wide labels, red and court blue on cream.", css="""
 :root{--bg:#f4ecdc;--fg:#1a1410;--muted:#5a4d40;--link:#b3261e;--bar-fg:#1a1410;--note-bg:#1a1410;--note-fg:#f4ecdc;--red:#c8302a;--blue:#1d4e89}
 @media (prefers-color-scheme:dark){:root{--bg:#17120d;--fg:#f4ecdc;--muted:#c9bba7;--link:#ff8a7a;--bar-fg:#f4ecdc}}
@@ -109,7 +119,7 @@ body{font-family:"Archivo",system-ui,sans-serif}
 .lead{font-size:1.4rem;font-stretch:90%}
 .cta{background:var(--blue);color:#fff;font-stretch:125%;text-transform:uppercase;letter-spacing:.12em;font-size:.9rem}
 .cta:hover,.cta:focus-visible{background:var(--red)}
-.photo{background:var(--blue);outline:3px solid var(--fg);outline-offset:8px}.photo .portrait{outline:6px solid #f4ecdc}
+.photo{background:var(--blue);outline:3px solid var(--fg);outline-offset:8px}
 .stats{border-top:3px solid var(--fg);border-bottom:3px solid var(--fg);gap:0}
 .stats li{padding:1.2rem 1rem}
 .stats li+li{border-left:3px solid var(--fg)}
@@ -117,13 +127,13 @@ body{font-family:"Archivo",system-ui,sans-serif}
 .stats b{font-weight:900;font-stretch:62%;font-size:4rem;text-transform:uppercase;color:var(--blue)}
 @media (prefers-color-scheme:dark){.stats b{color:#8fb7ee}}
 .stats span{font-stretch:125%;text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;font-weight:700}
-.lab h2,.coach h2,.band h2{font-weight:900;font-stretch:62%;text-transform:uppercase;font-size:clamp(3rem,9vw,5rem)}
+.lab h2,.coach h2,.band h2,.gallery h2{font-weight:900;font-stretch:62%;text-transform:uppercase;font-size:clamp(3rem,9vw,5rem)}
 .lab p,.coach p{color:var(--muted)}
 .lab-frame{background:var(--blue);outline:3px solid var(--fg);outline-offset:6px;color:#fff;--muted:#e6eefa;--fg:#fff}.lab-frame a{color:#ffe1a8}
 .band{background:var(--red);color:#fff}.band p{margin:.2rem 0 0;color:#fff}
 .band .cta{background:#f4ecdc;color:#1a1410}
 footer{color:var(--muted);border-top:3px solid var(--fg)}
-""", court="#1d4e89", line="#f4ecdc", play_theme="print"),
+""", court="#1d4e89", line="#f4ecdc", play_theme="print", hero=("dima-tournament-3","Dima preparing an overhead at the Stratford LTA Grade 1 tournament")),
 ]
 
 
@@ -191,7 +201,7 @@ def page(d):
 <p class="lead">Accredited padel and tennis coach in London, on court since 2013.</p>
 <a class="cta" href="{IG}">Message Dima on Instagram <span aria-hidden="true">&rarr;</span></a>
 </div>
-<figure class="photo">{court_art(d['court'], d['line'])}<img class="portrait" src="/assets/img/dima.webp" width="800" height="800" alt="Dima on an indoor padel court, smiling"></figure>
+<figure class="photo"><img class="hero-img" src="/assets/img/{d['hero'][0]}.webp" width="1000" height="900" alt="{d['hero'][1]}"></figure>
 </div>
 </div>
 </header>
@@ -209,6 +219,20 @@ def page(d):
 <noscript><p>The animation needs JavaScript. See it at the <a href="https://padel.sport.sovereignweb.site/studio/">Padel Studio</a>.</p></noscript></div>
 <p class="lab-more"><a href="/plays/">The lob to take the net</a><a href="/plays/">Defending off the back glass</a></p>
 </section>
+<section class="gallery" aria-labelledby="gal-h">
+<h2 id="gal-h">On court</h2>
+<div class="gal-grid">
+<figure class="gal-video"><video src="/assets/video/dima-viboras.mp4" poster="/assets/video/dima-viboras-poster.webp" width="540" height="766" controls muted loop playsinline preload="none"></video><figcaption>Viboras, on the right and the left, at Rocks Lane Chiswick.</figcaption></figure>
+<ul class="gal-photos">
+<li><img src="/assets/img/dima-tournament-1.webp" width="1000" height="855" alt="Dima looking up for an overhead at the Stratford LTA Grade 1 tournament" loading="lazy"></li>
+<li><img src="/assets/img/dima-tournament-3.webp" width="900" height="880" alt="Dima preparing an overhead at the Stratford LTA Grade 1 tournament" loading="lazy"></li>
+<li><img src="/assets/img/dima-night-2.webp" width="1000" height="856" alt="Dima reaching for a volley, racket raised, in motion blur" loading="lazy"></li>
+<li><img src="/assets/img/dima-tournament-2.webp" width="900" height="944" alt="Dima ready to serve, ball in hand" loading="lazy"></li>
+<li><img src="/assets/img/dima-night-3.webp" width="1000" height="1079" alt="Dima stretching low for a ball, racket near the floor" loading="lazy"></li>
+<li><img src="/assets/img/dima-night-1.webp" width="1000" height="767" alt="Dima walking on a dark court, racket in hand" loading="lazy"></li>
+</ul>
+</div>
+</section>
 <section class="coach" aria-labelledby="coach-h">
 <h2 id="coach-h">Learn padel with a national champion</h2>
 <p>Dima coaches padel and tennis at Rocks Lane in London. To ask about sessions, times and prices, message him directly: this site does not list prices until Dima sets them.</p>
@@ -221,7 +245,7 @@ def page(d):
 </main>
 <footer class="wrap">
 <nav aria-label="About this site"><a href="/">Live home page</a><a href="/designs/">All designs</a><a href="/plays/">Plays</a><a href="/admin/">How this site was made</a></nav>
-Photo of Dima: from his Instagram, <a href="{IG}">@dimapadellondon</a>. The animated play comes from the <a href="https://padel.sport.sovereignweb.site/studio/">Padel Studio</a> library and shows general coaching ideas. Fonts: Barlow Condensed, Big Shoulders Display and Archivo, SIL Open Font License, served from this site.
+Photos and video of Dima: from his Instagram, <a href="{IG}">@dimapadellondon</a>. The animated play comes from the <a href="https://padel.sport.sovereignweb.site/studio/">Padel Studio</a> library and shows general coaching ideas. Fonts: Barlow Condensed, Big Shoulders Display and Archivo, SIL Open Font License, served from this site.
 </footer>
 <script src="https://padel.sport.sovereignweb.site/studio/embed.js" defer></script>
 </body>

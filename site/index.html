@@ -83,6 +83,15 @@ h2{font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.15;margin:0 0 .8rem;letter-s
 p{color:var(--muted);margin:0 0 1rem}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem}
 .more{font-weight:700}
+.gallery{padding:3rem 0}
+.gallery h2{margin:0 0 1.2rem}
+.gal-grid{display:grid;gap:1rem}
+@media (min-width:56rem){.gal-grid{grid-template-columns:minmax(0,.8fr) minmax(0,2fr);align-items:start}}
+.gal-video{margin:0}.gal-video video{width:100%;height:auto;display:block;border-radius:14px;background:#000}
+.gal-video figcaption{font-size:.9rem;margin-top:.5rem;opacity:.85}
+.gal-photos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+@media (min-width:40rem){.gal-photos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.gal-photos img{width:100%;height:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:14px}
 .band{margin-top:3.5rem;background:var(--court);color:#fff;border-radius:20px;padding:2.2rem 1.6rem;display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center;justify-content:space-between}
 .band h2{color:#fff;margin:0}.band p{color:#c9d6e3;margin:.3rem 0 0}
 footer a{overflow-wrap:anywhere}
@@ -153,6 +162,20 @@ footer{max-width:68rem;margin:0 auto;padding:1.5rem 1.25rem 3rem;border-top:1px 
 <noscript><p>The animation needs JavaScript. See it at the <a href="https://padel.sport.sovereignweb.site/studio/">Padel Studio</a>.</p></noscript>
 </div>
 </div>
+<section class="gallery" aria-labelledby="gal-h">
+<h2 id="gal-h">On court</h2>
+<div class="gal-grid">
+<figure class="gal-video"><video src="/assets/video/dima-viboras.mp4" poster="/assets/video/dima-viboras-poster.webp" width="540" height="766" controls muted loop playsinline preload="none"></video><figcaption>Viboras, on the right and the left, at Rocks Lane Chiswick.</figcaption></figure>
+<ul class="gal-photos">
+<li><img src="/assets/img/dima-tournament-1.webp" width="1000" height="855" alt="Dima looking up for an overhead at the Stratford LTA Grade 1 tournament" loading="lazy"></li>
+<li><img src="/assets/img/dima-tournament-3.webp" width="900" height="880" alt="Dima preparing an overhead at the Stratford LTA Grade 1 tournament" loading="lazy"></li>
+<li><img src="/assets/img/dima-night-2.webp" width="1000" height="856" alt="Dima reaching for a volley, racket raised, in motion blur" loading="lazy"></li>
+<li><img src="/assets/img/dima-tournament-2.webp" width="900" height="944" alt="Dima ready to serve, ball in hand" loading="lazy"></li>
+<li><img src="/assets/img/dima-night-3.webp" width="1000" height="1079" alt="Dima stretching low for a ball, racket near the floor" loading="lazy"></li>
+<li><img src="/assets/img/dima-night-1.webp" width="1000" height="767" alt="Dima walking on a dark court, racket in hand" loading="lazy"></li>
+</ul>
+</div>
+</section>
 <div class="band">
 <div><h2>Ready to play?</h2><p>Send Dima a message on Instagram to book a session.</p></div>
 <a class="cta" href="https://www.instagram.com/dimapadellondon/">@dimapadellondon <span aria-hidden="true">&rarr;</span></a>
@@ -167,7 +190,7 @@ footer{max-width:68rem;margin:0 auto;padding:1.5rem 1.25rem 3rem;border-top:1px 
 <a href="/admin/">How this site was made</a>
 <a href="/policy/">How this site is governed</a>
 </nav>
-Photo of Dima: from his Instagram, <a href="https://www.instagram.com/dimapadellondon/">@dimapadellondon</a>. The animated plays come from the <a href="https://padel.sport.sovereignweb.site/studio/">Padel Studio</a> library and show general coaching ideas. A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a>. Source: <a href="https://github.com/SovereignWebsite/Site__Sport__Padel__Dima">github.com/SovereignWebsite/Site__Sport__Padel__Dima</a>.
+Photos and video of Dima: from his Instagram, <a href="https://www.instagram.com/dimapadellondon/">@dimapadellondon</a>. The animated plays come from the <a href="https://padel.sport.sovereignweb.site/studio/">Padel Studio</a> library and show general coaching ideas. A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a>. Source: <a href="https://github.com/SovereignWebsite/Site__Sport__Padel__Dima">github.com/SovereignWebsite/Site__Sport__Padel__Dima</a>.
 </footer>
 <script src="https://padel.sport.sovereignweb.site/studio/embed.js" defer></script>
 </body>
