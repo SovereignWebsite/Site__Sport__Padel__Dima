@@ -1,7 +1,8 @@
 # The five-design picker and the licence line, on every page of Dima's site that we write.
 # Dinis, 4 Dec 2026 (via b.padel.studio): "the fab design should always be visible ... we want to show 5 designs to
 # allow them to think, oh, I can mix and match", and "everything we do is CC by 4" (Dima's own photos stay his).
-# A floating button (bottom right) opens a panel of the five designs. CSS only: details/summary, no script.
+# A floating button (bottom right) on wide screens, a sticky bar at the top on phones (design.b round 2: never over a
+# control), opens a panel of the five designs. details/summary; /assets/menus.js adds Esc and tap-outside to close.
 # Idempotent: it replaces what sits between its markers. Run after tools/designs.py:  python3 tools/fab.py
 # By dima.b@SovereignWebsite.dinis.
 import re
@@ -28,9 +29,18 @@ CSS = """/* fab:start */
 .fab .fab-all{display:flex;flex-wrap:wrap;gap:0 1rem;margin-top:10px}.fab .fab-all a{display:inline-flex;align-items:center;min-height:44px}
 @media print{.fab{display:none}}
 body{padding-bottom:84px}
+@media (max-width:47.99rem){
+.fab{position:sticky;top:0;left:0;right:auto;bottom:auto;width:100%}
+.fab summary{width:100%;justify-content:center;border-radius:0;border:0;border-bottom:2px solid #d4f53c;min-height:44px;box-shadow:none}
+.fab .fab-panel{top:100%;bottom:auto;left:8px;right:8px;width:auto;max-height:calc(100svh - 60px)}
+.fab ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fab img{aspect-ratio:4/3;object-fit:cover;object-position:top}
+body{padding-bottom:0}}
+video:focus,video:focus-visible{outline:4px solid #d4f53c;outline-offset:-4px}
+figure:has(video:focus-visible),figure:has(video:focus){outline:3px solid #101820;box-shadow:0 0 0 6px #d4f53c;outline-offset:2px}
 a:focus-visible,summary:focus-visible,button:focus-visible,video:focus-visible,[tabindex]:focus-visible{outline:3px solid #101820;box-shadow:0 0 0 6px #d4f53c;outline-offset:2px}
 .sws-top a{display:inline-flex;align-items:center;min-height:24px;min-width:24px}
-:root{--family-top:2rem}
+header.top{position:relative}:root{--family-top:.55rem}
 .licence{margin-top:.6rem}
 /* fab:end */
 """
@@ -51,7 +61,7 @@ def html_for(page):
 <div class="fab-panel">
 <p>Five looks for this site. Open one, then mix and match: Dima chooses what the site keeps.</p>
 <ul>{''.join(items)}</ul>
-<p class="fab-all"><a href="/designs/">Compare all five</a><a href="/{kind}"{live}>The live site</a></p>\n<script src="/assets/menus.js" defer></script>
+<p class="fab-all"><a href="/designs/">All five, side by side</a><a href="/{kind}"{live}>The live site</a></p>\n<script src="/assets/menus.js" defer></script>
 </div>
 </details>
 <!-- fab:end -->
@@ -65,7 +75,7 @@ for p in PAGES:
     s = re.sub(r"/\* fab:start \*/.*?/\* fab:end \*/\n", "", s, flags=re.S)
     s = s.replace("</style>", CSS + "</style>", 1)
     s = re.sub(r"<!-- fab:start -->.*?<!-- fab:end -->\n", "", s, flags=re.S)
-    s = s.replace("</body>", html_for(p) + "</body>", 1)
+    s = s.replace('<a class="skip" href="#main">Skip to content</a>\n', '<a class="skip" href="#main">Skip to content</a>\n' + html_for(p), 1)
     s = re.sub(r"<!-- licence:start -->.*?<!-- licence:end -->\n", "", s, flags=re.S)
     s = s.replace("</footer>", LIC + "\n</footer>", 1)
     open(p, "w").write(s)

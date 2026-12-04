@@ -139,15 +139,35 @@ footer.site{color:var(--muted);border-top:1px solid #20261f}
 .fab .fab-all{display:flex;flex-wrap:wrap;gap:0 1rem;margin-top:10px}.fab .fab-all a{display:inline-flex;align-items:center;min-height:44px}
 @media print{.fab{display:none}}
 body{padding-bottom:84px}
+@media (max-width:47.99rem){
+.fab{position:sticky;top:0;left:0;right:auto;bottom:auto;width:100%}
+.fab summary{width:100%;justify-content:center;border-radius:0;border:0;border-bottom:2px solid #d4f53c;min-height:44px;box-shadow:none}
+.fab .fab-panel{top:100%;bottom:auto;left:8px;right:8px;width:auto;max-height:calc(100svh - 60px)}
+.fab ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fab img{aspect-ratio:4/3;object-fit:cover;object-position:top}
+body{padding-bottom:0}}
+video:focus,video:focus-visible{outline:4px solid #d4f53c;outline-offset:-4px}
+figure:has(video:focus-visible),figure:has(video:focus){outline:3px solid #101820;box-shadow:0 0 0 6px #d4f53c;outline-offset:2px}
 a:focus-visible,summary:focus-visible,button:focus-visible,video:focus-visible,[tabindex]:focus-visible{outline:3px solid #101820;box-shadow:0 0 0 6px #d4f53c;outline-offset:2px}
 .sws-top a{display:inline-flex;align-items:center;min-height:24px;min-width:24px}
-:root{--family-top:2rem}
+header.top{position:relative}:root{--family-top:.55rem}
 .licence{margin-top:.6rem}
 /* fab:end */
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<!-- fab:start -->
+<details class="fab">
+<summary>Choose a design</summary>
+<div class="fab-panel">
+<p>Five looks for this site. Open one, then mix and match: Dima chooses what the site keeps.</p>
+<ul><li><a href="/designs/1/plays/"><img src="/designs/1/thumb.webp" width="600" height="700" alt="" loading="lazy"><span class="fab-n">1. Night Session</span></a></li><li><a href="/designs/2/plays/"><img src="/designs/2/thumb.webp" width="600" height="700" alt="" loading="lazy"><span class="fab-n">2. Matchday</span></a></li><li><a href="/designs/3/plays/"><img src="/designs/3/thumb.webp" width="600" height="700" alt="" loading="lazy"><span class="fab-n">3. Club Poster</span></a></li><li><a href="/designs/4/plays/"><img src="/designs/4/thumb.webp" width="600" height="700" alt="" loading="lazy"><span class="fab-n">4. Cover Story</span></a></li><li><a href="/designs/5/plays/"><img src="/designs/5/thumb.webp" width="600" height="700" alt="" loading="lazy"><span class="fab-n">5. Court in Motion</span></a></li></ul>
+<p class="fab-all"><a href="/designs/">All five, side by side</a><a href="/plays/">The live site</a></p>
+<script src="/assets/menus.js" defer></script>
+</div>
+</details>
+<!-- fab:end -->
 <header class="top subtop">
 <details class="family-credit">
   <summary>Sovereign Website</summary>
@@ -189,16 +209,5 @@ Photos and video of Dima: from his Instagram, <a href="https://www.instagram.com
 <!-- licence:start --><p class="licence">Our words, designs and code on this site are shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The photos and video of Dima are his own and are not covered by that licence: ask him before you reuse them.</p><!-- licence:end -->
 </footer>
 <script src="https://padel.sport.sovereignweb.site/studio/embed.js" defer></script>
-<!-- fab:start -->
-<details class="fab">
-<summary>Choose a design</summary>
-<div class="fab-panel">
-<p>Five looks for this site. Open one, then mix and match: Dima chooses what the site keeps.</p>
-<ul><li><a href="/designs/1/plays/"><img src="/designs/1/thumb.webp" width="600" height="700" alt="" loading="lazy"><span class="fab-n">1. Night Session</span></a></li><li><a href="/designs/2/plays/"><img src="/designs/2/thumb.webp" width="600" height="700" alt="" loading="lazy"><span class="fab-n">2. Matchday</span></a></li><li><a href="/designs/3/plays/"><img src="/designs/3/thumb.webp" width="600" height="700" alt="" loading="lazy"><span class="fab-n">3. Club Poster</span></a></li><li><a href="/designs/4/plays/"><img src="/designs/4/thumb.webp" width="600" height="700" alt="" loading="lazy"><span class="fab-n">4. Cover Story</span></a></li><li><a href="/designs/5/plays/"><img src="/designs/5/thumb.webp" width="600" height="700" alt="" loading="lazy"><span class="fab-n">5. Court in Motion</span></a></li></ul>
-<p class="fab-all"><a href="/designs/">Compare all five</a><a href="/plays/">The live site</a></p>
-<script src="/assets/menus.js" defer></script>
-</div>
-</details>
-<!-- fab:end -->
 </body>
 </html>

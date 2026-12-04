@@ -210,7 +210,7 @@ body{font-family:"Barlow Condensed",system-ui,sans-serif;font-size:20px}
 .bug nav{margin-left:auto;padding:0 1rem}.bug nav a{color:#fff}
 .screen{background:linear-gradient(180deg,var(--blue),#062b68);color:#fff;padding:2.5rem 0 0}
 .screen .wrap{display:grid;gap:2rem}
-@media (max-width:59.99rem){.screen .tv{order:-1}.screen .wrap{gap:1.2rem}}
+@media (max-width:59.99rem){.screen{padding-top:0}.screen .wrap{gap:1.2rem;padding:0}.screen .txt{padding:0 1.25rem 2rem}.screen .tv{order:-1;border-width:0 0 6px}.screen .tv img{aspect-ratio:4/5}}
 @media (min-width:60rem){.screen .wrap{grid-template-columns:.9fr 1.1fr;align-items:end}.screen .txt{padding-bottom:2.5rem}}
 .screen h1{font-weight:800;text-transform:uppercase;font-size:clamp(6rem,22vw,13rem);line-height:.82;margin:0}
 .screen .lead{font-size:1.5rem;color:#dbe6f7;margin:1rem 0 1.5rem}
@@ -344,7 +344,7 @@ body{font-family:"Archivo",system-ui,sans-serif}
 .pbar .name{font-weight:800;color:var(--fg);text-decoration:none;font-stretch:125%;text-transform:uppercase;letter-spacing:.2em;font-size:.8rem}
 .pbar .navlinks a{color:var(--fg)}
 .pgrid{display:grid;gap:2.5rem}
-@media (max-width:59.99rem){.pgrid .frame{order:-1;margin-bottom:.8rem}.pgrid{gap:1.6rem}}
+@media (max-width:59.99rem){.poster{display:flex;flex-direction:column}.poster .pgrid{order:1;padding-top:1rem}.poster .pbar{order:2;margin:1.5rem 0 0}.pgrid .frame{order:-1;margin:0 .4rem .8rem;padding:.6rem;transform:rotate(.8deg)}.pgrid{gap:1.6rem}}
 @media (min-width:60rem){.pgrid{grid-template-columns:1.1fr .9fr;align-items:center}}
 .poster h1{font-weight:900;font-stretch:62%;text-transform:uppercase;font-size:clamp(8rem,36vw,21rem);line-height:.8;margin:0;color:var(--red);letter-spacing:-.01em}
 .kick{font-weight:700;font-stretch:125%;text-transform:uppercase;letter-spacing:.35em;font-size:.85rem;border-top:3px solid currentColor;border-bottom:3px solid currentColor;padding:.4rem 0;display:inline-block;margin:0}
@@ -432,7 +432,7 @@ h2{font-weight:400;font-style:italic;font-size:clamp(2.4rem,6vw,3.6rem);line-hei
 .spread figcaption{font-family:"IBM Plex Mono",monospace;font-size:14px;letter-spacing:.06em;color:var(--muted);padding-top:.3rem}
 .s-a{grid-column:span 4;grid-row:span 2}.spread figure.s-a img{flex:none}.s-b,.s-c,.s-d,.s-e,.s-f{grid-column:span 2}
 .s-a img{aspect-ratio:4/3;object-position:50% 30%}.s-b img,.s-c img,.s-d img,.s-e img,.s-f img{aspect-ratio:1}
-@media (max-width:47rem){.spread{grid-template-columns:1fr 1fr}.spread figure{grid-column:span 1;grid-row:auto}.spread .s-a{grid-column:span 2}.s-a img{aspect-ratio:4/5}}
+@media (max-width:47rem){.spread{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:1rem;padding-bottom:.8rem}.spread figure{flex:0 0 82vw;scroll-snap-align:start}.spread img,.spread .s-a img{aspect-ratio:4/5;flex:none}}
 .side{max-width:74rem;margin:0 auto;padding:2rem 1.25rem;display:grid;gap:2rem}
 @media (min-width:56rem){.side{grid-template-columns:1fr 2fr}}
 .side figure{margin:0}.side figcaption{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--muted);padding-top:.3rem}
@@ -466,13 +466,13 @@ footer.site{color:var(--muted)}
 <blockquote>UK iPadel Mixed National Champion<span>2025</span></blockquote>
 <p>He is accredited to coach both padel and tennis. His Instagram, <a href="{IG}">@dimapadellondon</a>, follows his tournaments and training. Below, a few frames from it.</p>
 </article>
-<section class="spread" aria-label="Photo spread">{spread}</section>
+<section class="spread" tabindex="0" aria-label="Photo spread">{spread}</section>
 <div class="side">
 <figure>{VIDEO}<figcaption>{VIDEO_CAP}</figcaption></figure>
 <section aria-labelledby="lab"><h2 id="lab">The diagram</h2><p>{PLAYTXT}</p><div class="lab-frame">{play("print")}</div>{MORE}</section>
 </div>
 <div class="article-wide">{vibora("")}{TIMELINE}</div>
-<section class="spread" aria-label="More photographs">{spread2}</section>
+<section class="spread" tabindex="0" aria-label="More photographs">{spread2}</section>
 <div class="article-wide">{who()}</div>
 <div class="sign"><h2>Ready to play?</h2><p>Send Dima a message to book a session.</p><a class="cta" href="{IG}">@dimapadellondon <span aria-hidden="true">&rarr;</span></a></div>
 </main>"""
@@ -490,7 +490,7 @@ body{font-family:"Space Grotesk",system-ui,sans-serif}
 .mbar .name{font-family:"IBM Plex Mono",monospace;color:var(--fg);text-decoration:none;font-size:15px}
 .mbar .navlinks a{color:var(--fg)}
 .mgrid{position:relative;z-index:2;display:grid;gap:2rem;align-items:center;padding-top:3rem;padding-bottom:4rem}
-@media (max-width:59.99rem){.mgrid .orb{order:-1;width:min(60%,15rem)}.motion h1{font-size:clamp(5rem,22vw,15rem)}.mgrid{padding-top:1.5rem;gap:1.2rem}}
+@media (max-width:59.99rem){.mgrid .orb{order:-1;width:100%;border-radius:24px}.mgrid .orb img{border-radius:24px;object-position:50% 20%}.mgrid .orb::before{display:none}.motion h1{font-size:clamp(5rem,22vw,15rem)}.mgrid{padding-top:1.5rem;gap:1.2rem}}
 @media (min-width:60rem){.mgrid{grid-template-columns:1.2fr .8fr}}
 .tag{font-family:"IBM Plex Mono",monospace;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin:0}
 .motion h1{font-weight:700;font-size:clamp(6rem,24vw,15rem);line-height:.8;letter-spacing:-.05em;margin:.4rem 0;color:#fff;text-shadow:0 4px 30px rgba(5,9,18,.8)}
