@@ -144,7 +144,7 @@ def head(path, t, d):
 def top(n, name):
     return f"""<header class="top">
 {FC_HTML}
-<p class="dnote">Design {n} of 5: <strong>{name}</strong>. <a href="/designs/">Compare all five</a> or see <a href="/">the live site</a>.</p>"""
+<p class="dnote">Design {n} of 5: <strong>{name}</strong> <a href="/designs/">Compare</a></p>"""
 
 
 def footer():
@@ -182,6 +182,7 @@ body{font-family:"Barlow Condensed",system-ui,sans-serif;font-size:20px}
 .bug nav{margin-left:auto;padding:0 1rem}.bug nav a{color:#fff}
 .screen{background:linear-gradient(180deg,var(--blue),#062b68);color:#fff;padding:2.5rem 0 0}
 .screen .wrap{display:grid;gap:2rem}
+@media (max-width:59.99rem){.screen .tv{order:-1}.screen .wrap{gap:1.2rem}}
 @media (min-width:60rem){.screen .wrap{grid-template-columns:.9fr 1.1fr;align-items:end}.screen .txt{padding-bottom:2.5rem}}
 .screen h1{font-weight:800;text-transform:uppercase;font-size:clamp(6rem,22vw,13rem);line-height:.82;margin:0}
 .screen .lead{font-size:1.5rem;color:#dbe6f7;margin:1rem 0 1.5rem}
@@ -260,7 +261,9 @@ h2{font-family:"Big Shoulders Display",system-ui,sans-serif;font-weight:900;text
 section.blk{padding:2.5rem 0}.blk p{color:var(--muted)}
 .wall{columns:2 11rem;column-gap:1rem;margin:0;padding:0;list-style:none}
 @media (min-width:60rem){.wall{columns:4}}
-.wall li{break-inside:avoid;margin:0 0 1rem}.wall figure{margin:0}
+.wall li{break-inside:avoid;margin:0 0 1rem}
+@media (max-width:47rem){.wall{display:flex;columns:auto;overflow-x:auto;scroll-snap-type:x mandatory;gap:1rem;padding-bottom:.8rem}.wall>li{flex:0 0 74vw;scroll-snap-align:start;margin:0}}
+.wall figure{margin:0}
 .wall img,.wall video{width:100%;height:auto;border-radius:18px;box-shadow:0 0 0 1px #20261f}
 .wall figcaption{font-size:.85rem;color:var(--muted);padding:.3rem .2rem 0}
 .lab-frame{background:radial-gradient(70% 60% at 50% 0%,#1d261c,#0b0f0c 80%);border-radius:24px;border:1px solid #2a3028}
@@ -282,7 +285,7 @@ footer.site{color:var(--muted);border-top:1px solid #20261f}
 <li><b>2025</b> UK iPadel Mixed National Champion</li>
 <li>Accredited in <b>padel</b> and <b>tennis</b></li>
 </ul>
-<section class="blk" aria-labelledby="wl"><h2 id="wl">Under the lights</h2><ul class="wall">{"".join(wall)}</ul></section>
+<section class="blk" aria-labelledby="wl"><h2 id="wl">Under the lights</h2><ul class="wall" tabindex="0" aria-label="Photos and video">{"".join(wall)}</ul></section>
 <section class="blk" aria-labelledby="lab"><h2 id="lab">Watch the game</h2><p>{PLAYTXT}</p><div class="lab-frame">{play("chalk")}</div>{MORE}</section>
 {vibora("night")}
 <section class="blk" aria-labelledby="co"><h2 id="co">Train with Dima</h2><p>{COACH}</p>{BAND}</section>
@@ -301,6 +304,7 @@ body{font-family:"Archivo",system-ui,sans-serif}
 .pbar .name{font-weight:800;color:var(--fg);text-decoration:none;font-stretch:125%;text-transform:uppercase;letter-spacing:.2em;font-size:.8rem}
 .pbar .navlinks a{color:var(--fg)}
 .pgrid{display:grid;gap:2.5rem}
+@media (max-width:59.99rem){.pgrid .frame{order:-1;margin-bottom:.8rem}.pgrid{gap:1.6rem}}
 @media (min-width:60rem){.pgrid{grid-template-columns:1.1fr .9fr;align-items:center}}
 .poster h1{font-weight:900;font-stretch:62%;text-transform:uppercase;font-size:clamp(8rem,36vw,21rem);line-height:.8;margin:0;color:var(--red);letter-spacing:-.01em}
 .kick{font-weight:700;font-stretch:125%;text-transform:uppercase;letter-spacing:.35em;font-size:.85rem;border-top:3px solid currentColor;border-bottom:3px solid currentColor;padding:.4rem 0;display:inline-block;margin:0}
@@ -321,6 +325,8 @@ section.blk{padding:2rem 0}.blk p{color:var(--muted)}
 .prints figure{margin:0;background:var(--paper);padding:.7rem .7rem 0;box-shadow:0 2px 0 var(--fg)}
 .prints li:nth-child(odd) figure{transform:rotate(-1.2deg)}.prints li:nth-child(even) figure{transform:rotate(1deg)}
 .prints img,.prints video{width:100%;aspect-ratio:1;object-fit:cover}
+@media (max-width:47rem){.prints{display:flex;columns:auto;overflow-x:auto;scroll-snap-type:x mandatory;gap:1rem;padding-bottom:.8rem}.prints>li{flex:0 0 74vw;scroll-snap-align:start;margin:0}}
+
 .prints figcaption{display:flex;gap:.6rem;align-items:baseline;padding:.6rem 0;font-stretch:110%;font-size:.85rem;color:var(--fg)}
 .prints figcaption b{font-weight:900;font-stretch:62%;font-size:1.6rem;color:var(--red)}
 @media (prefers-color-scheme:dark){.prints figcaption b{color:#ff8a7a}}
@@ -345,7 +351,7 @@ footer.site{color:var(--muted);border-top:3px solid var(--fg)}
 <li><b>2025</b><span>UK iPadel Mixed National Champion</span></li>
 <li><b>2 sports</b><span>Accredited padel and tennis coach</span></li>
 </ul>
-<section class="blk" aria-labelledby="pr"><h2 id="pr">The prints</h2><ul class="prints">{"".join(items)}</ul></section>
+<section class="blk" aria-labelledby="pr"><h2 id="pr">The prints</h2><ul class="prints" tabindex="0" aria-label="Photos and video">{"".join(items)}</ul></section>
 <section class="blk" aria-labelledby="lab"><h2 id="lab">Watch the game</h2><p>{PLAYTXT}</p><div class="lab-frame">{play("print")}</div>{MORE}</section>
 {vibora("print")}
 <section class="blk" aria-labelledby="co"><h2 id="co">Learn with a national champion</h2><p>{COACH}</p>{BAND}</section>
@@ -441,6 +447,7 @@ body{font-family:"Space Grotesk",system-ui,sans-serif}
 .mbar .name{font-family:"IBM Plex Mono",monospace;color:var(--fg);text-decoration:none;font-size:15px}
 .mbar .navlinks a{color:var(--fg)}
 .mgrid{position:relative;z-index:2;display:grid;gap:2rem;align-items:center;padding-top:3rem;padding-bottom:4rem}
+@media (max-width:59.99rem){.mgrid .orb{order:-1;width:min(62%,16rem)}.mgrid{padding-top:1.5rem;gap:1.2rem}}
 @media (min-width:60rem){.mgrid{grid-template-columns:1.2fr .8fr}}
 .tag{font-family:"IBM Plex Mono",monospace;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin:0}
 .motion h1{font-weight:700;font-size:clamp(6rem,24vw,15rem);line-height:.8;letter-spacing:-.05em;margin:.4rem 0;color:#fff;text-shadow:0 4px 30px rgba(5,9,18,.8)}
@@ -466,6 +473,7 @@ section.blk{padding:2.5rem 0}.blk p{color:var(--muted)}
 .cards li:nth-child(even) figure{transform:rotateX(5deg) rotateY(6deg)}
 .cards li figure:hover,.cards li figure:focus-within{transform:none;box-shadow:0 20px 50px rgba(140,216,255,.18)}
 .cards img,.cards video{width:100%;aspect-ratio:4/5;object-fit:cover}
+@media (max-width:47rem){.cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.8rem}.cards>li{flex:0 0 74vw;scroll-snap-align:start}}
 .cards figcaption{font-family:"IBM Plex Mono",monospace;font-size:13px;padding:.5rem .7rem;color:var(--muted)}
 .lab-frame{border:1px solid #1d2b44;border-radius:16px;background:#070c16}
 .tl{--tl:var(--ball)}.tline{color:var(--cyan)}.tline b{color:var(--ball)}.tline span{color:var(--muted)}
@@ -494,7 +502,7 @@ footer.site{color:var(--muted);border-top:1px solid #1d2b44}
 {vibora("night")}
 {HEAT}
 {TIMELINE}
-<section class="blk" aria-labelledby="ar"><h2 id="ar"><small>Archive</small>Frames</h2><ul class="cards">{"".join(cards)}</ul></section>
+<section class="blk" aria-labelledby="ar"><h2 id="ar"><small>Archive</small>Frames</h2><ul class="cards" tabindex="0" aria-label="Photos and video">{"".join(cards)}</ul></section>
 <section class="blk" aria-labelledby="co"><h2 id="co"><small>Sessions</small>Train with Dima</h2><p>{COACH}</p>{BAND}</section>
 </main>"""
     return page(5, "Court in Motion", "A WebGL padel court with balls flying in arcs behind the name, data readouts and tilting photo cards.", css, body,

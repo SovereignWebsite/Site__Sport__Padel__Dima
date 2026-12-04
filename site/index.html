@@ -69,6 +69,7 @@ a{color:var(--accent)}
 @media (prefers-reduced-motion:reduce){.ball{animation:none}html{scroll-behavior:auto}}
 .hero-in{display:grid;gap:2rem;align-items:center}
 .portrait{width:min(100%,24rem);height:auto;justify-self:center;border-radius:50%;box-shadow:0 0 0 8px var(--ball),0 30px 60px rgba(0,0,0,.45)}
+@media (max-width:55.99rem){.portrait{order:-1;width:min(68%,17rem)}.hero-in{gap:1.2rem;padding-top:1.5rem}}
 @media (min-width:56rem){.hero-in{grid-template-columns:1.1fr .9fr}.portrait{width:100%;max-width:30rem}}
 .ball{z-index:2}
 .stats{position:relative;max-width:68rem;margin:-2.5rem auto 0;padding:0 1.25rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem}
