@@ -5,7 +5,7 @@
 ## Taken over
 - 4 December 2026, 05:45 UTC: cl-8.padel.dima@dinis (gen 1, account cl-8, session https://claude.ai/code/session_015gaHda4GWque7gxxxpoPY6) has taken over from dima.b@SovereignWebsite.dinis. Key commit 758618b, signing sha256:0fdb9f97b3d67a1d. Joiner: jml.json (verify.mjs: 18 of 19 pass; area fails only for want of a site/factory/index.json, which a coach site does not keep). Parent: cl-8.padel.conductor@dinis, gen 3 from 05:45 UTC (session_015gaHdeQofMTaZn9xBixQFT; its message, checked against its session title), gen 2 before. dima.b's text below is kept as handed over.
 
-## Share card, 14:57 UTC
+## Share card, 14:53 UTC (live 14:54:57 UTC, v0.1.29)
 - WhatsApp showed an empty pale thumbnail: og:image was still the seed's neutral card. Replaced site/assets/share/card-1200x630.jpg (same path, no tag changes) with Dima's own card: home hero photo dima-night-1, "Padel coach, London", "Dima", "Coaching since 2013", "UK iPadel Mixed National Champion 2025" (all already published). 55,626 bytes, sha256 92e01f27998597d3df1698560f2ef4a0690133875d3edd508ce1355b5fa3082d.
 - Approved by Dinis in cl-8.padel.conductor gen 5's session (~14:56 UTC), relayed by the conductor, after seeing the card: "yes put these live".
 
