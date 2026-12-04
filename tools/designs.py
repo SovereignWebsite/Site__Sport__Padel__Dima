@@ -224,9 +224,14 @@ def page(d):
 <div class="gal-grid">
 <figure class="gal-video"><video src="/assets/video/dima-viboras.mp4" poster="/assets/video/dima-viboras-poster.webp" width="540" height="766" controls muted loop playsinline preload="none"></video><figcaption>Viboras, on the right and the left, at Rocks Lane Chiswick.</figcaption></figure>
 <ul class="gal-photos">
+<li><img src="/assets/img/dima-medal-1.webp" width="500" height="1270" alt="Dima smiling with a medal at Rocks Lane Chiswick" loading="lazy"></li>
+<li><img src="/assets/img/dima-lta-2.webp" width="814" height="1140" alt="Dima turning for a backhand at an LTA tournament at Rocks Lane" loading="lazy"></li>
 <li><img src="/assets/img/dima-tournament-1.webp" width="1000" height="855" alt="Dima looking up for an overhead at the Stratford LTA Grade 1 tournament" loading="lazy"></li>
-<li><img src="/assets/img/dima-tournament-3.webp" width="900" height="880" alt="Dima preparing an overhead at the Stratford LTA Grade 1 tournament" loading="lazy"></li>
 <li><img src="/assets/img/dima-night-2.webp" width="1000" height="856" alt="Dima reaching for a volley, racket raised, in motion blur" loading="lazy"></li>
+<li><img src="/assets/img/dima-lta-3.webp" width="1000" height="1115" alt="Dima lunging low for a ball at an LTA tournament at Rocks Lane" loading="lazy"></li>
+<li><img src="/assets/img/dima-tournament-3.webp" width="900" height="880" alt="Dima preparing an overhead at the Stratford LTA Grade 1 tournament" loading="lazy"></li>
+<li><img src="/assets/img/dima-medal-2.webp" width="585" height="1310" alt="Dima smiling with an award in its case at Rocks Lane" loading="lazy"></li>
+<li><img src="/assets/img/dima-lta-1.webp" width="1000" height="1062" alt="Dima playing an overhead at an LTA tournament at Rocks Lane" loading="lazy"></li>
 <li><img src="/assets/img/dima-tournament-2.webp" width="900" height="944" alt="Dima ready to serve, ball in hand" loading="lazy"></li>
 <li><img src="/assets/img/dima-night-3.webp" width="1000" height="1079" alt="Dima stretching low for a ball, racket near the floor" loading="lazy"></li>
 <li><img src="/assets/img/dima-night-1.webp" width="1000" height="767" alt="Dima walking on a dark court, racket in hand" loading="lazy"></li>
