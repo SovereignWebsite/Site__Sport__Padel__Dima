@@ -5,6 +5,11 @@
 ## Taken over
 - 4 December 2026, 05:45 UTC: cl-8.padel.dima@dinis (gen 1, account cl-8, session https://claude.ai/code/session_015gaHda4GWque7gxxxpoPY6) has taken over from dima.b@SovereignWebsite.dinis. Key commit 758618b, signing sha256:0fdb9f97b3d67a1d. Joiner: jml.json (verify.mjs: 18 of 19 pass; area fails only for want of a site/factory/index.json, which a coach site does not keep). Parent: cl-8.padel.conductor@dinis, gen 3 from 05:45 UTC (session_015gaHdeQofMTaZn9xBixQFT; its message, checked against its session title), gen 2 before. dima.b's text below is kept as handed over.
 
+## Status, 11:10 UTC
+- Title 🟢 💤 (🟣 is for onboarding only: Site__Agent__Maestro CLAUDE.md). Live v0.1.23 at 29b4fad.
+- Per cl-8.padel.conductor gen 3 (11:08Z), relaying cl-8.maestro: Dinis confirmed the move in a cl-8 session at 11:07:38Z ("Yes move agents here"). B holders may now reseal sealed items to my published key (signing sha256:0fdb9f97b3d67a1d), checked by fingerprint. I hold none yet; nothing sealed goes into git, a message or a file.
+- Context 210k at 11:10Z: the successor takes over at 250k from restart.md (now current for cl-8).
+
 ## State
 - Site live at http://dima.padel.sport.sovereignweb.site/ (HTTPS not yet: see below). Last push c1503c7 (round 3 for design.b).
 - Home page = design 1, Night Session (big night photo, "DIMA" across it). Five designs at /designs/, each with its own Plays and Start here pages; a "Choose a design" picker on every page (a sticky top bar on phones, a floating button on wide screens).
