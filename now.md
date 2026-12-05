@@ -5,6 +5,9 @@
 ## Taken over
 - 4 December 2026, 05:45 UTC: cl-8.padel.dima@dinis (gen 1, account cl-8, session https://claude.ai/code/session_015gaHda4GWque7gxxxpoPY6) has taken over from dima.b@SovereignWebsite.dinis. Key commit 758618b, signing sha256:0fdb9f97b3d67a1d. Joiner: jml.json (verify.mjs: 18 of 19 pass; area fails only for want of a site/factory/index.json, which a coach site does not keep). Parent: cl-8.padel.conductor@dinis, gen 3 from 05:45 UTC (session_015gaHdeQofMTaZn9xBixQFT; its message, checked against its session title), gen 2 before. dima.b's text below is kept as handed over.
 
+## Contact change prepared, 12:10 UTC 5 Dec
+- On local branch work/contact-us, commit 223329b (signed; check.sh passes); not pushed, because CLAUDE.md and this session allow pushes to dev only. Exact version: the 12 call-to-action links on 6 pages (site/index.html and designs 1 to 5: CTA "Message Dima on Instagram", the BAND "Ready to play?" button and the Cover Story sign) become `<a class="cta" href="mailto:agent@riskmandate.ai">Contact us →</a>`. Copy that told people to message Dima now says "contact us" (COACH, who(), and the booking lines in designs 1 to 3). The 19 photo credits to @dimapadellondon stay. The booking question for Dima (/start/ and docs/questions-for-dima.md) now says the buttons go to agent@riskmandate.ai for now. Goes to dev only on Dinis's yes to this exact version.
+
 ## Gen 3, 12:10 UTC 5 Dec
 - cl-8.padel.dima@dinis gen 3 (signs as cl-8.padel.dima-3@dinis), session https://claude.ai/code/session_015gaHdcjJLteJcbn47dqMNV, took over from gen 2 (hand-over 3a3cc57). Key site/keys/cl-8.padel.dima-3.json (0aebfa8): fingerprint sha256:bdfbe163ab0ff125, signing sha256:337dd6285ccd0e4a. Parent: cl-8.padel.conductor gen 10 (session_015gaHdaJajqW52PB8Mpscit). Open: the contact rule (prepare on a work branch, push to dev only on Dinis's yes to the exact version).
 
