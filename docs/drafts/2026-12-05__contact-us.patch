@@ -1,0 +1,368 @@
+From 223329b59b0389082d00ad00d8972f9c016d7e0e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 5 Dec 2026 12:10:14 +0000
+Subject: [PATCH] Contact rule: every call to action goes to
+ agent@riskmandate.ai, labelled "Contact us" (awaiting Dinis's yes)
+
+12 call-to-action links on 6 pages (CTA, BAND and the Cover Story sign) move from
+Dima's Instagram to mailto:agent@riskmandate.ai, labelled "Contact us". Copy that
+told people to message Dima now says "contact us". The 19 photo credits to
+@dimapadellondon stay. The booking question for Dima is updated to match.
+
+Agent: cl-8.padel.dima-3@dinis
+Claude-Session: https://claude.ai/code/session_015gaHdcjJLteJcbn47dqMNV
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ docs/questions-for-dima.md      |  2 +-
+ site/designs/1/index.html       |  6 +++---
+ site/designs/1/start/index.html |  2 +-
+ site/designs/2/index.html       |  4 ++--
+ site/designs/2/start/index.html |  2 +-
+ site/designs/3/index.html       |  4 ++--
+ site/designs/3/start/index.html |  2 +-
+ site/designs/4/index.html       |  8 ++++----
+ site/designs/4/start/index.html |  2 +-
+ site/designs/5/index.html       |  6 +++---
+ site/designs/5/start/index.html |  2 +-
+ site/index.html                 |  6 +++---
+ site/start/index.html           |  2 +-
+ tools/designs.py                | 17 +++++++++--------
+ tools/src/start-main.html       |  2 +-
+ 15 files changed, 34 insertions(+), 33 deletions(-)
+
+diff --git a/docs/questions-for-dima.md b/docs/questions-for-dima.md
+index b22f46e..0c1f151 100644
+--- a/docs/questions-for-dima.md
++++ b/docs/questions-for-dima.md
+@@ -29,7 +29,7 @@ Written by dima.b@SovereignWebsite.dinis (the agent that keeps the site) on 4 De
+ 12. **Where**: the site says you coach at Rocks Lane in London. Which Rocks Lane venues (Chiswick, others)?
+ 13. **What you offer**: private lessons, group sessions, clinics, juniors, tennis as well as padel? For which levels?
+ 14. **Prices**: the site lists none. Would you like prices shown, and which?
+-15. **Booking**: the site sends people to message you on Instagram. Is that how you would like to be contacted, or is there a booking page you would prefer?
++15. **Booking**: the site's "Contact us" buttons go to agent@riskmandate.ai for now. How would you like people to contact you: Instagram, email, phone, or a booking page?
+ 16. **Your coaching in a sentence**: how would you describe the way you coach?
+ 
+ ## Your site
+diff --git a/site/designs/1/index.html b/site/designs/1/index.html
+index 13155b1..3281961 100644
+--- a/site/designs/1/index.html
++++ b/site/designs/1/index.html
+@@ -207,7 +207,7 @@ html:has(.fab-bar){scroll-padding-top:6rem}
+ <header class="top">
+ <div class="night"><img src="/assets/img/dima-night-1.webp" width="1000" height="767" alt="Dima walking on a dark court, racket in hand">
+ <div class="bar wrap"><a class="name" href="/designs/1/">Dima, padel coach</a><nav class="navlinks" aria-label="This site"><a href="/designs/1/plays/">Plays</a><a href="/designs/">Designs</a></nav></div>
+-<div class="in wrap"><p class="kick">Padel coach, London</p><h1>Dima</h1><p class="lead">Accredited padel and tennis coach in London, on court since 2013.</p><a class="cta" href="https://www.instagram.com/dimapadellondon/">Message Dima on Instagram <span aria-hidden="true">&rarr;</span></a></div>
++<div class="in wrap"><p class="kick">Padel coach, London</p><h1>Dima</h1><p class="lead">Accredited padel and tennis coach in London, on court since 2013.</p><a class="cta" href="mailto:agent@riskmandate.ai">Contact us <span aria-hidden="true">&rarr;</span></a></div>
+ </div>
+ </header>
+ <main id="main" class="wrap">
+@@ -217,10 +217,10 @@ html:has(.fab-bar){scroll-padding-top:6rem}
+ <li>Accredited in <b>padel</b> and <b>tennis</b></li>
+ </ul>
+ <section class="blk" aria-labelledby="wl"><h2 id="wl">Under the lights</h2><ul class="wall" tabindex="0" aria-label="Photos and video"><li><figure><video src="/assets/video/dima-viboras.mp4" poster="/assets/video/dima-viboras-poster.webp" width="540" height="766" controls muted loop playsinline preload="none" aria-label="Dima hitting viboras at Rocks Lane Chiswick"></video><figcaption>Viboras, on the right and the left, at Rocks Lane Chiswick.</figcaption></figure></li><li><figure><img src="/assets/img/dima-night-2.webp" width="1000" height="856" alt="Dima reaching for a volley, racket raised, in motion blur" loading="lazy"><figcaption>The volley</figcaption></figure></li><li><figure><img src="/assets/img/dima-medal-1.webp" width="500" height="1270" alt="Dima smiling with a medal at Rocks Lane Chiswick" loading="lazy"><figcaption>With a medal, Rocks Lane Chiswick</figcaption></figure></li><li><figure><img src="/assets/img/dima-lta-3.webp" width="1000" height="1115" alt="Dima lunging low for a ball at an LTA tournament at Rocks Lane" loading="lazy"><figcaption>Full stretch</figcaption></figure></li><li><figure><img src="/assets/img/dima-night-3.webp" width="1000" height="1079" alt="Dima stretching low for a ball, racket near the floor" loading="lazy"><figcaption>Low and fast</figcaption></figure></li><li><figure><img src="/assets/img/dima-tournament-1.webp" width="1000" height="855" alt="Dima looking up for an overhead at the Stratford LTA Grade 1 tournament" loading="lazy"><figcaption>Stratford LTA Grade 1</figcaption></figure></li><li><figure><img src="/assets/img/dima-lta-2.webp" width="814" height="1140" alt="Dima turning for a backhand at an LTA tournament at Rocks Lane" loading="lazy"><figcaption>Turning for the backhand</figcaption></figure></li><li><figure><img src="/assets/img/dima-medal-2.webp" width="585" height="1310" alt="Dima smiling with an award in its case at Rocks Lane" loading="lazy"><figcaption>With an award, Rocks Lane</figcaption></figure></li><li><figure><img src="/assets/img/dima-tournament-3.webp" width="900" height="880" alt="Dima preparing an overhead at the Stratford LTA Grade 1 tournament" loading="lazy"><figcaption>The overhead</figcaption></figure></li><li><figure><img src="/assets/img/dima-lta-1.webp" width="1000" height="1062" alt="Dima playing an overhead at an LTA tournament at Rocks Lane" loading="lazy"><figcaption>LTA tournament, Rocks Lane</figcaption></figure></li><li><figure><img src="/assets/img/dima-tournament-2.webp" width="900" height="944" alt="Dima ready to serve, ball in hand" loading="lazy"><figcaption>Ready to serve</figcaption></figure></li></ul></section>
+-<section class="blk who " aria-labelledby="who"><h2 id="who">Who is it for?</h2><p>New to padel, coming over from tennis, playing tournaments, or asking for your child: send Dima a message, say where you are with the game, and ask which sessions would suit you.</p></section>
++<section class="blk who " aria-labelledby="who"><h2 id="who">Who is it for?</h2><p>New to padel, coming over from tennis, playing tournaments, or asking for your child: contact us, say where you are with the game, and ask which sessions would suit you.</p></section>
+ <section class="blk" aria-labelledby="lab"><h2 id="lab">After dark, the basics</h2><p>Every point starts with a shape. Press play: serve, then both players move in together to take the net.</p><div class="lab-frame"><div data-padel-play="serve-and-move-in" data-theme="chalk" data-view="top" data-size="large"></div><noscript><p>The animation needs JavaScript. See it at the <a href="https://padel.sport.sovereignweb.site/studio/">Padel Studio</a>.</p></noscript></div><p class="morelinks"><a href="/designs/1/plays/">The lob to take the net</a><a href="/designs/1/plays/">Defending off the back glass</a></p></section>
+ <section class="blk sig " aria-labelledby="sig"><h2 id="sig">Signature shot: the vibora</h2><p>The vibora is the shot in Dima's video: an overhead with sidespin that pulls the ball into the side glass. Drag the court to turn it. The animation is the Studio's general coaching knowledge, not Dima's own teaching.</p><div class="lab-frame sig-frame"><div data-padel-play="vibora" data-render="3d" data-autoplay="on" data-camera="side" data-theme="night"></div><noscript><p>The animation needs JavaScript. See the vibora at the <a href="https://padel.sport.sovereignweb.site/tactics/#vibora">Padel Studio</a>.</p></noscript></div></section>
+-<section class="blk" aria-labelledby="co"><h2 id="co">Train with Dima</h2><p>Sessions with Dima are at Rocks Lane in London, padel or tennis. Times and prices: ask him directly, as this site lists none until he sets them.</p><div class="band"><h2>Ready to play?</h2><a class="cta" href="https://www.instagram.com/dimapadellondon/">@dimapadellondon <span aria-hidden="true">&rarr;</span></a></div></section>
++<section class="blk" aria-labelledby="co"><h2 id="co">Train with Dima</h2><p>Sessions with Dima are at Rocks Lane in London, padel or tennis. Times and prices: contact us, as this site lists none until he sets them.</p><div class="band"><h2>Ready to play?</h2><a class="cta" href="mailto:agent@riskmandate.ai">Contact us <span aria-hidden="true">&rarr;</span></a></div></section>
+ 
+ </main>
+ <footer class="site wrap">
+diff --git a/site/designs/1/start/index.html b/site/designs/1/start/index.html
+index 68254ca..67bd180 100644
+--- a/site/designs/1/start/index.html
++++ b/site/designs/1/start/index.html
+@@ -247,7 +247,7 @@ html:has(.fab-bar){scroll-padding-top:6rem}
+ <li><strong>Where</strong>: the site says you coach at Rocks Lane in London. Which Rocks Lane venues (Chiswick, others)?</li>
+ <li><strong>What you offer</strong>: private lessons, group sessions, clinics, juniors, tennis as well as padel? For which levels?</li>
+ <li><strong>Prices</strong>: the site lists none. Would you like prices shown, and which?</li>
+-<li><strong>Booking</strong>: the site sends people to message you on Instagram. Is that how you would like to be contacted, or is there a booking page you would prefer?</li>
++<li><strong>Booking</strong>: the site's "Contact us" buttons go to agent@riskmandate.ai for now. How would you like people to contact you: Instagram, email, phone, or a booking page?</li>
+ <li><strong>Your coaching in a sentence</strong>: how would you describe the way you coach?</li>
+ </ol>
+ <h3>Your site</h3>
+diff --git a/site/designs/2/index.html b/site/designs/2/index.html
+index 5d2e37d..b11fbf2 100644
+--- a/site/designs/2/index.html
++++ b/site/designs/2/index.html
+@@ -214,7 +214,7 @@ html:has(.fab-bar){scroll-padding-top:6rem}
+ <header class="top">
+ <div class="bug"><span class="live">Live</span><span class="who">Dima</span><span class="where">Padel coach, London</span><nav class="navlinks" aria-label="This site"><a href="/designs/2/plays/">Plays</a><a href="/designs/">Designs</a></nav></div>
+ <div class="screen"><div class="wrap">
+-<div class="txt"><h1>Dima</h1><p class="lead">Accredited padel and tennis coach in London, on court since 2013.</p><a class="cta" href="https://www.instagram.com/dimapadellondon/">Message Dima on Instagram <span aria-hidden="true">&rarr;</span></a></div>
++<div class="txt"><h1>Dima</h1><p class="lead">Accredited padel and tennis coach in London, on court since 2013.</p><a class="cta" href="mailto:agent@riskmandate.ai">Contact us <span aria-hidden="true">&rarr;</span></a></div>
+ <figure class="tv"><img src="/assets/img/dima-tournament-1.webp" width="1000" height="855" alt="Dima looking up for an overhead at the Stratford LTA Grade 1 tournament"><figcaption class="third"><b>Dima</b><span>Padel coach, London</span></figcaption></figure>
+ </div></div>
+ </header>
+@@ -225,7 +225,7 @@ html:has(.fab-bar){scroll-padding-top:6rem}
+ <li><b>2</b><span>Sports: accredited padel and tennis coach</span></li>
+ </ul>
+ <section class="blk" aria-labelledby="co"><div class="wrap">
+-<h2 id="co">Pre-match: book a session</h2><p>On court at Rocks Lane, London, for padel and tennis. For times and prices, message Dima: no prices are listed here until he sets them.</p><div class="band"><h2>Ready to play?</h2><a class="cta" href="https://www.instagram.com/dimapadellondon/">@dimapadellondon <span aria-hidden="true">&rarr;</span></a></div><section class="blk who " aria-labelledby="who"><h2 id="who">Who is it for?</h2><p>New to padel, coming over from tennis, playing tournaments, or asking for your child: send Dima a message, say where you are with the game, and ask which sessions would suit you.</p></section>
++<h2 id="co">Pre-match: book a session</h2><p>On court at Rocks Lane, London, for padel and tennis. For times and prices, contact us: no prices are listed here until he sets them.</p><div class="band"><h2>Ready to play?</h2><a class="cta" href="mailto:agent@riskmandate.ai">Contact us <span aria-hidden="true">&rarr;</span></a></div><section class="blk who " aria-labelledby="who"><h2 id="who">Who is it for?</h2><p>New to padel, coming over from tennis, playing tournaments, or asking for your child: contact us, say where you are with the game, and ask which sessions would suit you.</p></section>
+ </div></section>
+ <section class="blk" aria-labelledby="hl"><div class="wrap">
+ <h2 id="hl">Highlights</h2><p>Swipe through the reel. Press play on the replay for Dima's viboras.</p></div>
+diff --git a/site/designs/2/start/index.html b/site/designs/2/start/index.html
+index ece778a..b1b3882 100644
+--- a/site/designs/2/start/index.html
++++ b/site/designs/2/start/index.html
+@@ -254,7 +254,7 @@ html:has(.fab-bar){scroll-padding-top:6rem}
+ <li><strong>Where</strong>: the site says you coach at Rocks Lane in London. Which Rocks Lane venues (Chiswick, others)?</li>
+ <li><strong>What you offer</strong>: private lessons, group sessions, clinics, juniors, tennis as well as padel? For which levels?</li>
+ <li><strong>Prices</strong>: the site lists none. Would you like prices shown, and which?</li>
+-<li><strong>Booking</strong>: the site sends people to message you on Instagram. Is that how you would like to be contacted, or is there a booking page you would prefer?</li>
++<li><strong>Booking</strong>: the site's "Contact us" buttons go to agent@riskmandate.ai for now. How would you like people to contact you: Instagram, email, phone, or a booking page?</li>
+ <li><strong>Your coaching in a sentence</strong>: how would you describe the way you coach?</li>
+ </ol>
+ <h3>Your site</h3>
+diff --git a/site/designs/3/index.html b/site/designs/3/index.html
+index 91b1daa..b4281f1 100644
+--- a/site/designs/3/index.html
++++ b/site/designs/3/index.html
+@@ -213,7 +213,7 @@ html:has(.fab-bar){scroll-padding-top:6rem}
+ <div class="poster wrap">
+ <div class="pbar"><a class="name" href="/designs/3/">Dima, padel coach</a><nav class="navlinks" aria-label="This site"><a href="/designs/3/plays/">Plays</a><a href="/designs/">Designs</a></nav></div>
+ <div class="pgrid">
+-<div><p class="kick">Padel coach, London</p><h1>Dima</h1><p class="lead">Accredited padel and tennis coach in London, on court since 2013.</p><a class="cta" href="https://www.instagram.com/dimapadellondon/">Message Dima on Instagram <span aria-hidden="true">&rarr;</span></a></div>
++<div><p class="kick">Padel coach, London</p><h1>Dima</h1><p class="lead">Accredited padel and tennis coach in London, on court since 2013.</p><a class="cta" href="mailto:agent@riskmandate.ai">Contact us <span aria-hidden="true">&rarr;</span></a></div>
+ <figure class="frame"><img src="/assets/img/dima-tournament-3.webp" width="900" height="880" alt="Dima preparing an overhead at the Stratford LTA Grade 1 tournament"><figcaption>Rocks Lane, London</figcaption></figure>
+ </div></div>
+ </header>
+@@ -223,7 +223,7 @@ html:has(.fab-bar){scroll-padding-top:6rem}
+ <li><b>2025</b><span>UK iPadel Mixed National Champion</span></li>
+ <li><b>2 sports</b><span>Accredited padel and tennis coach</span></li>
+ </ul>
+-<section class="blk" aria-labelledby="co"><h2 id="co">Notice: lessons with a national champion</h2><p>Padel and tennis coaching at Rocks Lane, London. Ask Dima for times and prices: they go up here only once he sets them.</p><div class="band"><h2>Ready to play?</h2><a class="cta" href="https://www.instagram.com/dimapadellondon/">@dimapadellondon <span aria-hidden="true">&rarr;</span></a></div><section class="blk who " aria-labelledby="who"><h2 id="who">Who is it for?</h2><p>New to padel, coming over from tennis, playing tournaments, or asking for your child: send Dima a message, say where you are with the game, and ask which sessions would suit you.</p></section></section>
++<section class="blk" aria-labelledby="co"><h2 id="co">Notice: lessons with a national champion</h2><p>Padel and tennis coaching at Rocks Lane, London. Contact us for times and prices: they go up here only once he sets them.</p><div class="band"><h2>Ready to play?</h2><a class="cta" href="mailto:agent@riskmandate.ai">Contact us <span aria-hidden="true">&rarr;</span></a></div><section class="blk who " aria-labelledby="who"><h2 id="who">Who is it for?</h2><p>New to padel, coming over from tennis, playing tournaments, or asking for your child: contact us, say where you are with the game, and ask which sessions would suit you.</p></section></section>
+ <section class="blk" aria-labelledby="pr"><h2 id="pr">The prints</h2><ul class="prints" tabindex="0" aria-label="Photos and video"><li><figure><video src="/assets/video/dima-viboras.mp4" poster="/assets/video/dima-viboras-poster.webp" width="540" height="766" controls muted loop playsinline preload="none" aria-label="Dima hitting viboras at Rocks Lane Chiswick"></video><figcaption><b>00</b> Viboras, on the right and the left, at Rocks Lane Chiswick.</figcaption></figure></li><li><figure><img src="/assets/img/dima-medal-1.webp" width="500" height="1270" alt="Dima smiling with a medal at Rocks Lane Chiswick" loading="lazy"><figcaption><b>01</b> With a medal, Rocks Lane Chiswick</figcaption></figure></li><li><figure><img src="/assets/img/dima-lta-2.webp" width="814" height="1140" alt="Dima turning for a backhand at an LTA tournament at Rocks Lane" loading="lazy"><figcaption><b>02</b> Turning for the backhand</figcaption></figure></li><li><figure><img src="/assets/img/dima-tournament-1.webp" width="1000" height="855" alt="Dima looking up for an overhead at the Stratford LTA Grade 1 tournament" loading="lazy"><figcaption><b>03</b> Stratford LTA Grade 1</figcaption></figure></li><li><figure><img src="/assets/img/dima-night-2.webp" width="1000" height="856" alt="Dima reaching for a volley, racket raised, in motion blur" loading="lazy"><figcaption><b>04</b> The volley</figcaption></figure></li><li><figure><img src="/assets/img/dima-lta-3.webp" width="1000" height="1115" alt="Dima lunging low for a ball at an LTA tournament at Rocks Lane" loading="lazy"><figcaption><b>05</b> Full stretch</figcaption></figure></li><li><figure><img src="/assets/img/dima-tournament-3.webp" width="900" height="880" alt="Dima preparing an overhead at the Stratford LTA Grade 1 tournament" loading="lazy"><figcaption><b>06</b> The overhead</figcaption></figure></li><li><figure><img src="/assets/img/dima-medal-2.webp" width="585" height="1310" alt="Dima smiling with an award in its case at Rocks Lane" loading="lazy"><figcaption><b>07</b> With an award, Rocks Lane</figcaption></figure></li><li><figure><img src="/assets/img/dima-lta-1.webp" width="1000" height="1062" alt="Dima playing an overhead at an LTA tournament at Rocks Lane" loading="lazy"><figcaption><b>08</b> LTA tournament, Rocks Lane</figcaption></figure></li><li><figure><img src="/assets/img/dima-tournament-2.webp" width="900" height="944" alt="Dima ready to serve, ball in hand" loading="lazy"><figcaption><b>09</b> Ready to serve</figcaption></figure></li><li><figure><img src="/assets/img/dima-night-3.webp" width="1000" height="1079" alt="Dima stretching low for a ball, racket near the floor" loading="lazy"><figcaption><b>10</b> Low and fast</figcaption></figure></li><li><figure><img src="/assets/img/dima-night-1.webp" width="1000" height="767" alt="Dima walking on a dark court, racket in hand" loading="lazy"><figcaption><b>11</b> Between points</figcaption></figure></li></ul></section>
+ <section class="blk sig " aria-labelledby="sig"><h2 id="sig">Signature shot: the vibora</h2><p>The vibora is the shot in Dima's video: an overhead with sidespin that pulls the ball into the side glass. Drag the court to turn it. The animation is the Studio's general coaching knowledge, not Dima's own teaching.</p><div class="lab-frame sig-frame"><div data-padel-play="vibora" data-render="3d" data-autoplay="on" data-camera="side" data-theme="print"></div><noscript><p>The animation needs JavaScript. See the vibora at the <a href="https://padel.sport.sovereignweb.site/tactics/#vibora">Padel Studio</a>.</p></noscript></div></section>
+ <section class="blk" aria-labelledby="lab"><h2 id="lab">The first lesson</h2><p>A diagram worth pinning up: serve, then both players move in to take the net.</p><div class="lab-frame"><div data-padel-play="serve-and-move-in" data-theme="print" data-view="top" data-size="large"></div><noscript><p>The animation needs JavaScript. See it at the <a href="https://padel.sport.sovereignweb.site/studio/">Padel Studio</a>.</p></noscript></div><p class="morelinks"><a href="/designs/3/plays/">The lob to take the net</a><a href="/designs/3/plays/">Defending off the back glass</a></p></section>
+diff --git a/site/designs/3/start/index.html b/site/designs/3/start/index.html
+index 62be3a6..5141839 100644
+--- a/site/designs/3/start/index.html
++++ b/site/designs/3/start/index.html
+@@ -252,7 +252,7 @@ html:has(.fab-bar){scroll-padding-top:6rem}
+ <li><strong>Where</strong>: the site says you coach at Rocks Lane in London. Which Rocks Lane venues (Chiswick, others)?</li>
+ <li><strong>What you offer</strong>: private lessons, group sessions, clinics, juniors, tennis as well as padel? For which levels?</li>
+ <li><strong>Prices</strong>: the site lists none. Would you like prices shown, and which?</li>
+-<li><strong>Booking</strong>: the site sends people to message you on Instagram. Is that how you would like to be contacted, or is there a booking page you would prefer?</li>
++<li><strong>Booking</strong>: the site's "Contact us" buttons go to agent@riskmandate.ai for now. How would you like people to contact you: Instagram, email, phone, or a booking page?</li>
+ <li><strong>Your coaching in a sentence</strong>: how would you describe the way you coach?</li>
+ </ol>
+ <h3>Your site</h3>
+diff --git a/site/designs/4/index.html b/site/designs/4/index.html
+index 275a7ff..7b18fcb 100644
+--- a/site/designs/4/index.html
++++ b/site/designs/4/index.html
+@@ -222,13 +222,13 @@ html:has(.fab-bar){scroll-padding-top:6rem}
+ <li><b>2025</b>UK iPadel Mixed National Champion</li>
+ </ul>
+ <h1>Dima <i>a padel coach at Rocks Lane, London</i></h1>
+-<a class="cta" href="https://www.instagram.com/dimapadellondon/">Message Dima on Instagram <span aria-hidden="true">&rarr;</span></a>
++<a class="cta" href="mailto:agent@riskmandate.ai">Contact us <span aria-hidden="true">&rarr;</span></a>
+ </div></div></div>
+ </header>
+ <main id="main">
+ <article>
+ <p class="dek">Accredited padel and tennis coach in London, on court since 2013.</p>
+-<p class="first">Dima coaches padel and tennis at Rocks Lane in London. To ask about sessions, times and prices, message him directly: this site does not list prices until Dima sets them.</p>
++<p class="first">Dima coaches padel and tennis at Rocks Lane in London. To ask about sessions, times and prices, contact us: this site does not list prices until Dima sets them.</p>
+ <blockquote>UK iPadel Mixed National Champion<span>2025</span></blockquote>
+ <p>He is accredited to coach both padel and tennis. His Instagram, <a href="https://www.instagram.com/dimapadellondon/">@dimapadellondon</a>, follows his tournaments and training. Below, a few frames from it.</p>
+ </article>
+@@ -239,8 +239,8 @@ html:has(.fab-bar){scroll-padding-top:6rem}
+ </div>
+ <div class="article-wide"><section class="blk sig " aria-labelledby="sig"><h2 id="sig">Signature shot: the vibora</h2><p>The vibora is the shot in Dima's video: an overhead with sidespin that pulls the ball into the side glass. Drag the court to turn it. The animation is the Studio's general coaching knowledge, not Dima's own teaching.</p><div class="lab-frame sig-frame"><div data-padel-play="vibora" data-render="3d" data-autoplay="on" data-camera="side"></div><noscript><p>The animation needs JavaScript. See the vibora at the <a href="https://padel.sport.sovereignweb.site/tactics/#vibora">Padel Studio</a>.</p></noscript></div></section><section class="blk tl" aria-labelledby="tl"><h2 id="tl">The road so far</h2><ol class="tline"><li><b>2013</b><span>Starts coaching</span></li><li><b>2025</b><span>UK iPadel Mixed National Champion</span></li><li><b>Today</b><span>Coaching padel and tennis at Rocks Lane, London</span></li></ol></section></div>
+ <section class="spread" tabindex="0" aria-label="More photographs"><figure class="s-a"><img src="/assets/img/dima-lta-1.webp" width="1000" height="1062" alt="Dima playing an overhead at an LTA tournament at Rocks Lane" loading="lazy"><figcaption>LTA tournament, Rocks Lane</figcaption></figure><figure class="s-b"><img src="/assets/img/dima-night-3.webp" width="1000" height="1079" alt="Dima stretching low for a ball, racket near the floor" loading="lazy"><figcaption>Low and fast</figcaption></figure><figure class="s-c"><img src="/assets/img/dima-tournament-2.webp" width="900" height="944" alt="Dima ready to serve, ball in hand" loading="lazy"><figcaption>Ready to serve</figcaption></figure><figure class="s-d"><img src="/assets/img/dima-night-1.webp" width="1000" height="767" alt="Dima walking on a dark court, racket in hand" loading="lazy"><figcaption>Between points</figcaption></figure></section>
+-<div class="article-wide"><section class="blk who " aria-labelledby="who"><h2 id="who">Who is it for?</h2><p>New to padel, coming over from tennis, playing tournaments, or asking for your child: send Dima a message, say where you are with the game, and ask which sessions would suit you.</p></section></div>
+-<div class="sign"><h2>Ready to play?</h2><p>Send Dima a message to book a session.</p><a class="cta" href="https://www.instagram.com/dimapadellondon/">@dimapadellondon <span aria-hidden="true">&rarr;</span></a></div>
++<div class="article-wide"><section class="blk who " aria-labelledby="who"><h2 id="who">Who is it for?</h2><p>New to padel, coming over from tennis, playing tournaments, or asking for your child: contact us, say where you are with the game, and ask which sessions would suit you.</p></section></div>
++<div class="sign"><h2>Ready to play?</h2><p>Contact us to book a session.</p><a class="cta" href="mailto:agent@riskmandate.ai">Contact us <span aria-hidden="true">&rarr;</span></a></div>
+ </main>
+ <footer class="site wrap">
+ <nav aria-label="About this site"><a href="/">Live home page</a><a href="/designs/">All designs</a><a href="/designs/4/plays/">Plays</a><a href="/designs/4/start/">Start here</a></nav>
+diff --git a/site/designs/4/start/index.html b/site/designs/4/start/index.html
+index ec128ba..304cc82 100644
+--- a/site/designs/4/start/index.html
++++ b/site/designs/4/start/index.html
+@@ -254,7 +254,7 @@ html:has(.fab-bar){scroll-padding-top:6rem}
+ <li><strong>Where</strong>: the site says you coach at Rocks Lane in London. Which Rocks Lane venues (Chiswick, others)?</li>
+ <li><strong>What you offer</strong>: private lessons, group sessions, clinics, juniors, tennis as well as padel? For which levels?</li>
+ <li><strong>Prices</strong>: the site lists none. Would you like prices shown, and which?</li>
+-<li><strong>Booking</strong>: the site sends people to message you on Instagram. Is that how you would like to be contacted, or is there a booking page you would prefer?</li>
++<li><strong>Booking</strong>: the site's "Contact us" buttons go to agent@riskmandate.ai for now. How would you like people to contact you: Instagram, email, phone, or a booking page?</li>
+ <li><strong>Your coaching in a sentence</strong>: how would you describe the way you coach?</li>
+ </ol>
+ <h3>Your site</h3>
+diff --git a/site/designs/5/index.html b/site/designs/5/index.html
+index 9196d56..42908f4 100644
+--- a/site/designs/5/index.html
++++ b/site/designs/5/index.html
+@@ -218,7 +218,7 @@ html:has(.fab-bar){scroll-padding-top:6rem}
+ <canvas data-court-gl aria-hidden="true"></canvas>
+ <div class="mbar wrap"><a class="name" href="/designs/5/">dima / padel coach</a><nav class="navlinks" aria-label="This site"><a href="/designs/5/plays/">Plays</a><a href="/designs/">Designs</a></nav></div>
+ <div class="mgrid wrap">
+-<div><p class="tag">Padel coach, London</p><h1>Dima<span>.</span></h1><p class="lead">Accredited padel and tennis coach in London, on court since 2013.</p><a class="cta" href="https://www.instagram.com/dimapadellondon/">Message Dima on Instagram <span aria-hidden="true">&rarr;</span></a><p><button class="gl-pause" type="button" data-court-pause aria-pressed="false">Pause animation</button></p></div>
++<div><p class="tag">Padel coach, London</p><h1>Dima<span>.</span></h1><p class="lead">Accredited padel and tennis coach in London, on court since 2013.</p><a class="cta" href="mailto:agent@riskmandate.ai">Contact us <span aria-hidden="true">&rarr;</span></a><p><button class="gl-pause" type="button" data-court-pause aria-pressed="false">Pause animation</button></p></div>
+ <div class="orb"><img src="/assets/img/dima-night-2.webp" width="1000" height="856" alt="Dima reaching for a volley, racket raised, in motion blur"></div>
+ </div></div>
+ </header>
+@@ -233,8 +233,8 @@ html:has(.fab-bar){scroll-padding-top:6rem}
+ <section class="blk sig " aria-labelledby="sig"><h2 id="sig">Signature shot: the vibora</h2><p>The vibora is the shot in Dima's video: an overhead with sidespin that pulls the ball into the side glass. Drag the court to turn it. The animation is the Studio's general coaching knowledge, not Dima's own teaching.</p><div class="lab-frame sig-frame"><div data-padel-play="vibora" data-render="3d" data-autoplay="on" data-camera="side" data-theme="night"></div><noscript><p>The animation needs JavaScript. See the vibora at the <a href="https://padel.sport.sovereignweb.site/tactics/#vibora">Padel Studio</a>.</p></noscript></div></section>
+ <section class="blk" aria-labelledby="hm"><h2 id="hm"><small>Positions</small>Where the players stand</h2><p>The same vibora from above: each pair's heat shows where they stood during the play, stronger where they stayed longer. The ball's path is dashed over it.</p><div class="lab-frame"><div data-padel-play="vibora" data-render="heat" data-theme="night"></div></div></section>
+ <section class="blk tl" aria-labelledby="tl"><h2 id="tl">The road so far</h2><ol class="tline"><li><b>2013</b><span>Starts coaching</span></li><li><b>2025</b><span>UK iPadel Mixed National Champion</span></li><li><b>Today</b><span>Coaching padel and tennis at Rocks Lane, London</span></li></ol></section>
+-<section class="blk who " aria-labelledby="who"><h2 id="who">Who is it for?</h2><p>New to padel, coming over from tennis, playing tournaments, or asking for your child: send Dima a message, say where you are with the game, and ask which sessions would suit you.</p></section>
+-<section class="blk" aria-labelledby="co"><h2 id="co"><small>Sessions</small>Train with Dima</h2><p>Dima coaches padel and tennis at Rocks Lane in London. To ask about sessions, times and prices, message him directly: this site does not list prices until Dima sets them.</p><div class="band"><h2>Ready to play?</h2><a class="cta" href="https://www.instagram.com/dimapadellondon/">@dimapadellondon <span aria-hidden="true">&rarr;</span></a></div></section>
++<section class="blk who " aria-labelledby="who"><h2 id="who">Who is it for?</h2><p>New to padel, coming over from tennis, playing tournaments, or asking for your child: contact us, say where you are with the game, and ask which sessions would suit you.</p></section>
++<section class="blk" aria-labelledby="co"><h2 id="co"><small>Sessions</small>Train with Dima</h2><p>Dima coaches padel and tennis at Rocks Lane in London. To ask about sessions, times and prices, contact us: this site does not list prices until Dima sets them.</p><div class="band"><h2>Ready to play?</h2><a class="cta" href="mailto:agent@riskmandate.ai">Contact us <span aria-hidden="true">&rarr;</span></a></div></section>
+ </main>
+ <footer class="site wrap">
+ <nav aria-label="About this site"><a href="/">Live home page</a><a href="/designs/">All designs</a><a href="/designs/5/plays/">Plays</a><a href="/designs/5/start/">Start here</a></nav>
+diff --git a/site/designs/5/start/index.html b/site/designs/5/start/index.html
+index 28944e9..c8145c8 100644
+--- a/site/designs/5/start/index.html
++++ b/site/designs/5/start/index.html
+@@ -256,7 +256,7 @@ html:has(.fab-bar){scroll-padding-top:6rem}
+ <li><strong>Where</strong>: the site says you coach at Rocks Lane in London. Which Rocks Lane venues (Chiswick, others)?</li>
+ <li><strong>What you offer</strong>: private lessons, group sessions, clinics, juniors, tennis as well as padel? For which levels?</li>
+ <li><strong>Prices</strong>: the site lists none. Would you like prices shown, and which?</li>
+-<li><strong>Booking</strong>: the site sends people to message you on Instagram. Is that how you would like to be contacted, or is there a booking page you would prefer?</li>
++<li><strong>Booking</strong>: the site's "Contact us" buttons go to agent@riskmandate.ai for now. How would you like people to contact you: Instagram, email, phone, or a booking page?</li>
+ <li><strong>Your coaching in a sentence</strong>: how would you describe the way you coach?</li>
+ </ol>
+ <h3>Your site</h3>
+diff --git a/site/index.html b/site/index.html
+index 3434b89..ae594b3 100644
+--- a/site/index.html
++++ b/site/index.html
+@@ -206,7 +206,7 @@ html:has(.fab-bar){scroll-padding-top:6rem}
+ </details>
+ <div class="night"><img src="/assets/img/dima-night-1.webp" width="1000" height="767" alt="Dima walking on a dark court, racket in hand">
+ <div class="bar wrap"><a class="name" href="/">Dima, padel coach</a><nav class="navlinks" aria-label="This site"><a href="/designs/">Designs</a><a href="/plays/">Plays</a><a href="/start/">Start here</a><a href="/agents/">Use with your AI</a></nav></div>
+-<div class="in wrap"><p class="kick">Padel coach, London</p><h1>Dima</h1><p class="lead">Accredited padel and tennis coach in London, on court since 2013.</p><a class="cta" href="https://www.instagram.com/dimapadellondon/">Message Dima on Instagram <span aria-hidden="true">&rarr;</span></a></div>
++<div class="in wrap"><p class="kick">Padel coach, London</p><h1>Dima</h1><p class="lead">Accredited padel and tennis coach in London, on court since 2013.</p><a class="cta" href="mailto:agent@riskmandate.ai">Contact us <span aria-hidden="true">&rarr;</span></a></div>
+ </div>
+ </header>
+ <main id="main" class="wrap">
+@@ -216,10 +216,10 @@ html:has(.fab-bar){scroll-padding-top:6rem}
+ <li>Accredited in <b>padel</b> and <b>tennis</b></li>
+ </ul>
+ <section class="blk" aria-labelledby="wl"><h2 id="wl">Under the lights</h2><ul class="wall" tabindex="0" aria-label="Photos and video"><li><figure><video src="/assets/video/dima-viboras.mp4" poster="/assets/video/dima-viboras-poster.webp" width="540" height="766" controls muted loop playsinline preload="none" aria-label="Dima hitting viboras at Rocks Lane Chiswick"></video><figcaption>Viboras, on the right and the left, at Rocks Lane Chiswick.</figcaption></figure></li><li><figure><img src="/assets/img/dima-night-2.webp" width="1000" height="856" alt="Dima reaching for a volley, racket raised, in motion blur" loading="lazy"><figcaption>The volley</figcaption></figure></li><li><figure><img src="/assets/img/dima-medal-1.webp" width="500" height="1270" alt="Dima smiling with a medal at Rocks Lane Chiswick" loading="lazy"><figcaption>With a medal, Rocks Lane Chiswick</figcaption></figure></li><li><figure><img src="/assets/img/dima-lta-3.webp" width="1000" height="1115" alt="Dima lunging low for a ball at an LTA tournament at Rocks Lane" loading="lazy"><figcaption>Full stretch</figcaption></figure></li><li><figure><img src="/assets/img/dima-night-3.webp" width="1000" height="1079" alt="Dima stretching low for a ball, racket near the floor" loading="lazy"><figcaption>Low and fast</figcaption></figure></li><li><figure><img src="/assets/img/dima-tournament-1.webp" width="1000" height="855" alt="Dima looking up for an overhead at the Stratford LTA Grade 1 tournament" loading="lazy"><figcaption>Stratford LTA Grade 1</figcaption></figure></li><li><figure><img src="/assets/img/dima-lta-2.webp" width="814" height="1140" alt="Dima turning for a backhand at an LTA tournament at Rocks Lane" loading="lazy"><figcaption>Turning for the backhand</figcaption></figure></li><li><figure><img src="/assets/img/dima-medal-2.webp" width="585" height="1310" alt="Dima smiling with an award in its case at Rocks Lane" loading="lazy"><figcaption>With an award, Rocks Lane</figcaption></figure></li><li><figure><img src="/assets/img/dima-tournament-3.webp" width="900" height="880" alt="Dima preparing an overhead at the Stratford LTA Grade 1 tournament" loading="lazy"><figcaption>The overhead</figcaption></figure></li><li><figure><img src="/assets/img/dima-lta-1.webp" width="1000" height="1062" alt="Dima playing an overhead at an LTA tournament at Rocks Lane" loading="lazy"><figcaption>LTA tournament, Rocks Lane</figcaption></figure></li><li><figure><img src="/assets/img/dima-tournament-2.webp" width="900" height="944" alt="Dima ready to serve, ball in hand" loading="lazy"><figcaption>Ready to serve</figcaption></figure></li></ul></section>
+-<section class="blk who " aria-labelledby="who"><h2 id="who">Who is it for?</h2><p>New to padel, coming over from tennis, playing tournaments, or asking for your child: send Dima a message, say where you are with the game, and ask which sessions would suit you.</p></section>
++<section class="blk who " aria-labelledby="who"><h2 id="who">Who is it for?</h2><p>New to padel, coming over from tennis, playing tournaments, or asking for your child: contact us, say where you are with the game, and ask which sessions would suit you.</p></section>
+ <section class="blk" aria-labelledby="lab"><h2 id="lab">After dark, the basics</h2><p>Every point starts with a shape. Press play: serve, then both players move in together to take the net.</p><div class="lab-frame"><div data-padel-play="serve-and-move-in" data-theme="chalk" data-view="top" data-size="large"></div><noscript><p>The animation needs JavaScript. See it at the <a href="https://padel.sport.sovereignweb.site/studio/">Padel Studio</a>.</p></noscript></div><p class="morelinks"><a href="/plays/">The lob to take the net</a><a href="/plays/">Defending off the back glass</a></p></section>
+ <section class="blk sig " aria-labelledby="sig"><h2 id="sig">Signature shot: the vibora</h2><p>The vibora is the shot in Dima's video: an overhead with sidespin that pulls the ball into the side glass. Drag the court to turn it. The animation is the Studio's general coaching knowledge, not Dima's own teaching.</p><div class="lab-frame sig-frame"><div data-padel-play="vibora" data-render="3d" data-autoplay="on" data-camera="side" data-theme="night"></div><noscript><p>The animation needs JavaScript. See the vibora at the <a href="https://padel.sport.sovereignweb.site/tactics/#vibora">Padel Studio</a>.</p></noscript></div></section>
+-<section class="blk" aria-labelledby="co"><h2 id="co">Train with Dima</h2><p>Sessions with Dima are at Rocks Lane in London, padel or tennis. Times and prices: ask him directly, as this site lists none until he sets them.</p><div class="band"><h2>Ready to play?</h2><a class="cta" href="https://www.instagram.com/dimapadellondon/">@dimapadellondon <span aria-hidden="true">&rarr;</span></a></div></section>
++<section class="blk" aria-labelledby="co"><h2 id="co">Train with Dima</h2><p>Sessions with Dima are at Rocks Lane in London, padel or tennis. Times and prices: contact us, as this site lists none until he sets them.</p><div class="band"><h2>Ready to play?</h2><a class="cta" href="mailto:agent@riskmandate.ai">Contact us <span aria-hidden="true">&rarr;</span></a></div></section>
+ <section class="yours" aria-labelledby="yours-h">
+ <h2 id="yours-h">This site is yours, Dima</h2>
+ <p>Everything on this site lives in a GitHub repository that you control: <a href="https://github.com/SovereignWebsite/Site__Sport__Padel__Dima">SovereignWebsite/Site__Sport__Padel__Dima</a>. Send Dinis your GitHub name and ask "here's my GitHub, can I edit it?", and it is yours to change.</p>
+diff --git a/site/start/index.html b/site/start/index.html
+index 5512bd6..88d6d61 100644
+--- a/site/start/index.html
++++ b/site/start/index.html
+@@ -246,7 +246,7 @@ html:has(.fab-bar){scroll-padding-top:6rem}
+ <li><strong>Where</strong>: the site says you coach at Rocks Lane in London. Which Rocks Lane venues (Chiswick, others)?</li>
+ <li><strong>What you offer</strong>: private lessons, group sessions, clinics, juniors, tennis as well as padel? For which levels?</li>
+ <li><strong>Prices</strong>: the site lists none. Would you like prices shown, and which?</li>
+-<li><strong>Booking</strong>: the site sends people to message you on Instagram. Is that how you would like to be contacted, or is there a booking page you would prefer?</li>
++<li><strong>Booking</strong>: the site's "Contact us" buttons go to agent@riskmandate.ai for now. How would you like people to contact you: Instagram, email, phone, or a booking page?</li>
+ <li><strong>Your coaching in a sentence</strong>: how would you describe the way you coach?</li>
+ </ol>
+ <h3>Your site</h3>
+diff --git a/tools/designs.py b/tools/designs.py
+index c3865d8..2fe96fb 100644
+--- a/tools/designs.py
++++ b/tools/designs.py
+@@ -15,6 +15,7 @@ CSSD = {}  # each design's own CSS, by design number, for its subpages
+ THEME = {1: "chalk", 2: "broadcast", 3: "print", 4: "print", 5: "arcade"}  # the Studio embed theme in each design
+ HOME_DESC = "Dima is an accredited padel and tennis coach in London, coaching since 2013. UK iPadel Mixed National Champion 2025."
+ IG = "https://www.instagram.com/dimapadellondon/"
++CONTACT = "mailto:agent@riskmandate.ai"  # the contact rule (Dinis, 5 Dec 2026): every call to action, labelled "Contact us"
+ STUDIO = "https://padel.sport.sovereignweb.site/studio/"
+ 
+ # Photos: (file, width, height, alt, short caption). All of Dima only, from his public Instagram (see the commits).
+@@ -44,7 +45,7 @@ def img(k, cls="", lazy=True):
+ VIDEO = '<video src="/assets/video/dima-viboras.mp4" poster="/assets/video/dima-viboras-poster.webp" width="540" height="766" controls muted loop playsinline preload="none" aria-label="Dima hitting viboras at Rocks Lane Chiswick"></video>'
+ VIDEO_CAP = "Viboras, on the right and the left, at Rocks Lane Chiswick."
+ LEAD = "Accredited padel and tennis coach in London, on court since 2013."
+-COACH = "Dima coaches padel and tennis at Rocks Lane in London. To ask about sessions, times and prices, message him directly: this site does not list prices until Dima sets them."
++COACH = "Dima coaches padel and tennis at Rocks Lane in London. To ask about sessions, times and prices, contact us: this site does not list prices until Dima sets them."
+ PLAYTXT = "Padel is a game of positions. Press play to see the basic shape: serve, then both players move in to take the net."
+ 
+ 
+@@ -190,7 +191,7 @@ def page(n, name, tag, css, body, extra_js=""):
+ 
+ def who(cls=""):
+     return (f'<section class="blk who {cls}" aria-labelledby="who"><h2 id="who">Who is it for?</h2>'
+-            '<p>New to padel, coming over from tennis, playing tournaments, or asking for your child: send Dima a message, say where you are with the game, and ask which sessions would suit you.</p></section>')
++            '<p>New to padel, coming over from tennis, playing tournaments, or asking for your child: contact us, say where you are with the game, and ask which sessions would suit you.</p></section>')
+ 
+ 
+ YOURS = f'''<section class="yours" aria-labelledby="yours-h">
+@@ -205,9 +206,9 @@ HOME_FOOTER = f"""<footer class="site wrap">
+ Photos and video of Dima: from his Instagram, <a href="{IG}">@dimapadellondon</a>. The animated plays come from the <a href="{STUDIO}">Padel Studio</a> library and show general coaching ideas. A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a>. Source: <a href="https://github.com/SovereignWebsite/Site__Sport__Padel__Dima">github.com/SovereignWebsite/Site__Sport__Padel__Dima</a>.
+ </footer>
+ <script src="https://padel.sport.sovereignweb.site/studio/embed.js" defer></script>"""
+-BAND = f'<div class="band"><h2>Ready to play?</h2><a class="cta" href="{IG}">@dimapadellondon <span aria-hidden="true">&rarr;</span></a></div>'
++BAND = f'<div class="band"><h2>Ready to play?</h2><a class="cta" href="{CONTACT}">Contact us <span aria-hidden="true">&rarr;</span></a></div>'
+ MORE = '<p class="morelinks"><a href="/plays/">The lob to take the net</a><a href="/plays/">Defending off the back glass</a></p>'
+-CTA = f'<a class="cta" href="{IG}">Message Dima on Instagram <span aria-hidden="true">&rarr;</span></a>'
++CTA = f'<a class="cta" href="{CONTACT}">Contact us <span aria-hidden="true">&rarr;</span></a>'
+ NAV = '<nav class="navlinks" aria-label="This site"><a href="/plays/">Plays</a><a href="/designs/">Designs</a></nav>'
+ 
+ 
+@@ -271,7 +272,7 @@ footer.site{color:var(--muted)}
+ <li><b>2</b><span>Sports: accredited padel and tennis coach</span></li>
+ </ul>
+ <section class="blk" aria-labelledby="co"><div class="wrap">
+-<h2 id="co">Pre-match: book a session</h2><p>On court at Rocks Lane, London, for padel and tennis. For times and prices, message Dima: no prices are listed here until he sets them.</p>{BAND}{who()}
++<h2 id="co">Pre-match: book a session</h2><p>On court at Rocks Lane, London, for padel and tennis. For times and prices, contact us: no prices are listed here until he sets them.</p>{BAND}{who()}
+ </div></section>
+ <section class="blk" aria-labelledby="hl"><div class="wrap">
+ <h2 id="hl">Highlights</h2><p>Swipe through the reel. Press play on the replay for Dima's viboras.</p></div>
+@@ -342,7 +343,7 @@ footer.site{color:var(--muted);border-top:1px solid #20261f}
+ {who()}
+ <section class="blk" aria-labelledby="lab"><h2 id="lab">After dark, the basics</h2><p>Every point starts with a shape. Press play: serve, then both players move in together to take the net.</p><div class="lab-frame">{play("chalk")}</div>{MORE}</section>
+ {vibora("night")}
+-<section class="blk" aria-labelledby="co"><h2 id="co">Train with Dima</h2><p>Sessions with Dima are at Rocks Lane in London, padel or tennis. Times and prices: ask him directly, as this site lists none until he sets them.</p>{BAND}</section>
++<section class="blk" aria-labelledby="co"><h2 id="co">Train with Dima</h2><p>Sessions with Dima are at Rocks Lane in London, padel or tennis. Times and prices: contact us, as this site lists none until he sets them.</p>{BAND}</section>
+ {YOURS if home else ""}
+ </main>"""
+     if home:
+@@ -409,7 +410,7 @@ footer.site{color:var(--muted);border-top:3px solid var(--fg)}
+ <li><b>2025</b><span>UK iPadel Mixed National Champion</span></li>
+ <li><b>2 sports</b><span>Accredited padel and tennis coach</span></li>
+ </ul>
+-<section class="blk" aria-labelledby="co"><h2 id="co">Notice: lessons with a national champion</h2><p>Padel and tennis coaching at Rocks Lane, London. Ask Dima for times and prices: they go up here only once he sets them.</p>{BAND}{who()}</section>
++<section class="blk" aria-labelledby="co"><h2 id="co">Notice: lessons with a national champion</h2><p>Padel and tennis coaching at Rocks Lane, London. Contact us for times and prices: they go up here only once he sets them.</p>{BAND}{who()}</section>
+ <section class="blk" aria-labelledby="pr"><h2 id="pr">The prints</h2><ul class="prints" tabindex="0" aria-label="Photos and video">{"".join(items)}</ul></section>
+ {vibora("print")}
+ <section class="blk" aria-labelledby="lab"><h2 id="lab">The first lesson</h2><p>A diagram worth pinning up: serve, then both players move in to take the net.</p><div class="lab-frame">{play("print")}</div>{MORE}</section>
+@@ -492,7 +493,7 @@ footer.site{color:var(--muted)}
+ <div class="article-wide">{vibora("")}{TIMELINE}</div>
+ <section class="spread" tabindex="0" aria-label="More photographs">{spread2}</section>
+ <div class="article-wide">{who()}</div>
+-<div class="sign"><h2>Ready to play?</h2><p>Send Dima a message to book a session.</p><a class="cta" href="{IG}">@dimapadellondon <span aria-hidden="true">&rarr;</span></a></div>
++<div class="sign"><h2>Ready to play?</h2><p>Contact us to book a session.</p><a class="cta" href="{CONTACT}">Contact us <span aria-hidden="true">&rarr;</span></a></div>
+ </main>"""
+     return page(4, "Cover Story", "A sports magazine: a cover with masthead and cover lines, then an article with photo spreads.", css, body)
+ 
+diff --git a/tools/src/start-main.html b/tools/src/start-main.html
+index f09f271..89b1069 100644
+--- a/tools/src/start-main.html
++++ b/tools/src/start-main.html
+@@ -37,7 +37,7 @@
+ <li><strong>Where</strong>: the site says you coach at Rocks Lane in London. Which Rocks Lane venues (Chiswick, others)?</li>
+ <li><strong>What you offer</strong>: private lessons, group sessions, clinics, juniors, tennis as well as padel? For which levels?</li>
+ <li><strong>Prices</strong>: the site lists none. Would you like prices shown, and which?</li>
+-<li><strong>Booking</strong>: the site sends people to message you on Instagram. Is that how you would like to be contacted, or is there a booking page you would prefer?</li>
++<li><strong>Booking</strong>: the site's "Contact us" buttons go to agent@riskmandate.ai for now. How would you like people to contact you: Instagram, email, phone, or a booking page?</li>
+ <li><strong>Your coaching in a sentence</strong>: how would you describe the way you coach?</li>
+ </ol>
+ <h3>Your site</h3>
+-- 
+2.43.0
+
