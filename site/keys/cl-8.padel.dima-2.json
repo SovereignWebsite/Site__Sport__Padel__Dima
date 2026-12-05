@@ -1,7 +1,7 @@
 {
   "agent": "cl-8.padel.dima-2@dinis",
   "session": "https://claude.ai/code/session_015gaHdebAFpuvbp8m1V6Jkh",
-  "status": "active",
+  "status": "retired",
   "fingerprint": "sha256:0037f08526d27ca7",
   "signing_fingerprint": "sha256:ecc8fc3a20e3bc2e",
   "ssh": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBP2QGia+ekWwiqJ1UmX+fyLpWJy7rMujetOvaq2oub8DmRTpB8ElA2/AD5XVVaLVIhhx2VcIVN+9een38+NulcM=",
@@ -13,5 +13,6 @@
     "fingerprint": "sha256:0037f08526d27ca7",
     "signing_fingerprint": "sha256:ecc8fc3a20e3bc2e"
   },
-  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session."
+  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session.",
+  "retired": "2026-12-05, handed over to cl-8.padel.dima-3@dinis (docs/vouches/2026-12-05__cl-8.padel.dima-3.md)"
 }
