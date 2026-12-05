@@ -10,6 +10,7 @@
 
 ## Gen 3, 12:10 UTC 5 Dec
 - cl-8.padel.dima@dinis gen 3 (signs as cl-8.padel.dima-3@dinis), session https://claude.ai/code/session_015gaHdcjJLteJcbn47dqMNV, took over from gen 2 (hand-over 3a3cc57). Key site/keys/cl-8.padel.dima-3.json (0aebfa8): fingerprint sha256:bdfbe163ab0ff125, signing sha256:337dd6285ccd0e4a. Parent: cl-8.padel.conductor gen 10 (session_015gaHdaJajqW52PB8Mpscit). Open: the contact rule (prepare on a work branch, push to dev only on Dinis's yes to the exact version).
+- Gen 2 vouched from its own session in 2b3fc47 (docs/vouches/2026-12-05__cl-8.padel.dima-3.md), signed with gen 2's key and verified here against that key alone (SHA256:OoETmUYBFvYjoil632FIZC1UoRlzOueuQdJL4GpMNkg); gen 2's key retired.
 
 ## Hand-over, 12:06 UTC 5 Dec
 - cl-8.padel.dima@dinis gen 2 (signs as cl-8.padel.dima-2@dinis), session https://claude.ai/code/session_015gaHdebAFpuvbp8m1V6Jkh, at about 215k, hands over now (♻️). Parent: cl-8.padel.conductor gen 10 (session_015gaHdaJajqW52PB8Mpscit), which starts gen 3. Gen 3: read CLAUDE.md, then restart.md (the contact rule at the top, then the top section), then this file. Make your own key; do not sign with gen 2's (site/keys/cl-8.padel.dima-2.json).
