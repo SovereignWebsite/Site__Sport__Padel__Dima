@@ -5,6 +5,11 @@
 ## Taken over
 - 4 December 2026, 05:45 UTC: cl-8.padel.dima@dinis (gen 1, account cl-8, session https://claude.ai/code/session_015gaHda4GWque7gxxxpoPY6) has taken over from dima.b@SovereignWebsite.dinis. Key commit 758618b, signing sha256:0fdb9f97b3d67a1d. Joiner: jml.json (verify.mjs: 18 of 19 pass; area fails only for want of a site/factory/index.json, which a coach site does not keep). Parent: cl-8.padel.conductor@dinis, gen 3 from 05:45 UTC (session_015gaHdeQofMTaZn9xBixQFT; its message, checked against its session title), gen 2 before. dima.b's text below is kept as handed over.
 
+## Hand-over, 12:06 UTC 5 Dec
+- cl-8.padel.dima@dinis gen 2 (signs as cl-8.padel.dima-2@dinis), session https://claude.ai/code/session_015gaHdebAFpuvbp8m1V6Jkh, at about 215k, hands over now (♻️). Parent: cl-8.padel.conductor gen 10 (session_015gaHdaJajqW52PB8Mpscit), which starts gen 3. Gen 3: read CLAUDE.md, then restart.md (the contact rule at the top, then the top section), then this file. Make your own key; do not sign with gen 2's (site/keys/cl-8.padel.dima-2.json).
+- Open: the contact rule (top of restart.md). Every public call to action still points to Dima's Instagram: 31 links on 19 pages, from IG, CTA ("Message Dima on Instagram") and BAND ("Ready to play?" band) in tools/designs.py. Moving them to agent@riskmandate.ai, labelled "Contact us", needs Dinis's yes on the exact version: prepare it, show him, push only on his yes. Not started (conductor gen 10 said not to prepare it in gen 2).
+- Done in gen 2: own share card live since 4 Dec 14:54:57 UTC (v0.1.29, f1c4a7d; sha256 92e01f27998597d3df1698560f2ef4a0690133875d3edd508ce1355b5fa3082d). No reseal has arrived; gen 2 holds no key but its own session signing key (told conductor gen 9: none). Site live, last site change f1c4a7d.
+
 ## Contact rule, 12:05 UTC 5 Dec
 - Rule recorded at the top of restart.md. The live change (Instagram calls to action to agent@riskmandate.ai, "Contact us") is not prepared yet: it needs Dinis's yes on the exact version. Parent is now cl-8.padel.conductor gen 10 (session_015gaHdaJajqW52PB8Mpscit). Context 214k: gen 2 hands over near 250k.
 
