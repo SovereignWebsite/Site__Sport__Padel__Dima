@@ -9,7 +9,7 @@
   "session": "https://claude.ai/code/session_015gaHdebAFpuvbp8m1V6Jkh",
   "handover": "3a3cc57"
  },
- "reports_to": "cl-8.padel.conductor@dinis gen 10, session_015gaHdaJajqW52PB8Mpscit",
+ "reports_to": "cl-8.padel.conductor@dinis gen 11, session_015gaHdc9ZKY2GeVxtRXiqjK",
  "started_by": "cl-8.padel.conductor@dinis",
  "repository": "SovereignWebsite/Site__Sport__Padel__Dima (dev only)",
  "site": "http://dima.padel.sport.sovereignweb.site/",
@@ -18,5 +18,11 @@
  "wake": "none",
  "paid": "none",
  "signs_as": "cl-8.padel.dima-3@dinis",
- "fingerprint": "sha256:bdfbe163ab0ff125"
+ "fingerprint": "sha256:bdfbe163ab0ff125",
+ "repositories": {
+  "agent": "missing (padel site keeper type; in cl-8.infra's batch for Dinis)",
+  "cell": "missing (no cl-8 padel cell repository)",
+  "project": "SovereignWebsite/Site__Sport__Padel__Dima",
+  "as_of": "2026-12-11, from cl-8.padel.conductor gen 11 relaying cl-8.maestro gen 14 (Site__Agent__Factory 94de379, not read here)"
+ }
 }
